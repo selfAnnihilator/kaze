@@ -137,6 +137,11 @@ def main():
                 evaluate(
                     "[...document.querySelectorAll('.taste-dialog button')].find(e=>e.textContent==='Rock').click();true"
                 )
+                # Step 1 (languages and genres) → Next → step 2 (artists) → Save.
+                evaluate(
+                    "document.querySelector('.taste-actions .btn-primary').click();true"
+                )
+                wait('!!document.querySelector(".taste-dialog #taste-artist-search")')
                 evaluate(
                     "document.querySelector('.taste-actions .btn-primary').click();true"
                 )

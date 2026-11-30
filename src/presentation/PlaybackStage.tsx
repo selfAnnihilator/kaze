@@ -28,7 +28,7 @@ export const PlaybackStage = memo(function PlaybackStage({
   return (
     <section className="playback-stage" aria-label="Now playing">
       <div className="stage-heading">
-        <p className="interface-eyebrow">
+        <p className={`interface-eyebrow${loading ? " loading-pulse" : ""}`}>
           {loading
             ? "Loading / buffering"
             : playing

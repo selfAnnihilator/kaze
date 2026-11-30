@@ -36,3 +36,12 @@ test("Android can select every offered genre and any number of artists", () => {
   assert.match(read("TasteArtists.tsx"), /aria-pressed=\{on\}\s*disabled=\{disabled\} onClick/);
   assert.match(read("TasteChoices.tsx"), /disabled=\{disabled\} onClick=\{\(\) => onToggle\(name\)\}/);
 });
+
+test("every chosen artist stays listed past 30 picks, with up to 30 new suggestions", () => {
+  const picked = Array.from({ length: 35 }, (_, i) => `Picked ${i + 1}`);
+  const offered = ["picked 3", ...Array.from({ length: 40 }, (_, i) => `New ${i + 1}`), "New 1"];
+  const choices = mergeArtistChoices(picked, offered);
+  assert.deepEqual(choices.slice(0, 35), picked, "all 35 picks are shown");
+  assert.equal(choices.length, 65, "plus 30 suggestions");
+  assert.ok(!choices.includes("picked 3") && choices.filter((n) => n === "New 1").length === 1, "no repeats");
+});

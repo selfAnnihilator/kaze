@@ -133,7 +133,7 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = React.memo(
             }}
           >
             {activeArtworkUrl ? (
-              <img decoding="async"
+              <img decoding="async" key={activeArtworkUrl} className="pc-art-in"
                 src={activeArtworkUrl}
                 alt={activeTitle}
                 style={{
@@ -311,9 +311,9 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = React.memo(
               {isLoading ? (
                 <RefreshCw size={18} className="spin-animation" />
               ) : isPlaying ? (
-                <Pause size={18} />
+                <Pause size={18} className="pc-icon-swap" />
               ) : (
-                <Play size={18} />
+                <Play size={18} className="pc-icon-swap" />
               )}
             </button>
             <button
@@ -343,6 +343,7 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = React.memo(
           <NowPlayingProgressBar
             duration={duration}
           canSeek={playbackState.can_seek !== false && !isLoading}
+            buffering={isLoading}
             onSeek={onSeek}
           />
         </div>

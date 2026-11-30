@@ -19,7 +19,12 @@ The taste profile captures user musical affinities across three dimensions:
 * **Blended Weighting**:
   $$\text{Affinity} = 0.6 \times \text{ShortTerm} + 0.4 \times \text{LongTerm}$$
 
-### Song languages in Android taste setup
+### Song languages in Music Taste (Android and PC)
+
+Both apps ask in two steps: song languages and genres, then artists suggested
+from those languages (then similar to the last pick). Nothing is capped. The
+PC dialog (`src/components/MusicTaste.tsx`) reuses the phone's load/save and
+suggestion hooks from `src/presentation/mobile/settings/`.
 
 The user's selected languages seed For You and Flow. An additional language
 becomes eligible after a qualified play, using the same minimum listening time

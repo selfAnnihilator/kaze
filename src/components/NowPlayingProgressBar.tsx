@@ -17,8 +17,10 @@ export const NowPlayingProgressBar: React.FC<{
   duration: number;
   canSeek?: boolean;
   layout?: "bar" | "deck";
+  /** While a song loads or buffers, the bar pulses (pc-loading.css). */
+  buffering?: boolean;
   onSeek: (seconds: number) => void;
-}> = React.memo(({ duration: propDuration, canSeek = true, layout = "bar", onSeek }) => {
+}> = React.memo(({ duration: propDuration, canSeek = true, layout = "bar", buffering = false, onSeek }) => {
   const { position, duration: progressDuration } =
     usePlaybackProgress(propDuration);
   const [seekingValue, setSeekingValue] = useState<number | null>(null);
@@ -32,7 +34,7 @@ export const NowPlayingProgressBar: React.FC<{
       : 0;
 
   return (
-    <div className={layout === "deck" ? "press-position" : "progress-container"}>
+    <div className={layout === "deck" ? "press-position" : "progress-container"} data-buffering={buffering || undefined}>
       {layout === "deck" ? <label>POSITION <output>{formatTime(displayPos)}{duration > 0 ? ` / ${formatTime(duration)}` : ""}</output></label> : <span className="time-label">{formatTime(displayPos)}</span>}
       <input
         type="range"

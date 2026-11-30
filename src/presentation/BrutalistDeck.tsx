@@ -94,7 +94,7 @@ export const BrutalistDeck = memo(function BrutalistDeck(
           </span>
         </div>
         <div className="press-deck-track" aria-live="polite">
-          <span className="press-micro">
+          <span className={`press-micro${p.isLoading ? " loading-pulse" : ""}`}>
             {p.isLoading
               ? "LOADING / BUFFERING"
               : state.is_playing
@@ -111,6 +111,7 @@ export const BrutalistDeck = memo(function BrutalistDeck(
               onClick={p.onOpenNowPlaying}
             >
               <Artwork
+                className="pc-art-in"
                 src={p.coverArtUrl || track?.cover_art_url}
                 trackId={track?.id}
                 alt={track?.title}
@@ -146,9 +147,9 @@ export const BrutalistDeck = memo(function BrutalistDeck(
           {p.isLoading ? (
             <RefreshCw size={42} className="spin-animation" />
           ) : state.is_playing ? (
-            <Pause size={42} fill="currentColor" />
+            <Pause size={42} fill="currentColor" className="pc-icon-swap" />
           ) : (
-            <Play size={42} fill="currentColor" />
+            <Play size={42} fill="currentColor" className="pc-icon-swap" />
           )}
           <span>
             {p.isLoading ? "WAIT" : state.is_playing ? "PAUSE" : "PLAY"}
@@ -172,6 +173,7 @@ export const BrutalistDeck = memo(function BrutalistDeck(
           layout="deck"
           duration={state.duration_secs || track?.duration_secs || 0}
           canSeek={state.can_seek !== false && !p.isLoading}
+          buffering={p.isLoading}
           onSeek={p.onSeek}
         />
         <div className="press-options-row">

@@ -22,7 +22,7 @@ export const BrutalistPoster = memo(function BrutalistPoster(p: {
     <div className="press-poster-page">
       <section className="press-listen" aria-label="Now playing">
         <div className="press-poster-title">
-          <span className="press-micro">
+          <span className={`press-micro${p.loading ? " loading-pulse" : ""}`}>
             {p.loading
               ? "LOADING / BUFFERING"
               : p.playing

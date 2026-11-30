@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 
 const animated =
-  ".spin-animation, .animate-spin, .spinning, .spinner, .discovery-eq-bar, .eq-bar";
+  ".spin-animation, .animate-spin, .spinning, .spinner, .discovery-eq-bar, .eq-bar, .loading-pulse, [data-buffering] input";
 
 /** Browser visibility is reliable for the native WebKitGTK tray hide/show path.
  * No React state, visual polling, scroll listener or per-frame measurement. */

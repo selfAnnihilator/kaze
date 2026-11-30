@@ -60,6 +60,7 @@ export const Artwork = memo(function Artwork({
     >
       {hasImage ? (
         <img
+          key={url}
           src={url}
           alt={alt}
           loading="lazy"
