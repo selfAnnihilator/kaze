@@ -27,6 +27,7 @@ import { usePlaybackState } from "./usePlaybackState";
 import { useNotifications } from "./useNotifications";
 import { usePromptDialog } from "./usePromptDialog";
 import { useGlobalSearch } from "./useGlobalSearch";
+import { useCefControl } from "./useCefControl";
 import { useAppNavigation, archiveSurface, findLikedSongs } from "./useAppNavigation";
 import { useNowPlayingArtwork, usePlaylistMembership } from "./useNowPlayingDetails";
 import { useNeighbourTracks } from "./useNeighbourTracks";
@@ -198,6 +199,7 @@ export function useKazeApp(initialSettings: AppSettings) {
     globalSearchQuery, setGlobalSearchQuery, isGlobalSearching, isGlobalRefreshing, currentSearchResults, setGlobalSearchResults,
     handleInitiateDirectDownloadSearch, handleGlobalOnlineSearch, handleGlobalClearSearch, handleGlobalRefresh,
   } = useGlobalSearch({ destination, navigate, updateDestination, tracks, addAppNotification, refreshAll, mobile: interfacePreference.style === "mobile" });
+  useCefControl({ setGlobalSearchQuery, handleGlobalOnlineSearch });
 
   // Onboarding completion
   const handleCompleteOnboarding = async (

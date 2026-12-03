@@ -18,6 +18,8 @@ path = "src/app.rs"
 
 [features]
 acceptance-fixtures = []
+# Local Cef builds only: the private control socket (src/control). Release builds never enable it.
+cef-control = []
 
 [dependencies]
 # Async Runtime

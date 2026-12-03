@@ -1,6 +1,8 @@
 pub mod audio_features;
 pub mod cloud;
 pub mod config;
+#[cfg(all(feature = "cef-control", target_os = "linux"))]
+pub mod control;
 pub mod core;
 pub mod database;
 pub mod discovery;
