@@ -348,3 +348,17 @@ async fn mpris_private_bus_lifecycle_and_signals() {
     .unwrap();
     service.shutdown().await;
 }
+
+#[tokio::test]
+async fn mpris_open_uri_plays_library_track_by_id() {
+    let (processor, player, _) = fixture().await;
+    player.open_uri("kaze:track:two").await.unwrap();
+    player.refresh_metadata(&processor).await;
+    assert_eq!(player.playback_status().await, "Playing");
+    let state = processor.playback_service().get_playback_state().await;
+    assert_eq!(state.current_track_id.as_deref(), Some("two"));
+    assert!(player.open_uri("kaze:track:missing").await.is_err());
+    for bad in ["file:///etc/passwd", "kaze:track:", "kaze:track:a b", "https://x"] {
+        assert!(player.open_uri(bad).await.is_err(), "{bad}");
+    }
+}

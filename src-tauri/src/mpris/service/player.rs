@@ -119,10 +119,19 @@ impl MprisPlayer {
         Ok(())
     }
 
-    pub(super) async fn open_uri(&self, _uri: &str) -> zbus::fdo::Result<()> {
-        Err(zbus::fdo::Error::NotSupported(
-            "OpenUri is not supported".into(),
-        ))
+    /// Plays a library track by id: `kaze:track:<id>` (used by voice assistants
+    /// such as Ordis). Goes through the normal `play_track` path, so queue,
+    /// history and stats behave exactly as when the user picks the song.
+    pub(super) async fn open_uri(&self, uri: &str) -> zbus::fdo::Result<()> {
+        let Some(track_id) = parse_track_uri(uri) else {
+            return Err(zbus::fdo::Error::NotSupported(
+                "Only kaze:track:<id> URIs are supported".into(),
+            ));
+        };
+        self.playback_service
+            .play_track(track_id, None)
+            .await
+            .map_err(|error| zbus::fdo::Error::Failed(format!("Could not play {track_id}: {error}")))
     }
 
     // --- Properties ---
@@ -335,4 +344,10 @@ impl MprisPlayer {
         }
         Ok(())
     }
+}
+
+/// `kaze:track:<id>` -> `<id>`; ids are opaque but never empty or spaced.
+pub(super) fn parse_track_uri(uri: &str) -> Option<&str> {
+    uri.strip_prefix("kaze:track:")
+        .filter(|id| !id.is_empty() && id.len() <= 200 && !id.chars().any(char::is_whitespace))
 }

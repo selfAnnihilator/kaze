@@ -62,9 +62,9 @@ impl MprisRoot {
 
     #[zbus(property)]
     fn supported_uri_schemes(&self) -> Vec<String> {
-        // OpenUri is unsupported; these properties describe that method, not
-        // formats the internal playback engine can decode.
-        Vec::new()
+        // OpenUri only accepts library track ids (kaze:track:<id>); these
+        // properties describe that method, not formats the engine decodes.
+        vec!["kaze".to_string()]
     }
 
     #[zbus(property)]
