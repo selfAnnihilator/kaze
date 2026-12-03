@@ -170,6 +170,8 @@ pub fn run() {
                 }
 
                 processor.prune_artwork_cache();
+                #[cfg(all(feature = "cef-control", target_os = "linux"))]
+                crate::control::start(processor.clone(), handle.clone());
                 handle.manage(processor);
 
                 // Silent background update check — fires 5s after startup

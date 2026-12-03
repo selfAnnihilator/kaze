@@ -38,6 +38,7 @@ import { usePlaybackState } from "./hooks/app/usePlaybackState";
 import { useNotifications } from "./hooks/app/useNotifications";
 import { usePromptDialog } from "./hooks/app/usePromptDialog";
 import { useGlobalSearch } from "./hooks/app/useGlobalSearch";
+import { useCefControl } from "./hooks/app/useCefControl";
 import { useAppNavigation, archiveSurface, findLikedSongs } from "./hooks/app/useAppNavigation";
 import { useNowPlayingArtwork, usePlaylistMembership } from "./hooks/app/useNowPlayingDetails";
 import { useNeighbourTracks } from "./hooks/app/useNeighbourTracks";
@@ -225,6 +226,7 @@ export const App: React.FC<{ initialSettings: AppSettings }> = ({ initialSetting
     globalSearchQuery, setGlobalSearchQuery, isGlobalSearching, isGlobalRefreshing, currentSearchResults, setGlobalSearchResults,
     handleInitiateDirectDownloadSearch, handleGlobalOnlineSearch, handleGlobalClearSearch, handleGlobalRefresh,
   } = useGlobalSearch({ destination, navigate, updateDestination, tracks, addAppNotification, refreshAll, mobile: interfacePreference.style === "mobile" });
+  useCefControl({ setGlobalSearchQuery, handleGlobalOnlineSearch });
 
   // Onboarding completion
   const handleCompleteOnboarding = async (
