@@ -3,6 +3,15 @@ import { removeRecommendationTracks } from "../../../recommendationFeedback";
 import { recommendationPreferences } from "../../../services/recommendationPreferences";
 import type { EntityFeedbackRow } from "../../../types";
 import type { BackendEvent, BackendEventContext } from "./context";
+import { isLikePending } from "../likeState";
+
+/** Likes come in bursts: discovery and playlists refetch once, this long after the last one. */
+const LIKE_REFRESH_AFTER_MS = 800;
+let likeRefresh: ReturnType<typeof setTimeout> | undefined;
+const refreshAfterLikes = (refresh: () => void) => {
+  clearTimeout(likeRefresh);
+  likeRefresh = setTimeout(refresh, LIKE_REFRESH_AFTER_MS);
+};
 
 /** Handles one account event; returns false when the event belongs elsewhere. */
 export function handleAccountEvent(event: BackendEvent, ctx: BackendEventContext): boolean {
@@ -19,13 +28,14 @@ export function handleAccountEvent(event: BackendEvent, ctx: BackendEventContext
         setWorldTrending(previous => removeRecommendationTracks(previous, ids));
         setHomeOverview(previous => removeRecommendationTracks(previous, ids));
         setRecommendationNotice({ id: event.payload.track_id, title: event.payload.title });
+        void fetchPlaylists();
       } else {
         setRecommendationNotice(previous => previous && ids.has(previous.id) ? null : previous);
-        void fetchDiscovery(false, false);
+        refreshAfterLikes(() => { void fetchDiscovery(false, false); void fetchPlaylists(); });
       }
-      setPlaybackState(previous => previous.current_track && ids.has(previous.current_track.id)
+      // While a like is still being saved, this reply is for an earlier click: the heart already shows the latest.
+      setPlaybackState(previous => previous.current_track && ids.has(previous.current_track.id) && !isLikePending(previous.current_track.id) && !isLikePending(event.payload.track_id)
         ? { ...previous, current_track: { ...previous.current_track, manual_like: event.payload.manual_like } } : previous);
-      void fetchPlaylists();
       break;
     }
     case "EntityFeedbackChanged": {

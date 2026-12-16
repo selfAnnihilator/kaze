@@ -28,7 +28,7 @@ function LyricsBody({ lyrics, onSeek }: { lyrics: ReturnType<typeof useLyrics>; 
 /** Lyrics (Figma E3): full screen over the app with the song, its lines, position and transport. */
 export function MobileLyrics({ player, onClose, leaving = false }: { player: MobilePlayer; onClose: () => void; leaving?: boolean }) {
   const track = player.currentTrack;
-  const rateable = useCanRate(track);
+  const rateable = useCanRate(track) === true;
   const lyrics = useLyrics(track);
   const state = player.playbackState;
   const synced = lyrics.synced.length > 0;
@@ -44,9 +44,11 @@ export function MobileLyrics({ player, onClose, leaving = false }: { player: Mob
           <strong>{track?.title || "Nothing playing"}</strong>
           <span className="m-set-row__mono">{[track?.artist_name?.toUpperCase(), synced ? "SYNCED LYRICS" : null].filter(Boolean).join(" · ")}</span>
         </span>
-        <button type="button" className="m-backbar__btn" disabled={!rateable} onClick={() => togglePlayingLike(player)} aria-label="Like" aria-pressed={isPlayingLiked(player)}>
-          <Heart size={20} strokeWidth={2} fill={isPlayingLiked(player) ? "currentColor" : "none"} />
-        </button>
+        {rateable && (
+          <button type="button" className="m-backbar__btn" onClick={() => togglePlayingLike(player)} aria-label="Like" aria-pressed={isPlayingLiked(player)}>
+            <Heart size={20} strokeWidth={2} fill={isPlayingLiked(player) ? "currentColor" : "none"} />
+          </button>
+        )}
       </div>
       <div className="m-lyrics__body"><LyricsBody lyrics={lyrics} onSeek={player.onSeek} /></div>
       <DeckProgressBar duration={state.duration_secs || track?.duration_secs || 0} onSeek={player.onSeek} />

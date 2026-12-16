@@ -19,6 +19,7 @@ export function togglePlayingLike(player: MobilePlayer) {
       cover_art_url: track.cover_art_url,
       preview_url: track.preview_url,
       duration_secs: track.duration_secs,
+      liked: isPlayingLiked(player),
     });
   } else if (isPlayingLiked(player)) player.onRemoveFeedback(track.id);
   else player.onLike(track.id);

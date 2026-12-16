@@ -42,6 +42,34 @@ test("every like and dislike control asks the rule (PC and phone)", () => {
     "src/presentation/mobile/likeTrack.ts",
     "src/hooks/app/useLikes.ts",
   ]) assert.match(read(file), /canRate|useCanRate/, file);
-  assert.match(read("src/presentation/mobile/sheets/TrackSheets.tsx"), /disabled=\{t\.localFile\}[\s\S]*disabled=\{t\.localFile\}/);
-  assert.match(read("src/components/NotInterestedButton.tsx"), /disabled=\{busy \|\| !rateable\}/);
+});
+
+test("local songs show no like or dislike at all (not greyed out)", () => {
+  const sheets = read("src/presentation/mobile/sheets/TrackSheets.tsx");
+  assert.match(sheets, /\{!t\.localFile && <SheetRow icon=\{<Heart/);
+  assert.match(sheets, /\{!t\.localFile && <SheetRow icon=\{<ThumbsDown/);
+  assert.match(read("src/components/NowPlayingBar.tsx"), /\{currentTrack && rateable && \(/);
+  assert.match(read("src/presentation/BrutalistDeck.tsx"), /\{\(!track \|\| rateable\) && \(/);
+  assert.match(read("src/presentation/BrutalistDeck.tsx"), /\{track && rateable && <NotInterestedButton/);
+  assert.match(read("src/components/views/collection/CollectionTracks.tsx"), /\{rateable && <NotInterestedButton[\s\S]*\{rateable && <button/);
+  assert.match(read("src/presentation/mobile/DeckParts.tsx"), /\{track && rateable && \(/);
+  assert.match(read("src/presentation/mobile/MiniDeck.tsx"), /\{onLike && canLike && \(/);
+  assert.match(read("src/presentation/mobile/MobileLyrics.tsx"), /\{rateable && \(/);
+  assert.match(read("src/presentation/mobile/CollectionRow.tsx"), /trailing=\{localFile \? undefined/);
+  for (const file of [
+    "src/components/NotInterestedButton.tsx",
+    "src/components/NowPlayingBar.tsx",
+    "src/components/views/LibraryView.tsx",
+    "src/components/views/collection/CollectionTracks.tsx",
+    "src/presentation/BrutalistDeck.tsx",
+    "src/presentation/mobile/DeckParts.tsx",
+    "src/presentation/mobile/MobileLyrics.tsx",
+    "src/presentation/mobile/MiniDeck.tsx",
+  ]) assert.doesNotMatch(read(file), /disabled=\{!(rateable|canLike)\}|rateable=\{/, `${file} hides instead of disabling`);
+});
+
+test("while the download folder is unknown, files wait instead of counting as local", () => {
+  const rule = read("src/services/ratingRule.ts");
+  assert.match(rule, /useCanRate\(track[^)]*\): boolean \| undefined/);
+  assert.match(rule, /if \(!dir && track\?\.file_path && !track\.file_path\.startsWith\("online:\/\/"\)\) return undefined;/);
 });

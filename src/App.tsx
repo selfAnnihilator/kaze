@@ -206,7 +206,7 @@ export const App: React.FC<{ initialSettings: AppSettings }> = ({ initialSetting
   const handleUnifiedSeek = handleSeek;
 
   const { likedPlaylistId, handleLike, handleRemoveFeedback, handleLikeOnline, handleToggleCollectionLike } = useLikes({
-    activeCollection, setActiveCollection, addAppNotification, fetchHomeOverview, fetchPlaylists, fetchTrackPlaylistMemberships, setPlaybackState, setTrackPlaylistMap, setTracks, trackPlaylistMap, tracks, playlists,
+    activeCollection, setActiveCollection, addAppNotification, fetchPlaylists, fetchTrackPlaylistMemberships, setPlaybackState, setTrackPlaylistMap, setTracks, trackPlaylistMap, tracks, playlists,
   });
 
   const {

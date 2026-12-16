@@ -118,6 +118,8 @@ export type Command =
     }
   | { command: "RemoveTrackFromPlaylist"; payload: { playlist_id: string; track_id: string };
     }
+  /** Likes or unlikes a song in one idempotent step (rating and Liked Songs together). */
+  | { command: "SetSongLiked"; payload: { track_id: string; liked: boolean; title?: string; artist?: string; album?: string; duration_secs?: number; cover_art_url?: string; preview_url?: string } }
   | { command: "LikeTrack"; payload: { track_id: string } }
   | { command: "DislikeTrack"; payload: { track_id: string } }
   | { command: "RemoveTrackFeedback"; payload: { track_id: string } }

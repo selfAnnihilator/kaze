@@ -3,12 +3,10 @@ import { canRateFile } from "../downloadsFolder";
 import type { Track } from "../types";
 
 /**
- * Songs from the user's own folders take no like or dislike, on PC and phone.
- * Online songs and Kaze's downloads (files in Kaze's folder) do. The backend
- * enforces the same rule; this decides which controls are shown as available.
+ * Songs from the user's own folders take no like or dislike, on PC and phone:
+ * their controls are not shown at all. Online songs and Kaze's downloads (files
+ * in Kaze's folder) take both. The backend enforces the same rule.
  */
-export const LOCAL_RATING_NOTE = "Songs from your own folders can't be liked or disliked";
-
 type Rateable = Partial<Pick<Track, "file_path">>;
 
 let downloadsDir: string | undefined;
@@ -32,7 +30,13 @@ export function canRate(track: Rateable | null | undefined, dir: string | undefi
   return canRateFile(track, dir);
 }
 
-/** `canRate`, re-rendering when the download folder becomes known or changes. */
-export function useCanRate(track: Rateable | null | undefined): boolean {
-  return canRate(track, useSyncExternalStore(subscribe, snapshot, snapshot));
+/**
+ * `canRate`, re-rendering when the download folder becomes known or changes.
+ * `undefined` while a file's folder can't be told yet (settings still loading):
+ * hide the controls rather than show a Kaze download as a local file.
+ */
+export function useCanRate(track: Rateable | null | undefined): boolean | undefined {
+  const dir = useSyncExternalStore(subscribe, snapshot, snapshot);
+  if (!dir && track?.file_path && !track.file_path.startsWith("online://")) return undefined;
+  return canRate(track, dir);
 }

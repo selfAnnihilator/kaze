@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { PlaybackState, Track } from "../types";
 import { NowPlayingProgressBar } from "./NowPlayingProgressBar";
-import { LOCAL_RATING_NOTE, useCanRate } from "../services/ratingRule";
+import { useCanRate } from "../services/ratingRule";
 
 export interface NowPlayingBarProps {
   onOpenQueue?: () => void;
@@ -42,6 +42,8 @@ export interface NowPlayingBarProps {
   onToggleRepeat: () => void;
   onLike: (trackId: string) => void;
   onLikeOnline?: (track: { id: string; title: string; artist: string; album?: string; cover_art_url?: string; preview_url?: string; duration_secs?: number;
+    /** What the heart showed when tapped. */
+    liked?: boolean;
   }) => void;
   isOnlineLiked?: boolean;
   onRemoveFeedback: (trackId: string) => void;
@@ -91,7 +93,8 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = React.memo(
   }) => {
     const isOnline = isOnlineTrack(currentTrack) === true;
     const isKazeDownload = useSongDownloaded(currentTrack?.id ?? "");
-    const rateable = useCanRate(currentTrack);
+    const rateable = useCanRate(currentTrack) === true;
+    const isLiked = currentTrack?.manual_like === 1 || isOnlineLiked;
     const activeTitle = currentTrack?.title || "No Track Selected";
     const activeArtist =
       currentTrack?.artist_name?.trim() ||
@@ -201,26 +204,16 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = React.memo(
               {activeArtist}
             </div>
           </div>
-          {/* Heart — works for all tracks */}
-          {currentTrack && (
+          {/* Heart and not-interested: online songs and Kaze downloads only. */}
+          {currentTrack && rateable && (
             <div style={{ display: "flex", gap: "var(--space-6)", marginLeft: "var(--space-6)" }}>
-              <NotInterestedButton key={`dislike:${currentTrack.id}`} trackId={currentTrack.id} title={currentTrack.title} notInterested={currentTrack.manual_like === -1} rateable={rateable} />
+              <NotInterestedButton key={`dislike:${currentTrack.id}`} trackId={currentTrack.id} title={currentTrack.title} notInterested={currentTrack.manual_like === -1} />
               <button
                 className="player-icon-btn"
-                disabled={!rateable}
-                title={
-                  !rateable ? LOCAL_RATING_NOTE : currentTrack.manual_like === 1 || isOnlineLiked
-                    ? "Unlike track"
-                    : "Like track"
-                }
-                aria-label={
-                  currentTrack.manual_like === 1 || isOnlineLiked
-                    ? "Unlike track"
-                    : "Like track"
-                }
+                title={isLiked ? "Unlike track" : "Like track"}
+                aria-label={isLiked ? "Unlike track" : "Like track"}
+                aria-pressed={isLiked}
                 onClick={() => {
-                  const isLiked =
-                    currentTrack.manual_like === 1 || isOnlineLiked;
                   if (isOnline && onLikeOnline) {
                     onLikeOnline({
                       id: currentTrack.id,
@@ -230,6 +223,7 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = React.memo(
                       cover_art_url: currentTrack.cover_art_url,
                       preview_url: currentTrack.preview_url,
                       duration_secs: currentTrack.duration_secs,
+                      liked: isLiked,
                     });
                   } else if (isLiked) {
                     onRemoveFeedback(currentTrack.id);
@@ -237,21 +231,9 @@ export const NowPlayingBar: React.FC<NowPlayingBarProps> = React.memo(
                     onLike(currentTrack.id);
                   }
                 }}
-                style={{
-                  color:
-                    currentTrack.manual_like === 1 || isOnlineLiked
-                      ? "var(--danger)"
-                      : "var(--text-muted)",
-                }}
+                style={{ color: isLiked ? "var(--danger)" : "var(--text-muted)" }}
               >
-                <Heart
-                  size={16}
-                  fill={
-                    currentTrack.manual_like === 1 || isOnlineLiked
-                      ? "var(--danger)"
-                      : "none"
-                  }
-                />
+                <Heart size={16} fill={isLiked ? "var(--danger)" : "none"} />
               </button>
             </div>
           )}

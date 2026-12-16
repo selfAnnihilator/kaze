@@ -4,7 +4,7 @@ import { DownloadButton } from "../../DownloadButton";
 import { NotInterestedButton } from "../../NotInterestedButton";
 import { Bookmark, BookmarkCheck, Check, Clock, Heart, ListPlus, Music2, Pause, Play, RefreshCw, Search } from "lucide-react";
 import type { CollectionDetailViewContext } from "./context";
-import { canRate, LOCAL_RATING_NOTE } from "../../../services/ratingRule";
+import { canRate } from "../../../services/ratingRule";
 
 export function CollectionTracks({ c }: { c: CollectionDetailViewContext }) {
   return (
@@ -366,8 +366,8 @@ export function CollectionTracks({ c }: { c: CollectionDetailViewContext }) {
                       {isQueued ? <Check size={15} /> : <ListPlus size={15} />}
                     </button>
 
-                    <NotInterestedButton trackId={track.id} title={track.title} rateable={rateable} />
-                    <button
+                    {rateable && <NotInterestedButton trackId={track.id} title={track.title} />}
+                    {rateable && <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
@@ -381,12 +381,11 @@ export function CollectionTracks({ c }: { c: CollectionDetailViewContext }) {
                         padding: "var(--space-4)",
                         display: "flex",
                       }}
-                      title={!rateable ? LOCAL_RATING_NOTE : isLiked ? "Unlike track" : "Like track"}
+                      title={isLiked ? "Unlike track" : "Like track"}
                       aria-label={isLiked ? "Unlike track" : "Like track"}
-                      disabled={!rateable}
                     >
                       <Heart size={15} fill={isLiked ? "var(--palette-pink-400)" : "none"} />
-                    </button>
+                    </button>}
 
                     {(() => {
                       const trackId = track.matched_local_track_id || track.id;

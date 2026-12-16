@@ -46,12 +46,12 @@ export const MiniDeck = memo(function MiniDeck({
           </div>
         </button>
         <div className="m-minideck__actions">
-          {onLike && (
+          {/* No heart for songs from the user's own folders. */}
+          {onLike && canLike && (
             <button
               type="button"
               className={`m-minideck__btn-icon ${isLiked ? "is-liked" : ""}`}
               onClick={onLike}
-              disabled={!canLike}
               aria-label={isLiked ? "Unlike" : "Like"}
             >
               <Heart size={20} strokeWidth={2} fill={isLiked ? "currentColor" : "none"} className="m-minideck__heart-icon" />

@@ -34,6 +34,7 @@ mod lifecycle_tests;
 mod listening_engagement_tests;
 mod local_rating_tests;
 mod migration_guard_tests;
+mod online_like_tests;
 mod playback_restore_tests;
 mod playback_tests;
 mod playlist_uniqueness_tests;

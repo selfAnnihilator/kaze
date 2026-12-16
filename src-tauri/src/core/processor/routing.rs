@@ -43,6 +43,7 @@ impl CoreProcessor {
             | Command::AddTrackToPlaylist { .. }
             | Command::RemoveTrackFromPlaylist { .. }
             | Command::EnsureLikedSongsPlaylist
+            | Command::SetSongLiked { .. }
             | Command::LikeTrack { .. }
             | Command::DislikeTrack { .. }
             | Command::RemoveTrackFeedback { .. } => self.collections_command(cmd).await,

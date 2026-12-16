@@ -2,10 +2,16 @@
 
 use super::routing::misrouted;
 use super::*;
+use super::likes::SongDetails;
 
 impl CoreProcessor {
     pub(super) async fn collections_command(&self, cmd: Command) -> AppResult<CommandResponse> {
         match cmd {
+            Command::SetSongLiked { track_id, liked, title, artist, album, duration_secs, cover_art_url, preview_url } => {
+                let details = SongDetails { title, artist, album, duration_secs, cover_art_url, preview_url };
+                self.set_song_liked(&track_id, liked, details).await?;
+                Ok(CommandResponse::Ok)
+            }
             Command::LikeTrack { track_id } => {
                 self.set_song_feedback(&track_id, 1).await?;
                 Ok(CommandResponse::Ok)
@@ -166,82 +172,8 @@ impl CoreProcessor {
                 cover_art_url,
                 preview_url,
             } => {
-                let track_opt = self
-                    .library_service
-                    .track_repo()
-                    .find_by_id(&track_id)
-                    .await?;
-                let needs_online_ensure = match &track_opt {
-                    None => true,
-                    Some(t) => {
-                        t.title.starts_with("itunes:")
-                            || t.title.starts_with("online:")
-                            || t.format == "online"
-                    }
-                };
-
-                if needs_online_ensure {
-                    let is_clean_title = match &title {
-                        Some(t) => {
-                            !t.trim().is_empty()
-                                && !t.starts_with("itunes:")
-                                && !t.starts_with("online:")
-                        }
-                        None => false,
-                    };
-
-                    let (t_title, t_artist, t_album, t_dur, t_cover, t_prev) = if is_clean_title {
-                        (
-                            title.unwrap_or_default(),
-                            artist,
-                            album,
-                            duration_secs,
-                            cover_art_url,
-                            preview_url,
-                        )
-                    } else {
-                        type ExtRow = (String, String, Option<String>, Option<f64>, Option<String>, Option<String>);
-                        let ext_opt: Option<ExtRow> = sqlx::query_as(
-                            "SELECT title, artist, album, duration_secs, cover_art_url, preview_url FROM external_tracks WHERE id = ?"
-                        )
-                        .bind(&track_id)
-                        .fetch_optional(&self.db_pool)
-                        .await
-                        .ok()
-                        .flatten();
-
-                        if let Some((e_title, e_artist, e_album, e_dur, e_cov, e_prev)) = ext_opt {
-                            (e_title, Some(e_artist), e_album, e_dur, e_cov, e_prev)
-                        } else {
-                            (
-                                title.unwrap_or_else(|| track_id.clone()),
-                                artist,
-                                album,
-                                duration_secs,
-                                cover_art_url,
-                                preview_url,
-                            )
-                        }
-                    };
-
-                    let _ = crate::recommendations::mixes::ensure_online_track(
-                        &self.db_pool,
-                        &OnlineTrackInput {
-                            id: &track_id,
-                            title: if t_title.is_empty() {
-                            &track_id
-                        } else {
-                            &t_title
-                        },
-                            artist: t_artist.as_deref(),
-                            album: t_album.as_deref(),
-                            duration_secs: t_dur,
-                            cover_art_url: t_cover.as_deref(),
-                            preview_url: t_prev.as_deref(),
-                        },
-                    )
-                    .await;
-                }
+                let details = SongDetails { title, artist, album, duration_secs, cover_art_url, preview_url };
+                let _ = self.ensure_online_song(&track_id, details).await;
                 self.playlist_repo
                     .add_track(&playlist_id, &track_id, None)
                     .await?;

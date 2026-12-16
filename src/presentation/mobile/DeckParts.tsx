@@ -82,15 +82,17 @@ export const DeckActions = memo(function DeckActions({ player, deck }: { player:
   const kind = isOnlineTrack(track);
   const kazeDownload = useSongDownloaded(track?.id ?? "") && kind === false;
   const canDownload = !!track && (kind !== false || kazeDownload);
-  // Songs from the user's own folders take no like or dislike: both stay, greyed out.
-  const rateable = useCanRate(track);
+  // Songs from the user's own folders take no like or dislike: neither is shown.
+  const rateable = useCanRate(track) === true;
 
   return (
     <div className="m-deck__actions-row">
-      <button type="button" className={`m-deck__action-icon ${liked ? "is-liked" : ""} ${track && !rateable ? "is-muted" : ""}`} disabled={!rateable}
-        onClick={() => togglePlayingLike(player)} aria-label={liked ? "Remove like" : "Like"} aria-pressed={liked}>
-        <Heart size={20} strokeWidth={2} fill={liked ? "currentColor" : "none"} />
-      </button>
+      {(!track || rateable) && (
+        <button type="button" className={`m-deck__action-icon ${liked ? "is-liked" : ""}`} disabled={!track}
+          onClick={() => togglePlayingLike(player)} aria-label={liked ? "Remove like" : "Like"} aria-pressed={liked}>
+          <Heart size={20} strokeWidth={2} fill={liked ? "currentColor" : "none"} />
+        </button>
+      )}
       <button type="button" className={`m-deck__action-icon ${player.isInPlaylist ? "is-liked" : ""}`} disabled={!track}
         onClick={() => track && player.onOpenAddToPlaylist?.({
           id: track.id, title: track.title, artist: track.artist_name, album: track.album_title, cover_art_url: track.cover_art_url,
@@ -107,8 +109,8 @@ export const DeckActions = memo(function DeckActions({ player, deck }: { player:
           <Download size={20} strokeWidth={2} />
         </button>
       )}
-      {track && (
-        <button type="button" className={`m-deck__action-icon ${track.manual_like === -1 ? "is-red" : ""} ${rateable ? "" : "is-muted"}`} aria-label="Not interested" disabled={!rateable}
+      {track && rateable && (
+        <button type="button" className={`m-deck__action-icon ${track.manual_like === -1 ? "is-red" : ""}`} aria-label="Not interested"
           onClick={() => openTrackSheet("not_interested", { id: track.id, title: track.title, artist: track.artist_name, album: track.album_title, cover: player.coverArtUrl })}>
           <ThumbsDown size={20} strokeWidth={2} />
         </button>

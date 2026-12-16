@@ -194,6 +194,24 @@ pub enum Command {
     },
 
     // --- User Feedback & Taste ---
+    /// Likes or unlikes a song in one idempotent step: its rating and its Liked
+    /// Songs entry are saved together. An online song's details let it be saved first.
+    SetSongLiked {
+        track_id: String,
+        liked: bool,
+        #[serde(default)]
+        title: Option<String>,
+        #[serde(default)]
+        artist: Option<String>,
+        #[serde(default)]
+        album: Option<String>,
+        #[serde(default)]
+        duration_secs: Option<f64>,
+        #[serde(default)]
+        cover_art_url: Option<String>,
+        #[serde(default)]
+        preview_url: Option<String>,
+    },
     LikeTrack {
         track_id: String,
     },

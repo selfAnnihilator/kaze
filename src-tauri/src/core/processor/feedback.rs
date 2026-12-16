@@ -47,7 +47,11 @@ impl CoreProcessor {
             .playlist_repo
             .ensure_liked_songs_playlist(&user)
             .await?;
-        let mut transaction = self.db_pool.begin().await?;
+        // IMMEDIATE takes the write lock first. A deferred transaction that reads and
+        // then writes fails at once ("database is locked") if another connection
+        // wrote in between, which happens all the time around a like (play stats,
+        // sync, taste updates). This one waits for the lock instead.
+        let mut transaction = self.db_pool.begin_with("BEGIN IMMEDIATE").await?;
         let identity = index
             .identities
             .get(track_id)
@@ -70,17 +74,22 @@ impl CoreProcessor {
             .bind(&user).bind(key).bind(track_id).bind(&identity.source_id).bind(&identity.title).bind(&identity.artist).bind(feedback).bind(timestamp).execute(&mut *transaction).await?;
 
         // One explicit opinion per recording, even when several saved IDs exist.
+        let mut unliked = Vec::new();
         for id in &ids {
             sqlx::query("UPDATE track_statistics SET manual_like=0 WHERE user_id=? AND track_id=?")
                 .bind(&user)
                 .bind(id)
                 .execute(&mut *transaction)
                 .await?;
-            sqlx::query("DELETE FROM playlist_tracks WHERE playlist_id=? AND track_id=?")
+            let removed = sqlx::query("DELETE FROM playlist_tracks WHERE playlist_id=? AND track_id=?")
                 .bind(&liked)
                 .bind(id)
                 .execute(&mut *transaction)
-                .await?;
+                .await?
+                .rows_affected();
+            if removed > 0 && !(feedback == 1 && id.as_str() == track_id) {
+                unliked.push(id.clone());
+            }
             if feedback == -1 {
                 sqlx::query("DELETE FROM playlist_tracks WHERE track_id=? AND playlist_id IN (SELECT id FROM playlists WHERE user_id=? AND is_smart_mix=1)").bind(id).bind(&user).execute(&mut *transaction).await?;
             }
@@ -91,10 +100,11 @@ impl CoreProcessor {
             .bind(&user)
             .execute(&mut *transaction)
             .await?;
-        transaction.commit().await?;
+        tombstone_liked_entries(&mut transaction, &user, &liked, &unliked).await?;
         if feedback == 1 {
-            self.playlist_repo.add_track(&liked, track_id, None).await?;
+            add_liked_entry(&mut transaction, &user, &liked, track_id).await?;
         }
+        transaction.commit().await?;
         if feedback == -1 {
             self.playback_service
                 .remove_recommended_songs(&user, &ids)
@@ -244,4 +254,30 @@ impl CoreProcessor {
                 .unwrap_or(serde_json::Value::Null),
         )
     }
+}
+
+// Liked Songs changes are written in the same transaction as the rating, so
+// the two never disagree.
+
+/// Every removed Liked Songs entry gets a tombstone, so the next cloud pull can't bring it back.
+async fn tombstone_liked_entries(tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>, user: &str, liked: &str, unliked: &[String]) -> AppResult<()> {
+    let now = chrono::Utc::now().timestamp();
+    for id in unliked {
+        let entity = format!("{liked}:{id}");
+        sqlx::query("INSERT INTO sync_tombstones (id, user_id, entity_type, entity_id, deleted_at) VALUES (?, ?, 'playlist_song', ?, ?) ON CONFLICT(id) DO UPDATE SET deleted_at = excluded.deleted_at")
+            .bind(format!("{user}:playlist_song:{entity}")).bind(user).bind(&entity).bind(now)
+            .execute(&mut **tx).await?;
+    }
+    Ok(())
+}
+
+/// Adds a liked song to Liked Songs (a no-op when it's already there) and drops its old tombstone.
+async fn add_liked_entry(tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>, user: &str, liked: &str, track_id: &str) -> AppResult<()> {
+    sqlx::query("DELETE FROM sync_tombstones WHERE user_id=? AND entity_type='playlist_song' AND entity_id=?")
+        .bind(user).bind(format!("{liked}:{track_id}"))
+        .execute(&mut **tx).await?;
+    sqlx::query("INSERT OR IGNORE INTO playlist_tracks (playlist_id, track_id, position, added_at) SELECT ?, ?, COALESCE(MAX(position), -1) + 1, ? FROM playlist_tracks WHERE playlist_id = ?")
+        .bind(liked).bind(track_id).bind(chrono::Utc::now().timestamp()).bind(liked)
+        .execute(&mut **tx).await?;
+    Ok(())
 }

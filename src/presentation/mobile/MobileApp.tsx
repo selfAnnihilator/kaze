@@ -65,7 +65,7 @@ export function MobileApp({ c: viewContext, player: playback, deck, overlays }: 
   if (c.activeCollection) body = <CollectionPane c={c} />;
   else if (page && page !== "lyrics") body = <MobilePageView c={c} page={page} />;
 
-  const canLike = useCanRate(player.currentTrack);
+  const canLike = useCanRate(player.currentTrack) === true;
   return (
     <InterfaceContext.Provider value="mobile">
       <MobileNavContext.Provider value={nav}>

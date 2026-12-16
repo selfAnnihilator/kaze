@@ -6,6 +6,7 @@ mod sessions;
 mod construction;
 mod lifecycle;
 mod feedback;
+mod likes;
 mod account;
 mod collections;
 mod discovery;
