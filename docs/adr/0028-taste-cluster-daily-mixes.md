@@ -16,4 +16,4 @@ Alternatives: k-means over genre vectors would need a fixed k and gives unstable
 
 Consequences: the cost is one extra `artist_similarity` query over at most 40×40 pairs per day. No frontend change is needed, because `DiscoveryView` renders smart mixes generically. Cluster membership shifts as taste changes, so "Daily Mix 2" is not guaranteed to keep the same style from day to day.
 
-Tests: `src-tauri/tests/daily_cluster_tests.rs` covers two disjoint genre groups producing 2 deterministic clusters, similarity linking artists across genres, a history of rock plus jazz persisting `daily:1` and `daily:2` with one genre each while deleting an expired `daily:3`, and a cold start keeping the single `daily`.
+Tests: `src-tauri/tests/all/daily_cluster_tests.rs` covers two disjoint genre groups producing 2 deterministic clusters, similarity linking artists across genres, a history of rock plus jazz persisting `daily:1` and `daily:2` with one genre each while deleting an expired `daily:3`, and a cold start keeping the single `daily`.

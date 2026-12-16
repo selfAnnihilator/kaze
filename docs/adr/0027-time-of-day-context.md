@@ -18,4 +18,4 @@ Alternatives: hour-of-day histograms would need much more data per bucket. Weekd
 
 Consequences: the weight is small (0.08, below the 0.12 for similarity), so context nudges ordering without overriding taste or the familiarity dial. Buckets are recomputed with the taste profile and cost no extra queries.
 
-Tests: `src-tauri/tests/context_taste_tests.rs` covers day-part boundaries and the after-midnight rule; lift for a style concentrated in one part versus zero for one played everywhere; buckets under 20 listens being absent; and a real taste profile learning evening jazz and morning rock from history. `tests/homeFlowUx.test.mjs` covers the explanation copy.
+Tests: `src-tauri/tests/all/context_taste_tests.rs` covers day-part boundaries and the after-midnight rule; lift for a style concentrated in one part versus zero for one played everywhere; buckets under 20 listens being absent; and a real taste profile learning evening jazz and morning rock from history. `tests/homeFlowUx.test.mjs` covers the explanation copy.

@@ -28,7 +28,7 @@ Consequences:
 
 Migration log: `20261112000000` artist similarity, `20261112010000` entity feedback, `20261112020000` audio features, `20261112030000` exploration slots (`ADD COLUMN rec_slot`). All are additive.
 
-Tests: `src-tauri/tests/migration_guard_tests.rs`
+Tests: `src-tauri/tests/all/migration_guard_tests.rs`
 - A profile with an unknown applied migration still opens. Without the fix, this fails with the 2.0.5 error.
 - A pending migration produces a backup that holds the pre-migration state.
 - New and current profiles are not copied.

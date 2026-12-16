@@ -22,7 +22,7 @@ Consequences:
 - A track can be re-labelled when it is enqueued again; the latest assignment wins for attribution.
 - Non-Flow listens are never stamped, so library play does not skew the tuner.
 
-Tests: `src-tauri/tests/exploration_tests.rs`
+Tests: `src-tauri/tests/all/exploration_tests.rs`
 - Pure bias signs, bounds and minimums.
 - Completed explore listens raise the bias and skipped ones lower it.
 - Listens older than the window are ignored.

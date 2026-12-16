@@ -68,14 +68,14 @@ A single function over 500 lines (`flow/candidates.rs`, `coordinator/for_you.rs`
 ## 3. Interfaces and compatibility
 
 - New IPC fields (`Command` / `Query` / events) are optional with `#[serde(default)]`, so older frontends and saved state keep working. Add new commands; don't change existing ones.
-- **Migrations are additive only** ([ADR 0031](adr/0031-additive-migrations-and-downgrade.md)): `CREATE … IF NOT EXISTS` and `ADD COLUMN`; never drop, rename or repurpose. Kaze ignores migrations from newer versions and backs up the profile before migrating. Every new migration still gets a line in ADR 0031's migration log, and the count in `src-tauri/tests/download_folder_tests.rs` must be updated; `audit:conventions` flags it so that this is deliberate.
+- **Migrations are additive only** ([ADR 0031](adr/0031-additive-migrations-and-downgrade.md)): `CREATE … IF NOT EXISTS` and `ADD COLUMN`; never drop, rename or repurpose. Kaze ignores migrations from newer versions and backs up the profile before migrating. Every new migration still gets a line in ADR 0031's migration log, and the count in `src-tauri/tests/all/download_folder_tests.rs` must be updated; `audit:conventions` flags it so that this is deliberate.
 - Keep the schema stable. Derive values from data you already have (for example, the Local/Downloads split comes from path prefixes).
 - Files Kaze didn't create are never deleted or moved. Only files in the Kaze download folder are.
 
 ## 4. Tests
 
 - Every feature has tests next to its domain:
-  - `src-tauri/tests/<feature>_tests.rs` for backend behaviour;
+  - `src-tauri/tests/all/<feature>_tests.rs` for backend behaviour, listed as `mod <feature>_tests;` in `tests/all/main.rs`. All Rust integration tests build as one test program (`cargo test --test all`); a file directly in `tests/` would become a separate program and link the whole backend again;
   - `tests/<feature>.test.mjs` for frontend logic. Export pure functions so they can be tested directly.
 - Tests use temporary directories and in-memory databases, **never the real profile**. Tests that log in call `cloud::credentials::use_isolated_store()`.
 - A bug fix comes with a test that fails without the fix.

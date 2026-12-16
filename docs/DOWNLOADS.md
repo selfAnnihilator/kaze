@@ -35,6 +35,6 @@ The `download_tasks` table: id, provider, title, artist, album, filename, `desti
 
 ## Tests
 
-- `src-tauri/tests/download_folder_tests.rs`: folder ownership, relocation, adoption and removal back to online. It includes `a_file_outside_the_kaze_folder_is_never_deleted`.
-- `src-tauri/tests/download_tests.rs`: the task lifecycle.
+- `src-tauri/tests/all/download_folder_tests.rs`: folder ownership, relocation, adoption and removal back to online. It includes `a_file_outside_the_kaze_folder_is_never_deleted`.
+- `src-tauri/tests/all/download_tests.rs`: the task lifecycle.
 - `tests/downloadsView.test.mjs` and `tests/songControls.test.mjs`: exact-id ✓ state, scoped lists and the remove flow.

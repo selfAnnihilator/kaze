@@ -15,4 +15,4 @@ Decision:
 
 Consequences: liking one song no longer implies liking the artist, and Flow sounds like a style radio. A new user's artist affinities grow more slowly. The starter-setup floor (0.35) still covers cold start.
 
-Tests: `src-tauri/tests/taste_saturation_tests.rs`, plus `flow_tests.rs` (`two_listens_do_not_flood_flow_across_refills` and `steering_runs_unfamiliar_to_familiar`, `most_played_artist_does_not_flood_familiar_flow`, `most_played_artist_does_not_flood_smart_mixes`).
+Tests: `src-tauri/tests/all/taste_saturation_tests.rs`, plus `flow_tests.rs` (`two_listens_do_not_flood_flow_across_refills` and `steering_runs_unfamiliar_to_familiar`, `most_played_artist_does_not_flood_familiar_flow`, `most_played_artist_does_not_flood_smart_mixes`).

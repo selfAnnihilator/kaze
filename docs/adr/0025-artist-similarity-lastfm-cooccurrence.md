@@ -18,4 +18,4 @@ Privacy: only artist names leave the device. Kaze sends no account, scrobbles, l
 
 Consequences: unknown artists who share fans with the user's favourites rise in Flow's unfamiliar side and in Discovery, and the reason names the seed artist. Similarity can only add, so a missing graph (offline, no key, new library) behaves exactly like before. Last.fm data skews toward Western catalogues, so personal co-occurrence weighs more and covers what Last.fm lacks.
 
-Tests: `src-tauri/tests/artist_similarity_tests.rs` covers co-occurrence scoring and rebuild, the Last.fm parser fixtures (no network), index ordering and seed exclusion, and Flow ranking a similar unknown artist above an unrelated one.
+Tests: `src-tauri/tests/all/artist_similarity_tests.rs` covers co-occurrence scoring and rebuild, the Last.fm parser fixtures (no network), index ordering and seed exclusion, and Flow ranking a similar unknown artist above an unrelated one.

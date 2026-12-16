@@ -357,8 +357,8 @@ fn compressed_decoder_seeks_while_download_is_incomplete() {
     use music_player_backend::playback::decoder::SymphoniaSource;
     use rodio::Source;
     for (extension, audio) in [
-        ("mp3", include_bytes!("fixtures/seek-tone.mp3").as_slice()),
-        ("m4a", include_bytes!("fixtures/seek-tone.m4a").as_slice()),
+        ("mp3", include_bytes!("../fixtures/seek-tone.mp3").as_slice()),
+        ("m4a", include_bytes!("../fixtures/seek-tone.m4a").as_slice()),
     ] {
         let dir = tempdir().unwrap();
         let path = dir.path().join("compressed.part");
@@ -405,7 +405,7 @@ fn native_paused_stream_seeks_before_completion() {
         backend::{AudioBackend, RodioAudioBackend},
         decoder::{PlayerSource, SymphoniaSource},
     };
-    let audio = include_bytes!("fixtures/seek-tone.m4a");
+    let audio = include_bytes!("../fixtures/seek-tone.m4a");
     let dir = tempdir().unwrap();
     let path = dir.path().join("native.part");
     let split = audio.len() * 3 / 4;

@@ -8,6 +8,12 @@ resolver = "2"
 lto = "thin"
 codegen-units = 1
 
+# Libraries carry no debug info in dev and test builds. With it, every test
+# program was ~520 MB and linking them took most of `cargo test`. Kaze's own
+# crates keep full debug info, so backtraces through our code keep file and line.
+[profile.dev.package."*"]
+debug = false
+
 # Cover-art decoding and resizing are far too slow unoptimised: in `tauri dev`
 # a 1024px cover took seconds and covers appeared blank for a minute. Only
 # these crates are optimised, so dev rebuilds of the app itself stay fast.

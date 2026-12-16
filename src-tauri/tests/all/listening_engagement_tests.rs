@@ -442,7 +442,7 @@ async fn new_policy_expires_only_automatic_mix_caches() {
     let pool = create_in_memory_pool().await.unwrap();
     sqlx::query("INSERT INTO playlists(id,name,user_id,is_smart_mix,expires_at,created_at,updated_at) VALUES('auto','Auto','default',1,9999999999,1,1),('manual','Manual','default',0,9999999999,1,1)").execute(&pool).await.unwrap();
     sqlx::raw_sql(include_str!(
-        "../migrations/20261028020000_listening_engagement_mix_refresh.sql"
+        "../../migrations/20261028020000_listening_engagement_mix_refresh.sql"
     ))
     .execute(&pool)
     .await

@@ -16,4 +16,4 @@ Decision:
 
 Consequences: one click removes an artist everywhere, including features and similarity seeds, and stays reversible. "Less like this" is soft and temporary, so a passing mood does not permanently distort taste. `GetRecommendationFeedback` now also reports tracks hidden by an artist block, which is the intended Settings behaviour.
 
-Tests: `src-tauri/tests/entity_feedback_tests.rs` covers penalty size, credit matching and 90-day decay; block precedence and per-user isolation; a blocked artist being absent from Flow, the Daily mix, the taste profile and `SongSignals`, with Clear restoring it; and "less" halving affinity and lowering the Flow score without blocking.
+Tests: `src-tauri/tests/all/entity_feedback_tests.rs` covers penalty size, credit matching and 90-day decay; block precedence and per-user isolation; a blocked artist being absent from Flow, the Daily mix, the taste profile and `SongSignals`, with Clear restoring it; and "less" halving affinity and lowering the Flow score without blocking.

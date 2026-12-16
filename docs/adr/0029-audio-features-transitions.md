@@ -23,7 +23,7 @@ Consequences:
 - Tempo octave errors (detecting half or double tempo) are absorbed by the octave-tolerant distance.
 - Online songs never get features, so heavily online Flows see little smoothing.
 
-Tests: `src-tauri/tests/audio_features_tests.rs`
+Tests: `src-tauri/tests/all/audio_features_tests.rs`
 - The fixture MP3 gives finite descriptors.
 - A synthetic 120 BPM click track measures within ±3 BPM.
 - Silence has no tempo.

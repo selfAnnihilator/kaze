@@ -22,7 +22,7 @@ Consequences:
 - Tags carry the source id, so adoption after a reinstall restores the ✓ state.
 - Statistics merge into the online song. Per-device rows are summed.
 
-Tests: `src-tauri/tests/download_folder_tests.rs`
+Tests: `src-tauri/tests/all/download_folder_tests.rs`
 - Relocation keeps library rows.
 - Adoption.
 - Exact-id rows.
