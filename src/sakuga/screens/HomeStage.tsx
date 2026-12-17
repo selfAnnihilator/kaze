@@ -1,7 +1,9 @@
 import { memo } from "react";
 import { ListMusic, Maximize2, MicVocal } from "lucide-react";
 import type { NowPlayingBarProps } from "../../components/NowPlayingBar";
-import { Cover, HeroTexture, Sfx, SkButton } from "../parts";
+import { Cover, HeroTexture, SkButton } from "../parts";
+import { BeatSfx } from "../player/BeatSfx";
+import { isOnlineTrack } from "../../trackKind";
 import { SeekBar } from "../player/SeekBar";
 import { LikeButton, Transport, Volume } from "../player/Transport";
 
@@ -14,14 +16,13 @@ export const HomeStage = memo(function HomeStage({ p, onOpenOrigin, onFullscreen
   const status = p.isLoading ? "LOADING" : state.is_playing ? "NOW PLAYING" : track ? "PAUSED" : "READY";
   return (
     <div className="sk-home">
-      <section className="sk-panel sk-hero" aria-label="Cover">
+      <section className={`sk-panel sk-hero sk-beat-host${state.is_playing ? " is-playing" : ""}`} aria-label="Cover">
         <HeroTexture />
         <span className="sk-chip"><span className="sk-dot" aria-hidden="true" />{status}</span>
         <div className="sk-hero-cover">
           <Cover className="sk-cover--hero" src={p.coverArtUrl || track?.cover_art_url} trackId={track?.id} alt={track?.title} />
         </div>
-        <Sfx word="ドン!" className="sk-sfx--hero" />
-        <Sfx word="ゴゴゴ" className="sk-sfx--rumble" />
+        <BeatSfx trackId={track?.id} online={isOnlineTrack(track)} playing={state.is_playing} />
       </section>
       <section className="sk-player" aria-label="Player" aria-live="polite">
         <div className="sk-title-block">

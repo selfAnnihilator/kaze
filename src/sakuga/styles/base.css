@@ -5,28 +5,6 @@
   font-family: var(--font-sans);
 }
 
-.sk-startup {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: var(--space-16);
-  height: 100dvh;
-  background: var(--sk-paper);
-  color: var(--sk-ink);
-  font: var(--weight-black) var(--fs-40) / 1 var(--font-sans);
-}
-.sk-startup [lang="ja"] {
-  display: grid;
-  place-items: center;
-  width: calc(72 * var(--space-unit));
-  height: calc(72 * var(--space-unit));
-  border: var(--sk-bw) solid var(--sk-ink);
-  border-radius: var(--sk-r);
-  background: var(--sk-acc);
-  box-shadow: var(--sk-sh);
-  color: var(--sk-paper);
-  font-family: var(--font-sakuga-jp);
-}
 .sk-startup p {
   font: var(--weight-semibold) var(--fs-16) / 1.4 var(--font-sans);
 }
@@ -64,7 +42,7 @@
   font-family: var(--font-sakuga-jp);
   font-weight: var(--weight-black);
   color: var(--sk-acc);
-  text-shadow: var(--space-4) var(--space-4) 0 var(--sk-ink);
+  text-shadow: var(--space-4) var(--space-4) 0 var(--sk-line);
   pointer-events: none;
   user-select: none;
   line-height: 1;
@@ -123,7 +101,7 @@
 /* The shared overlays (toasts, dialogs) on paper. */
 :root[data-ui="sakuga"] .toast,
 :root[data-ui="sakuga"] [role="dialog"] {
-  border: var(--sk-bw) solid var(--sk-ink);
+  border: var(--sk-bw) solid var(--sk-line);
   box-shadow: var(--sk-sh);
 }
 

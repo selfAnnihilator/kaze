@@ -1,0 +1,334 @@
+/* Sakuga on Android: the player, lyrics, sheets and bell popup (Figma E1–E3, F3, G1–G2),
+   plus Sakuga shapes for the phone's shared overlays (sign in, first run, import, toasts). */
+.skp-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.skp-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--sk-line) 45%, transparent);
+  animation: skp-fade var(--duration-fast) var(--ease-out);
+}
+.skp-scrim--light {
+  background: color-mix(in srgb, var(--sk-line) 22%, transparent);
+}
+.skp-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-height: 86dvh;
+  padding: var(--space-10) var(--skp-pad) calc(var(--space-20) + env(safe-area-inset-bottom, 0));
+  border: var(--sk-bw) solid var(--sk-line);
+  border-bottom: 0;
+  border-radius: var(--radius-24) var(--radius-24) 0 0;
+  background: var(--sk-paper);
+  animation: skp-rise var(--duration-base) var(--ease-emphasized);
+}
+.skp-grabber {
+  align-self: center;
+  width: calc(44 * var(--space-unit));
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--sk-track);
+}
+.skp-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.skp-sheet-head h2 {
+  flex: 1;
+  overflow: hidden;
+  font-size: var(--fs-20);
+  font-weight: var(--weight-black);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skp-upnext {
+  height: 78dvh;
+}
+.skp-sheet-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.skp-queue-row .sk-num {
+  width: calc(24 * var(--space-unit));
+  color: var(--sk-num);
+  font-weight: var(--weight-black);
+}
+.skp-queue-row.is-current .sk-num {
+  color: var(--sk-acc);
+}
+.skp-song-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-4) 0 var(--space-12);
+  border-bottom: var(--sk-bw-thin) solid var(--sk-track);
+}
+.skp-song-head .sk-cover--thumb {
+  width: calc(56 * var(--space-unit));
+}
+.skp-song-head strong {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+.skp-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  width: 100%;
+  height: calc(50 * var(--space-unit));
+  padding: 0 var(--space-6);
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-15);
+  font-weight: var(--weight-bold);
+  text-align: left;
+}
+.skp-action.is-danger {
+  color: var(--sk-acc);
+}
+
+/* The full-screen player and lyrics slide up over everything. */
+.skp-player {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-player);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  padding: env(safe-area-inset-top, 0) var(--space-22) calc(var(--space-20) + env(safe-area-inset-bottom, 0));
+  overflow: hidden;
+  background: var(--sk-paper);
+  animation: skp-rise var(--duration-base) var(--ease-emphasized);
+}
+.skp-player > *:not(.sk-hero-texture) {
+  position: relative;
+}
+.skp-origin {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+.skp-origin strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-13);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skp-player-art {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-height: 0;
+}
+.skp-player-art .sk-cover--hero {
+  width: min(100%, 44dvh);
+}
+.skp-player-art .sk-sfx--hero {
+  right: 0;
+  bottom: 6%;
+  font-size: var(--fs-64);
+}
+.skp-player-art .sk-sfx--rumble {
+  top: 0;
+  bottom: auto;
+  left: 0;
+  font-size: var(--fs-30);
+}
+.skp-player-title {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-12);
+}
+.skp-player-title .sk-track-text strong {
+  font-size: var(--fs-28);
+  font-weight: var(--weight-black);
+  white-space: normal;
+}
+.skp-player .sk-transport {
+  justify-content: space-between;
+}
+.skp-player-extras {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.skp-lyrics-song {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-width: 0;
+}
+.skp-lyrics-song .sk-track-text { min-width: 0; }
+.skp-lyrics-song .sk-track-text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skp-lyrics-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.skp-lyrics-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-18);
+  margin: 0;
+  padding: var(--space-24) 0;
+  list-style: none;
+}
+.skp-lyrics-lines button,
+.skp-lyrics-plain p {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sk-ink);
+  font-size: var(--fs-22);
+  font-weight: var(--weight-black);
+  line-height: 1.2;
+  text-align: left;
+  opacity: 0.35;
+}
+.skp-lyrics-plain p { opacity: 0.8; }
+.skp-lyrics-lines .is-past button { opacity: 0.2; }
+.skp-lyrics-lines .is-now button {
+  font-size: var(--fs-30);
+  opacity: 1;
+  box-shadow: 0 var(--space-6) 0 var(--sk-acc);
+}
+.skp-lyrics-sfx {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-20);
+  font-size: var(--fs-34);
+  transform: rotate(-8deg);
+}
+.skp-lyrics-deck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+}
+.skp-lyrics-deck .sk-transport { justify-content: center; }
+
+/* The bell popup hangs under the top bar. */
+.skp-bell-popup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-height: 70dvh;
+  margin: calc(64 * var(--space-unit) + env(safe-area-inset-top, 0)) var(--skp-pad) auto;
+  padding: var(--space-14);
+  animation: skp-drop var(--duration-fast) var(--ease-out);
+}
+.skp-layer:has(.skp-bell-popup) { justify-content: flex-start; }
+.skp-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.skp-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: calc(60 * var(--space-unit));
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-12);
+}
+.skp-note.is-unread {
+  border: var(--sk-bw-thin) solid var(--sk-line);
+  background: var(--sk-wash);
+}
+.skp-note-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(36 * var(--space-unit));
+  height: calc(36 * var(--space-unit));
+  border: var(--sk-bw-thin) solid var(--sk-line);
+  border-radius: var(--radius-10);
+  background: var(--sk-soft);
+  color: var(--sk-line);
+}
+.skp-note--success .skp-note-icon { background: var(--sk-pri); }
+.skp-note--error .skp-note-icon,
+.skp-note--warning .skp-note-icon { background: var(--sk-acc); }
+
+/* Sakuga dialogs on a phone: full width, near the bottom of the screen. */
+.sk-phone .sk-dialog {
+  width: calc(100% - 2 * var(--skp-pad));
+  max-width: none;
+}
+
+/* The shared phone overlays, drawn in Sakuga shapes. */
+.sk-phone .m-dialog { background: color-mix(in srgb, var(--sk-line) 45%, transparent); }
+.sk-phone .m-dialog__card,
+.sk-phone .m-notice {
+  border: var(--sk-bw) solid var(--sk-line);
+  border-radius: var(--sk-r);
+  box-shadow: var(--sk-sh);
+  overflow: hidden;
+}
+.sk-phone .m-toast {
+  border: var(--sk-bw) solid var(--sk-line);
+  border-radius: var(--radius-14);
+  background: var(--sk-solid);
+  color: var(--sk-on-solid);
+  box-shadow: var(--sk-sh-sm);
+}
+.sk-phone .m-btn {
+  border: var(--sk-bw) solid var(--sk-line);
+  border-radius: var(--radius-12);
+  background: var(--sk-pri);
+  color: var(--sk-on-pri);
+  box-shadow: var(--sk-sh-sm);
+  letter-spacing: 0;
+}
+.sk-phone .m-btn--outline {
+  background: var(--sk-card);
+  color: var(--sk-ink);
+}
+.sk-phone .m-field {
+  border: var(--sk-bw) solid var(--sk-line);
+  border-radius: var(--radius-12);
+  background: var(--sk-card);
+}
+.sk-phone .m-display { letter-spacing: -0.02em; }
+
+@keyframes skp-rise {
+  from { transform: translateY(12%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes skp-drop {
+  from { transform: translateY(calc(-1 * var(--space-12))); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes skp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skp-sheet,
+  .skp-player,
+  .skp-scrim,
+  .skp-bell-popup { animation: none; }
+}

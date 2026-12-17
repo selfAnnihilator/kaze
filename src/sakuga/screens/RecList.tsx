@@ -8,6 +8,7 @@ import { react } from "../fx";
 import { SongMenuButton } from "../menu/SongMenu";
 import { recTarget } from "../menu/targets";
 import { isOwned } from "./searchModel";
+import { Skeleton } from "../loaders";
 
 export const recId = (r: DiscoveryRecommendation) => r.external_track_id || `${r.provider}:${r.provider_id}`;
 
@@ -41,7 +42,7 @@ export function RecList({ c, title, items, loading, empty, kana, aside, start = 
   return (
     <section className="sk-panel sk-rec-panel" aria-label={title}>
       <header className="sk-panel-head sk-panel-head--rule"><h2>{title}{kana && <span className="sk-kana">{kana}</span>}</h2>{aside}</header>
-      {loading && items.length === 0 ? <p className="sk-empty">Loading…</p>
+      {loading && items.length === 0 ? <Skeleton label={`Loading ${title}`} />
         : items.length === 0 ? <p className="sk-empty">{empty}</p>
         : <div className="sk-rec-body"><WindowedList items={items} renderItem={row} rowHeight={64} label={title} fill /></div>}
     </section>

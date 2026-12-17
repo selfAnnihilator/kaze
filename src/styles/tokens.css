@@ -481,12 +481,25 @@
   --sk-acc: #ff5fa8;
   --sk-wash: #f4f3ff;
   --sk-on-pri: #ffffff;
+  /* Roles: line art (outlines, print shadows), solid ink fills, texture. Light: all ink. */
+  --sk-line: var(--sk-ink);
+  --sk-solid: var(--sk-ink);
+  --sk-on-solid: var(--sk-paper);
+  --sk-shadow: var(--sk-soft);
+  --sk-dot: var(--sk-soft);
+  --sk-speed: var(--sk-ink);
+  --sk-num: var(--sk-soft);
   --sk-bw: calc(3.2 * var(--space-unit));
   --sk-bw-thin: calc(2 * var(--space-unit));
   --sk-r: calc(15 * var(--radius-unit));
-  --sk-sh: calc(6 * var(--space-unit)) calc(7 * var(--space-unit)) 0 var(--sk-soft);
-  --sk-sh-sm: calc(3 * var(--space-unit)) calc(4 * var(--space-unit)) 0 var(--sk-soft);
+  --sk-sh: calc(6 * var(--space-unit)) calc(7 * var(--space-unit)) 0 var(--sk-shadow);
+  --sk-sh-sm: calc(3 * var(--space-unit)) calc(4 * var(--space-unit)) 0 var(--sk-shadow);
   --sk-deck-width: calc(380 * var(--space-unit));
+  /* The phone's Interface style previews: Brutalist ink-black and the Sakuga Dark night. */
+  --sk-preview-brutal: #0a0a0b;
+  --sk-preview-brutal-ink: #c6c0b4;
+  --sk-preview-brutal-accent: #fb615a;
+  --sk-preview-night: #17152b;
   --font-sakuga-jp: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
   /* Shared overlays (toasts, dialogs) read the semantic tokens. */
   --bg-main: var(--sk-paper);
@@ -507,9 +520,49 @@
   /* Toasts and shared dialogs are drawn for dark themes; on paper they turn light,
      the overlay is an ink tint and the soft drop shadows give way to the hard ones. */
   --palette-slate-900-a95: var(--sk-card);
-  --shade-75: color-mix(in srgb, var(--sk-ink) 28%, transparent);
+  --shade-75: color-mix(in srgb, var(--sk-line) 28%, transparent);
   --shade-65: transparent;
   --shade-60: transparent;
   --shade-50: transparent;
   color-scheme: light;
+}
+
+/* Sakuga Dark: a night scene of the same drawing, not an inversion. Line art and print
+   shadows stay dark ink; surfaces step up in light (paper < card < wash); light is kept
+   for text and icons; pink and lavender carry emphasis with ink text on them. */
+:root[data-ui="sakuga"][data-theme="dark"] {
+  --sk-paper: #17152b;
+  --sk-card: #221f3c;
+  --sk-wash: #2e2a4f;
+  --sk-ink: #edecf8;
+  --sk-dim: #9d99c3;
+  --sk-track: #3a3663;
+  --sk-on-pri: #0b0a16;
+  --sk-line: #0b0a16;
+  --sk-solid: var(--sk-pri);
+  --sk-on-solid: #0b0a16;
+  --sk-shadow: #0b0a16;
+  --sk-dot: #2c2950;
+  --sk-speed: #2a2748;
+  --sk-num: #8e89e2;
+  color-scheme: dark;
+}
+
+/* Sakuga on Android reuses the phone's shared overlays (sign in, toasts, first run, import),
+   which read the --m-* tokens: draw them in Sakuga's paper, ink, lavender and pink. */
+:root[data-ui="sakuga"][data-interface="mobile"] {
+  --ui-radius: var(--sk-r);
+  --font-mono: var(--font-sans);
+  --m-paper: var(--sk-paper);
+  --m-ink: var(--sk-ink);
+  --m-muted: var(--sk-dim);
+  --m-red: var(--sk-acc);
+  --m-wash: var(--sk-wash);
+  --m-line: var(--sk-line);
+  --m-sand-200: var(--sk-soft);
+  --m-sand-100: var(--sk-wash);
+  --m-groove: var(--sk-track);
+  --m-shadow: var(--sk-shadow);
+  --m-dim: var(--sk-line);
+  --m-red-deep: var(--sk-acc);
 }

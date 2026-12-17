@@ -4,6 +4,7 @@ import type { AppViewsContext } from "../../components/layout/appViews/context";
 import { useProfileStats, MONTHS, type ProfileStats } from "../../presentation/mobile/profile/useProfileStats";
 import { useProfilePhoto as usePhoto } from "../../hooks/useProfilePhoto";
 import { Cover, pad2, SkButton } from "../parts";
+import { Skeleton } from "../loaders";
 import { react } from "../fx";
 
 const TOP = 5;
@@ -90,7 +91,7 @@ function MonthGraph({ p }: { p: ProfileStats }) {
         <SkButton size="sm" icon aria-label="Previous month" disabled={!p.canPrevMonth} onClick={() => p.stepMonth(-1)}><ChevronLeft size={16} /></SkButton>
         <SkButton size="sm" icon aria-label="Next month" disabled={!p.canNextMonth} onClick={() => p.stepMonth(1)}><ChevronRight size={16} /></SkButton>
       </header>
-      {points.length === 0 ? <p className="sk-empty">{p.loading ? "Loading…" : "No listening this month yet."}</p> : (
+      {points.length === 0 ? (p.loading ? <Skeleton rows={3} label="Loading your listening" /> : <p className="sk-empty">No listening this month yet.</p>) : (
         <div className="sk-bars" role="img" aria-label={`Daily listening, highest ${listenTime(max)}`}>
           {points.map((d) => (
             <span key={d.date} className={`sk-bar${d.date === today ? " is-today" : ""}`} title={`${d.date}: ${listenTime(d.total_seconds)}`}

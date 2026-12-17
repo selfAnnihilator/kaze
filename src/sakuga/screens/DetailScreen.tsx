@@ -90,7 +90,7 @@ export const CollectionScreen = memo(function CollectionScreen({ c }: { c: AppVi
         <SkButton icon size="md" aria-label="Shuffle" disabled={!items.length} onClick={() => void c.handleShuffleCollection()} fx="press"><Shuffle size={18} /></SkButton>
       </>}
       list={<TrackList rows={items.map((t) => collectionRow(t, c.likedTrackIds))} currentId={c.playbackState.current_track?.id}
-        playing={c.playbackState.is_playing} loadingId={c.loadingTrackId}
+        playing={c.playbackState.is_playing} loadingId={c.loadingTrackId} loading={c.isLoadingCollectionTracks}
         onPlay={(row) => { const item = byId.get(row.id); if (item) void c.handlePlayCollectionTrack(item); }}
         onToggleLike={(row) => { const item = byId.get(row.id); if (item) void c.handleToggleCollectionLike(item, !!row.liked); }}
         menu={(row) => { const item = byId.get(row.id); return item ? collectionTarget(item) : null; }} />}

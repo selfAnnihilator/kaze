@@ -1,0 +1,483 @@
+/* Sakuga on Android: shell, top bar, tabs, mini deck and Home (Figma "Sakuga / Android" B1/B2).
+   Screens: phone-screens.css. Player, sheets and popups: phone-overlays.css. */
+.sk-app.sk-phone {
+  --skp-pad: var(--space-18);
+  --skp-tabbar: calc(78 * var(--space-unit));
+  --skp-mini: calc(78 * var(--space-unit));
+  --skp-topbar: calc(58 * var(--space-unit));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: env(safe-area-inset-top, 0) 0 0;
+  gap: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sk-phone .sk-button:not(:disabled):hover { transform: none; }
+/* The desktop's small-window rules hide these; a phone shows them. */
+.sk-phone .sk-brand-word { display: inline; }
+.sk-phone .sk-sfx--rumble { display: block; }
+.skp-screen {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.skp-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-height: 0;
+  padding: 0 var(--skp-pad);
+}
+.skp-fill {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-height: 0;
+  padding-bottom: var(--space-8);
+}
+.skp-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.skp-page > .skp-scroll {
+  margin: 0 calc(-1 * var(--skp-pad));
+  padding: var(--space-4) var(--skp-pad) var(--space-24);
+}
+.skp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+/* In a scrolling stack, panels keep their own height instead of shrinking to fit. */
+.skp-scroll.skp-stack > * {
+  flex-shrink: 0;
+}
+.skp-stack--fill {
+  flex: 1;
+  min-height: 0;
+}
+.skp-stack .sk-rec-panel {
+  min-height: calc(320 * var(--space-unit));
+}
+.skp-fill > .sk-rec-panel,
+.skp-stack--fill > .sk-rec-panel {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Top bar: brand or title on the left, bell and profile tile on the right. */
+.skp-topbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: calc(58 * var(--space-unit));
+  padding: var(--space-8) 0;
+}
+.skp-home > .skp-topbar {
+  height: var(--skp-topbar);
+  min-height: 0;
+  padding: 0 var(--skp-pad);
+}
+.skp-topbar--page {
+  display: grid;
+  grid-template-columns: calc(40 * var(--space-unit)) 1fr calc(40 * var(--space-unit));
+}
+.skp-title {
+  font-size: var(--fs-28);
+  font-weight: var(--weight-black);
+  letter-spacing: -0.02em;
+}
+.skp-page-title {
+  overflow: hidden;
+  font-size: var(--fs-15);
+  font-weight: var(--weight-black);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skp-topbar-slot {
+  display: flex;
+  justify-content: flex-end;
+}
+.skp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.skp-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.skp-bell {
+  position: relative;
+}
+.sk-avatar.skp-avatar {
+  width: calc(40 * var(--space-unit));
+  height: calc(40 * var(--space-unit));
+}
+
+/* Tab bar: an inked, rounded bar; the active tab is a lavender pill. */
+.skp-tabbar {
+  flex: none;
+  padding: var(--space-4) var(--space-14) calc(var(--space-8) + env(safe-area-inset-bottom, 0));
+  background: var(--sk-paper);
+  z-index: var(--z-toolbar);
+}
+.skp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: var(--sk-bw) solid var(--sk-line);
+  border-radius: var(--radius-20);
+  background: var(--sk-card);
+  box-shadow: var(--sk-sh-sm);
+}
+.skp-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: calc(50 * var(--space-unit));
+  border: var(--sk-bw-thin) solid transparent;
+  border-radius: var(--radius-14);
+  background: transparent;
+  color: var(--sk-dim);
+  font-size: var(--fs-11);
+  font-weight: var(--weight-bold);
+}
+.skp-tab[aria-current="page"] {
+  border-color: var(--sk-line);
+  background: var(--sk-pri);
+  color: var(--sk-on-pri);
+}
+
+/* Mini deck: above the tabs everywhere but Home, where it shows once the feed covers the stage. */
+.skp-mini {
+  flex: none;
+  padding: var(--space-6) var(--space-14) var(--space-4);
+  background: var(--sk-paper);
+  z-index: var(--z-toolbar);
+}
+.skp-mini-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: calc(64 * var(--space-unit));
+  padding: 0 var(--space-10);
+  overflow: hidden;
+  box-shadow: var(--sk-sh-sm);
+}
+.skp-mini-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-10);
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.skp-mini-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--space-4);
+  background: var(--sk-acc);
+  transform-origin: left;
+}
+.sk-phone[data-route="home"] .skp-mini {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--skp-tabbar) + env(safe-area-inset-bottom, 0));
+  background: transparent;
+  opacity: 0;
+  transform: translateY(var(--space-16));
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+.sk-phone[data-route="home"][data-covered="true"] .skp-mini {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Home: the stage stays pinned; the feed is a sheet that scrolls up over it. */
+.skp-home {
+  display: flex;
+  flex-direction: column;
+  container-type: size;
+}
+/* The top bar plus the pinned stage fill the screen above the tab bar exactly:
+   the cover gives up height so the controls and Flow always fit. */
+.skp-stage-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-12);
+  height: calc(100cqh - var(--skp-topbar));
+  padding: var(--space-4) var(--skp-pad) var(--space-12);
+}
+.skp-stage-pin > .sk-transport,
+.skp-stage-pin > .skp-flow {
+  flex: none;
+}
+.skp-stage {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 0;
+  padding: var(--space-16);
+  overflow: hidden;
+  background: var(--sk-card);
+}
+.skp-stage > :not(.skp-stage-art) {
+  flex: none;
+}
+.skp-stage .sk-chip {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+}
+.skp-stage-art {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: 0;
+  margin: var(--space-4) 0 var(--space-12);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.skp-stage-art .sk-cover--hero {
+  width: auto;
+  max-width: 72%;
+  height: 100%;
+  box-shadow: var(--space-6) var(--space-8) 0 var(--sk-line);
+}
+.skp-stage .sk-sfx--hero {
+  right: 4%;
+  bottom: 40%;
+  font-size: var(--fs-56);
+}
+.skp-stage .sk-sfx--rumble {
+  top: 32%;
+  bottom: auto;
+  left: 4%;
+  font-size: var(--fs-28);
+}
+.skp-stage .sk-kicker,
+.skp-stage-title,
+.skp-stage-by,
+.skp-stage .sk-seek {
+  position: relative;
+  z-index: 1;
+}
+.skp-stage-title {
+  font-size: var(--fs-28);
+  font-weight: var(--weight-black);
+  line-height: 1.08;
+}
+.skp-stage-by {
+  overflow: hidden;
+  color: var(--sk-dim);
+  font-size: var(--fs-13);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skp-stage-by strong {
+  color: var(--sk-ink);
+}
+/* Phone transport: five buttons share the row's width at any phone size. */
+.sk-phone .sk-transport {
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.sk-phone .sk-transport .sk-button--md { height: calc(44 * var(--space-unit)); }
+.sk-phone .sk-transport .sk-button--lg { height: calc(52 * var(--space-unit)); }
+.sk-phone .sk-transport .sk-button--xl { height: calc(72 * var(--space-unit)); }
+.sk-phone .sk-transport--md .sk-button--sm { height: calc(40 * var(--space-unit)); }
+.sk-phone .sk-transport--md .sk-button--lg { height: calc(56 * var(--space-unit)); }
+@media (max-width: 340px) {
+  .sk-phone .sk-transport .sk-button--md { height: calc(38 * var(--space-unit)); }
+  .sk-phone .sk-transport .sk-button--lg { height: calc(46 * var(--space-unit)); }
+  .sk-phone .sk-transport .sk-button--xl { height: calc(62 * var(--space-unit)); }
+}
+
+/* Flow: a draggable bar from Familiar to Fresh. */
+.skp-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-14);
+}
+.skp-flow-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.skp-flow-head h2 {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+.skp-flow-head strong {
+  flex: 1;
+  color: var(--sk-acc);
+  font-size: var(--fs-13);
+}
+.skp-flow-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: calc(22 * var(--space-unit));
+  margin: 0;
+  border: var(--sk-bw) solid var(--sk-line);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--sk-acc) 0 var(--sk-fill), var(--sk-wash) var(--sk-fill) 100%);
+  touch-action: none;
+}
+.skp-flow-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: calc(30 * var(--space-unit));
+  height: calc(30 * var(--space-unit));
+  border: var(--sk-bw) solid var(--sk-line);
+  border-radius: 50%;
+  background: var(--sk-pri);
+  box-shadow: var(--sk-sh-sm);
+}
+.skp-flow-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--sk-dim);
+  font-size: var(--fs-11);
+  font-weight: var(--weight-bold);
+}
+
+.skp-feed {
+  position: relative;
+  z-index: var(--z-raised);
+  /* At least a screen tall, and never shrunk below its rows: the paper must cover the stage. */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-18);
+  min-height: 100%;
+  padding: var(--space-10) var(--skp-pad) calc(var(--skp-mini) + var(--space-24));
+  border-top: var(--sk-bw) solid var(--sk-line);
+  border-radius: var(--radius-24) var(--radius-24) 0 0;
+  background: var(--sk-paper);
+}
+.skp-feed .sk-feed-grabber {
+  align-self: center;
+}
+.skp-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin-bottom: var(--space-10);
+}
+.skp-section-head h2 {
+  flex: 1;
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+.skp-week {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-10);
+}
+.skp-week-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-12);
+  background: var(--sk-wash);
+  box-shadow: var(--sk-sh-sm);
+}
+.skp-week-cell.is-accent {
+  background: var(--sk-soft);
+}
+.skp-week-cell strong {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+.skp-week-cell span {
+  color: var(--sk-dim);
+  font-size: var(--fs-11);
+}
+.skp-moment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-12);
+}
+.skp-moment-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.skp-moment .sk-cover--thumb {
+  width: calc(56 * var(--space-unit));
+}
+.skp-shelf {
+  display: flex;
+  gap: var(--space-14);
+  margin: 0 calc(-1 * var(--skp-pad));
+  padding: 0 var(--skp-pad) var(--space-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.skp-shelf-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: calc(132 * var(--space-unit));
+  border: 0;
+  background: transparent;
+  text-align: left;
+  scroll-snap-align: start;
+}
+.skp-shelf-card strong,
+.skp-shelf-card span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skp-shelf-card strong {
+  margin-top: var(--space-6);
+  font-size: var(--fs-13);
+}
+.skp-shelf-card span {
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+}

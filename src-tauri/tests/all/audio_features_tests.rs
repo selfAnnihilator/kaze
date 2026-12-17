@@ -1,6 +1,6 @@
 use music_player_backend::audio_features::{
-    analyze_file, analyze_samples, load_vectors, store, transition_distance, AudioFeatures,
-    AudioFeaturesService, ANALYZER_VERSION,
+    analyze_file, analyze_samples, load_tempo, load_vectors, store, transition_distance,
+    AudioFeatures, AudioFeaturesService, ANALYZER_VERSION,
 };
 use music_player_backend::core::event_bus::EventBus;
 use music_player_backend::database::create_in_memory_pool;
@@ -175,4 +175,9 @@ async fn worker_analyzes_local_tracks_once_and_skips_online() {
     store(&pool, &missing, Some(&manual)).await.unwrap();
     let vectors = load_vectors(&pool).await.unwrap();
     assert_eq!(vectors[&missing][0], 100.0);
+
+    // The beat pulse reads one track's tempo; unknown stays None.
+    assert_eq!(load_tempo(&pool, &missing).await.unwrap(), Some(100.0));
+    assert_eq!(load_tempo(&pool, &online).await.unwrap(), None, "never analyzed");
+    assert_eq!(load_tempo(&pool, "no-such-track").await.unwrap(), None);
 }

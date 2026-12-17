@@ -80,6 +80,16 @@ async fn android_share(app: tauri::AppHandle, title: Option<String>, text: Strin
     .map_err(|e| e.to_string())?
 }
 
+/// Matches the status and navigation bar icons to the interface's background.
+#[tauri::command]
+async fn android_set_system_bars(app: tauri::AppHandle, light_background: bool) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app.try_state::<Media>().ok_or("kaze-media not ready")?.set_system_bars(light_background)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 /// Downloads go to Internal storage › Music › Kaze, where the Files app and
 /// other players can see them and they survive an uninstall. `None` (keep
 /// the app-private folder) when Android won't let Kaze write there.
@@ -209,6 +219,7 @@ pub fn run() {
             android_pick_music_folder,
             android_request_audio_access,
             android_share,
+            android_set_system_bars,
             super::android_update::android_check_update,
             super::android_update::android_install_update
         ])

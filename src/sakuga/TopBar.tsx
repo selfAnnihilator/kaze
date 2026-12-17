@@ -30,11 +30,13 @@ export function tabForView(view: ViewType, collectionType?: string): SakugaTab |
 
 type Search = { query: string; setQuery: (q: string) => void; onSearch: (q?: string) => Promise<void> };
 
-export const TopBar = memo(function TopBar({ active, at, onNavigate, search, user, notifications }: {
+export const TopBar = memo(function TopBar({ active, at, onNavigate, onSettings, search, user, notifications }: {
   active: SakugaTab | null;
   /** The current route, to light up Profile or Settings. */
   at: ViewType;
   onNavigate: (view: ViewType) => void;
+  /** Opens Settings, or closes it back to the previous screen when it is open. */
+  onSettings: () => void;
   search: Search;
   user: UserProfile | null;
   notifications: NotificationsApi;
@@ -62,7 +64,7 @@ export const TopBar = memo(function TopBar({ active, at, onNavigate, search, use
           {user?.avatar_data_url ? <img src={user.avatar_data_url} alt="" /> : (name || "K").slice(0, 1).toUpperCase()}
         </button>
         <button type="button" className={`sk-button sk-button--plain sk-button--sm sk-button--icon${at === "settings" ? " is-on" : ""}`}
-          aria-label="Settings" onClick={() => onNavigate("settings")}>
+          aria-label={at === "settings" ? "Close settings" : "Settings"} aria-pressed={at === "settings"} onClick={onSettings}>
           <Settings size={18} />
         </button>
       </div>

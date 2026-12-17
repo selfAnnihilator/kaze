@@ -22,6 +22,7 @@ import type {
 } from "../../types";
 import { dispatchCommand } from "../../services/api";
 import type { InterfaceStyle } from "../../presentation/InterfaceContext";
+import { INTERFACE_CHOICES, type SavedInterfaceStyle } from "../../presentation/interfaceShell";
 import { useViewMemory } from "../../presentation/ViewMemory";
 import { MetadataSettings } from "../MetadataSettings";
 import { EntityFeedbackSettings } from "../EntityFeedbackSettings";
@@ -33,7 +34,7 @@ type Section = "main" | "folders" | "system" | "taste";
 interface SettingsViewProps {
   onRecommendationSetupSaved?: () => void;
   interfaceStyle: InterfaceStyle;
-  onSelectInterfaceStyle: (style: InterfaceStyle) => Promise<void>;
+  onSelectInterfaceStyle: (style: SavedInterfaceStyle) => Promise<void>;
   isSavingInterfaceStyle?: boolean;
   interfaceStyleError?: string | null;
   settings: AppSettings | null;
@@ -199,7 +200,7 @@ export const SettingsView = memo(function SettingsView({
               aria-label="Interface Style"
               aria-busy={isSavingInterfaceStyle}
             >
-              {(["spatial", "brutalist"] as const).map((style) => (
+              {INTERFACE_CHOICES.map(({ style, label }) => (
                 <button
                   key={style}
                   type="button"
@@ -209,9 +210,7 @@ export const SettingsView = memo(function SettingsView({
                 >
                   <span className="settings-choice-dot" aria-hidden="true" />
                   <span>
-                    <strong>
-                      {style === "spatial" ? "Spatial" : "Brutalist"}
-                    </strong>
+                    <strong>{label}</strong>
                   </span>
                   {interfaceStyle === style && (
                     <span className="settings-choice-status" aria-hidden="true">

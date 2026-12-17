@@ -73,12 +73,17 @@ test("the effects switch is remembered and an absent core draws nothing", async 
 
 const SHARED_HOOKS = /presentation\/mobile\/(lyrics\/useLyrics|profile\/useProfileStats|settings\/(useMusicTaste|useTasteArtistPicks|artistChoices))"/g;
 
-test("this build opens only Sakuga", () => {
-  assert.match(read("index.html"), /src="\/src\/sakuga\/main\.tsx"/);
+test("Sakuga is the 3rd and 4th interface of the main app and imports no other shell", () => {
+  assert.match(read("index.html"), /src="\/src\/main\.tsx"/, "one entry for every interface");
+  assert.match(read("src/main.tsx"), /isSakugaStyle\(settings\.interface_style\)[\s\S]*import\("\.\/sakuga\/openSakuga"\)/, "Sakuga loads only when chosen");
+  assert.match(read("index.html"), /Noto\+Sans\+JP/, "the katakana font is available to every interface");
   for (const f of sakugaFiles()) {
     // Data hooks the phone and PC already share are fine; the phone's screens are not.
     const source = read(f).replace(SHARED_HOOKS, "");
-    assert.doesNotMatch(source, /presentation\/(Brutalist|Spatial)|presentation\/mobile|from "\.\.\/App"/, f);
+    assert.doesNotMatch(source, /presentation\/(Brutalist|Spatial)|from "\.\.\/App"/, f);
+    // The phone layout may use the phone's bridge, settings data and shared overlays, never its screens.
+    if (f.includes("sakuga/phone/")) assert.doesNotMatch(source, /presentation\/mobile\/Mobile(App|Home|Discover|Library|Deck|Settings|Profile|Lyrics|Queue|PageView)"/, f);
+    else assert.doesNotMatch(source, /presentation\/mobile/, f);
     assert.doesNotMatch(read(f), /new Audio\(|<audio/, `${f}: playback stays in the Rust backend`);
   }
   assert.match(read("public/sakuga-vfx/LICENSE"), /MIT License/, "the vendored core keeps its license");
@@ -149,4 +154,106 @@ test("Sakuga search: library matches, artists from the results, owned count", as
   assert.equal(x.ownedCount, 2);
   assert.deepEqual(searchExtras("", results, tracks, albums).libraryTracks.map((t) => t.id), ["t9"], "an empty query matches only owned songs");
   assert.match(read("src/sakuga/screens/DiscoverScreen.tsx"), /<SearchScreen c=\{c\} query=\{searching\} \/>/);
+});
+
+test("Sakuga: the katakana pulse only while playing and visible, compositor-only", async () => {
+  const css = read("src/sakuga/styles/layout.css");
+  assert.match(css, /\.sk-beat-host\.is-playing \.sk-sfx--hero/, "pulse is gated on playing");
+  assert.match(css, /:root\[data-hidden\] \.sk-beat-host \.sk-sfx \{\s*animation-play-state: paused;/, "paused when the window is hidden");
+  assert.match(css, /:root\[data-fx="off"\] \.sk-beat-host \.sk-sfx \{\s*animation: none;/, "Impact effects off stops it");
+  for (const frames of css.match(/@keyframes sk-pulse-[a-z]+ \{[^@]*?\n\}/g) || []) assert.doesNotMatch(frames, /(width|height|top|left|margin|padding|font-size):/, "only transform animates");
+  assert.match(read("src/sakuga/screens/HomeStage.tsx"), /sk-beat-host\$\{state\.is_playing \? " is-playing" : ""\}/);
+  assert.match(read("src/sakuga/player/FullscreenPlayer.tsx"), /sk-fullscreen-cover sk-beat-host[\s\S]*<BeatSfx /, "full screen pulses on the beat too");
+
+  const { trackPageVisibility } = await import("../src/sakuga/pageVisibility.ts");
+  const handlers = [];
+  const doc = { hidden: true, documentElement: { dataset: {} }, addEventListener: (_e, h) => handlers.push(h), removeEventListener: () => handlers.pop() };
+  const stop = trackPageVisibility(doc);
+  assert.equal(doc.documentElement.dataset.hidden, "", "hidden at start is marked");
+  doc.hidden = false; handlers[0]();
+  assert.equal("hidden" in doc.documentElement.dataset, false, "visible again clears the mark");
+  stop();
+  assert.equal(handlers.length, 0);
+});
+
+test("Sakuga Dark: a role-based night palette chosen in Interface style, applied before first paint", async () => {
+  const tokens = read("src/styles/tokens.css");
+  const dark = tokens.slice(tokens.indexOf(':root[data-ui="sakuga"][data-theme="dark"]'));
+  for (const role of ["--sk-paper", "--sk-card", "--sk-wash", "--sk-ink", "--sk-line", "--sk-solid", "--sk-on-solid", "--sk-shadow", "--sk-on-pri"]) assert.match(dark, new RegExp(`${role}:`), `dark sets ${role}`);
+  assert.match(dark, /--sk-line: #0b0a16;/, "line art stays dark ink at night, not inverted");
+  const css = ["layout", "controls", "screens", "pages", "chrome", "dialogs", "home", "search", "settings", "base"].map((f) => read(`src/sakuga/styles/${f}.css`)).join("\n");
+  assert.doesNotMatch(css, /(border[a-z-]*|outline|box-shadow|text-shadow|stroke):[^;]*var\(--sk-ink\)/, "outlines use --sk-line, never the text colour");
+  assert.doesNotMatch(css, /background: var\(--sk-ink\);\s*color: var\(--sk-paper\)/, "ink fills use --sk-solid");
+  assert.match(read("src/sakuga/openSakuga.tsx"), /setSakugaTheme\(settings\.interface_style === "sakuga-dark"[\s\S]*render\(<StartupLoader/, "the saved theme is on <html> before anything renders");
+  assert.match(read("src/presentation/interfaceShell.ts"), /\{ style: "sakuga-dark", label: "Sakuga Dark" \}/);
+  assert.match(read("src/sakuga/screens/SettingsScreen.tsx"), /<InterfaceStyle \/>/);
+
+  globalThis.document = { documentElement: { dataset: {} } };
+  const { setSakugaTheme, sakugaTheme } = await import("../src/sakuga/themePreference.ts");
+  setSakugaTheme("dark");
+  assert.equal(document.documentElement.dataset.theme, "dark");
+  setSakugaTheme("light");
+  assert.equal("theme" in document.documentElement.dataset, false);
+  assert.equal(sakugaTheme(), "light");
+  delete globalThis.document;
+});
+
+test("Sakuga: ドン! and ゴゴゴ alternate on the song's beat; the gear toggles Settings", async () => {
+  const { beatSeconds, beatPhase, FALLBACK_BPM } = await import("../src/sakuga/player/BeatSfx.tsx");
+  assert.equal(beatSeconds(120), 0.5);
+  assert.equal(beatSeconds(174), 60 / 87, "fast songs pulse at half time");
+  assert.equal(beatSeconds(60), 0.5, "slow songs pulse at double time");
+  assert.equal(beatSeconds(null), 60 / FALLBACK_BPM, "online songs use a steady default beat");
+  assert.equal(beatPhase(1.25, 0.5), 0.25, "position inside the two-beat cycle");
+  assert.equal(beatPhase(0.75, 0.5), 0.75, "second half: ゴゴゴ's beat");
+  const css = read("src/sakuga/styles/layout.css");
+  assert.match(css, /\.sk-sfx--rumble \{\s*animation-name: sk-pulse-rumble;\s*animation-delay: calc\(var\(--sk-phase\) \+ var\(--sk-beat\)\);/, "ゴゴゴ hits one beat after ドン!");
+  const beat = read("src/sakuga/player/BeatSfx.tsx");
+  assert.match(beat, /query: "GetTrackTempo"/);
+  assert.doesNotMatch(beat, /usePlaybackProgress|usePlaybackSelector/, "no per-tick renders: a raw listener only re-aligns after a seek");
+
+  const app = read("src/sakuga/SakugaApp.tsx");
+  assert.match(app, /if \(currentView !== "settings"\) return handleSelectView\("settings"\);\s*if \(!navigateBack\(\)\) handleSelectView\("home"\);/);
+  assert.match(read("src/sakuga/TopBar.tsx"), /aria-pressed=\{at === "settings"\} onClick=\{onSettings\}/);
+});
+
+test("Sakuga loaders: startup charge-up, ink skeletons, play ticks; themed, compositor-only, pause when hidden", async () => {
+  const { StartupLoader, Skeleton, PlayTicks } = await import("../src/sakuga/loaders.tsx");
+  const startup = renderToStaticMarkup(React.createElement(StartupLoader));
+  assert.match(startup, /role="status"/);
+  assert.equal((startup.match(/sk-charge-line/g) || []).length, 10, "speed lines");
+  assert.match(startup, /風/); assert.match(startup, /ドン!/); assert.match(startup, /ゴゴゴ/);
+  const rows = renderToStaticMarkup(React.createElement(Skeleton, { rows: 4, label: "Loading songs" }));
+  assert.equal((rows.match(/sk-skeleton-item/g) || []).length, 4);
+  assert.match(rows, /aria-label="Loading songs"/);
+  assert.equal((renderToStaticMarkup(React.createElement(PlayTicks)).match(/class="sk-tick"/g) || []).length, 8);
+
+  const css = read("src/sakuga/styles/loaders.css");
+  for (const frames of css.match(/@keyframes [a-z-]+ \{[\s\S]*?\n\}/g) || []) {
+    assert.doesNotMatch(frames.replace(/@keyframes [a-z-]+/, ""), /(width|height|top|left|right|bottom|margin|padding|background|color|border)[a-z-]*:/, `${frames.split(" ")[1]} animates only transform/opacity`);
+  }
+  assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i, "colours come from --sk-* tokens, so dark follows");
+  assert.match(css, /:root\[data-hidden\] \.sk-startup \*/);
+  assert.match(css, /prefers-reduced-motion/);
+  assert.match(read("src/sakuga/openSakuga.tsx"), /render\(<StartupLoader \/>\);/);
+  assert.match(read("src/sakuga/player/Transport.tsx"), /\{p\.isLoading && <PlayTicks \/>\}/);
+  for (const f of ["screens/RecList.tsx", "TrackList.tsx", "home/HomeFeed.tsx", "screens/discoverCollections.tsx", "screens/ProfileScreen.tsx", "screens/SearchScreen.tsx"]) {
+    assert.match(read(`src/sakuga/${f}`), /<Skeleton /, `${f} shows the skeleton while loading`);
+  }
+});
+
+test("Sakuga full screen: the app underneath stops painting so effects keep the frame budget", () => {
+  assert.match(read("src/sakuga/SakugaApp.tsx"), /sk-app\$\{k\.isFullscreen \? " is-fullscreen" : ""\}/);
+  const css = read("src/sakuga/styles/pages.css");
+  assert.match(css, /\.sk-app\.is-fullscreen > :is\(\.sk-topbar, \.sk-home-scroll, \.sk-body\) \{\s*visibility: hidden;\s*content-visibility: hidden;/);
+  assert.match(css, /\.sk-fullscreen \{\s*isolation: isolate;\s*contain: layout paint;/);
+});
+
+test("Sakuga startup loader plays at least one full charge-up cycle", () => {
+  const main = read("src/sakuga/openSakuga.tsx");
+  assert.match(main, /STARTUP_MIN_MS = 1000/);
+  assert.match(main, /Promise\.all\(\[import\("\.\/SakugaApp"\), startupMinimum\(\)\]\)/, "waits alongside loading, not after it");
+  assert.match(main, /prefers-reduced-motion: reduce/, "no wait when motion is reduced");
+  assert.match(read("src/sakuga/styles/loaders.css"), /--sk-charge-cycle: var\(--duration-long\)/);
+  assert.match(read("src/styles/tokens.css"), /--duration-long: calc\(1000 \* var\(--duration-unit\)\)/, "cycle matches the minimum");
 });

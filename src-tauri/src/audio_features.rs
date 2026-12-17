@@ -285,6 +285,16 @@ fn estimate_tempo(samples: &[f32], rate: f64) -> Option<f64> {
         .then(|| (bpm * 10.0).round() / 10.0)
 }
 
+/// The measured tempo of one track, `None` when unanalyzed or the pulse was not confident.
+pub async fn load_tempo(pool: &SqlitePool, track_id: &str) -> AppResult<Option<f64>> {
+    let row: Option<(Option<f64>,)> =
+        sqlx::query_as("SELECT tempo_bpm FROM track_audio_features WHERE track_id = ?")
+            .bind(track_id)
+            .fetch_optional(pool)
+            .await?;
+    Ok(row.and_then(|(tempo,)| tempo))
+}
+
 /// All analyzed feature vectors, keyed by track id.
 pub async fn load_vectors(pool: &SqlitePool) -> AppResult<HashMap<String, [f32; 3]>> {
     let rows: Vec<(String, Option<f64>, f64, f64)> = sqlx::query_as(

@@ -5,8 +5,9 @@ import type { RemoteAudioCacheStats } from "../../types";
 import { dispatchCommand, executeQuery } from "../../services/api";
 import { getAutostart, setAutostart } from "../../services/desktopStartup";
 import { setEffectsEnabled, useEffectsEnabled } from "../effectsPreference";
+import { InterfaceStyle } from "../interfaceChoice";
 import { SkButton } from "../parts";
-import { Choice, formatBytes, SettingRow, SettingsSection, Toggle } from "./settingsParts";
+import { formatBytes, SettingRow, SettingsSection, Toggle } from "./settingsParts";
 import { TasteSettings } from "./TasteSettings";
 import { useProfilePhoto as usePhoto } from "../../hooks/useProfilePhoto";
 
@@ -19,12 +20,7 @@ export const SettingsScreen = memo(function SettingsScreen({ c }: { c: AppViewsC
       </header>
       <div className="sk-settings-columns">
         <div className="sk-settings-column">
-          <SettingsSection title="Interface style" tag="画風">
-            <div role="radiogroup" aria-label="Interface style" className="sk-choices">
-              <Choice label="Sakuga" note="Light paper, ink lines, anime impact effects" selected />
-            </div>
-            <p className="sk-note">This experimental build has only the Sakuga interface.</p>
-          </SettingsSection>
+          <InterfaceStyle />
           <MotionSettings />
           <TasteSettings c={c} />
         </div>

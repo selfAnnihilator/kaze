@@ -26,11 +26,11 @@
   gap: var(--space-28);
   margin: var(--space-24) calc(-1 * var(--space-8)) 0 0;
   padding: var(--space-14) var(--space-28) var(--space-40);
-  border: var(--sk-bw) solid var(--sk-ink);
+  border: var(--sk-bw) solid var(--sk-line);
   border-bottom: 0;
   border-radius: calc(28 * var(--radius-unit)) calc(28 * var(--radius-unit)) 0 0;
   background: var(--sk-paper);
-  box-shadow: 0 calc(-8 * var(--space-unit)) 0 var(--sk-soft);
+  box-shadow: 0 calc(-8 * var(--space-unit)) 0 var(--sk-shadow);
 }
 .sk-feed-grabber {
   justify-self: center;

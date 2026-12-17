@@ -9,6 +9,7 @@ import { SongMenuButton } from "../menu/SongMenu";
 import { recTarget, trackTarget } from "../menu/targets";
 import { RecList, recId } from "./RecList";
 import { isOwned, searchExtras, type SearchExtras } from "./searchModel";
+import { Skeleton } from "../loaders";
 
 type Filter = "all" | "songs" | "library" | "artists";
 const FILTERS: readonly [Filter, string][] = [["all", "All"], ["songs", "Songs"], ["library", "In library"], ["artists", "Artists"]];
@@ -53,7 +54,7 @@ function FilterBody({ c, filter, results, extras, loading, onArtist }: {
   return (
     <div className="sk-search-all">
       <div className="sk-search-top">
-        {top ? <TopResult c={c} rec={top} /> : <section className="sk-panel sk-top-result"><p className="sk-empty">{loading ? "Searching…" : empty}</p></section>}
+        {top ? <TopResult c={c} rec={top} /> : <section className="sk-panel sk-top-result">{loading ? <Skeleton rows={3} variant="cards" label="Searching" /> : <p className="sk-empty">{empty}</p>}</section>}
         <RecList c={c} title="Songs" kana="曲" items={rest} start={1} loading={loading} empty={top ? "That's the only match." : empty}
           aside={rest.length > 0 && <span className="sk-count">{rest.length} more</span>} />
       </div>

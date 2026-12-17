@@ -19,10 +19,10 @@ export const SongMenuButton = memo(function SongMenuButton({ song }: { song: Son
   );
 });
 
-type MenuActions = Pick<AppViewsContext, "handleEnqueueTrack" | "handleEnqueueRecommendation" | "handleOpenAddToPlaylistModal" | "handleSelectAlbum">;
-type Item = { icon: typeof Ban; label: string; run: () => Promise<unknown> | void; danger?: boolean };
+export type MenuActions = Pick<AppViewsContext, "handleEnqueueTrack" | "handleEnqueueRecommendation" | "handleOpenAddToPlaylistModal" | "handleSelectAlbum">;
+export type Item = { icon: typeof Ban; label: string; run: () => Promise<unknown> | void; danger?: boolean };
 
-function itemsFor(song: SongTarget, c: MenuActions): Item[] {
+export function itemsFor(song: SongTarget, c: MenuActions): Item[] {
   const rec = song.rec;
   const items: Item[] = rec
     ? [{ icon: ListPlus, label: "Add to queue", run: () => c.handleEnqueueRecommendation(rec) }]

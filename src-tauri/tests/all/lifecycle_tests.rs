@@ -147,6 +147,28 @@ async fn interface_style_uses_existing_settings_and_survives_relaunch() {
 }
 
 #[tokio::test]
+async fn sakuga_interface_styles_save_and_unknown_values_open_spatial() {
+    let (_dir, processor, _) = setup().await;
+    let saved_style = || async {
+        match processor.execute_query(Query::GetSettings).await.unwrap() {
+            QueryResponse::Settings(value) => value["interface_style"].as_str().unwrap().to_string(),
+            _ => panic!("Settings expected"),
+        }
+    };
+    for style in ["sakuga", "sakuga-dark", "spatial", "sakuga"] {
+        processor.dispatch_command(Command::SetInterfaceStyle { style: style.into() }).await.unwrap();
+        assert_eq!(saved_style().await, style);
+    }
+    for invalid in ["Sakuga", "sakuga_dark", "sakuga-light"] {
+        assert!(processor.dispatch_command(Command::SetInterfaceStyle { style: invalid.into() }).await.is_err());
+    }
+    sqlx::query("UPDATE application_settings SET value = 'from-a-newer-build' WHERE key = 'interface_style'")
+        .execute(processor.db_pool()).await.unwrap();
+    assert_eq!(saved_style().await, "spatial", "an unknown saved value opens the default interface");
+    processor.shutdown().await.unwrap();
+}
+
+#[tokio::test]
 async fn interface_style_storage_failure_preserves_saved_choice() {
     let (_dir, processor, _) = setup().await;
     processor.dispatch_command(Command::SetInterfaceStyle { style: "brutalist".into() }).await.unwrap();

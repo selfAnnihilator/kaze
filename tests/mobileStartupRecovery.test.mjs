@@ -10,9 +10,9 @@ const compile = (path) => ts.transpileModule(readFileSync(new URL(`../src/${path
 const settle = () => new Promise(setImmediate);
 
 /** Execute the real entrypoint with an initially unavailable bridge and a disposable renderer. */
-function start({ phone = true, failures = 1 } = {}) {
-  const paints = [], timers = new Map(), errors = [];
-  const saved = { interface_style: "brutalist" };
+function start({ phone = true, failures = 1, style = "brutalist" } = {}) {
+  const paints = [], timers = new Map(), errors = [], barStyles = [];
+  const saved = { interface_style: style };
   let calls = 0, timerId = 0, remainingFailures = failures;
   const createElement = (type, props, ...children) => ({ type, props: { ...props, children } });
   const modules = {
@@ -31,6 +31,8 @@ function start({ phone = true, failures = 1 } = {}) {
     "./components/StartupScreen": { StartupScreen: "desktop-opening" },
     "./presentation/mobile/MobileStartup": { MobileStartup: "phone-opening" },
     "./App": { App: "App" },
+    "./presentation/mobile/systemBars": { matchSystemBars: (style) => barStyles.push(style) },
+    "./sakuga/openSakuga": { openSakuga: async (render, settings, phone = false) => render({ type: "Sakuga", props: { settings, phone } }) },
   };
   const globals = {
     document: { addEventListener() {}, getElementById: () => ({}), documentElement: { dataset: {} } },
@@ -40,9 +42,10 @@ function start({ phone = true, failures = 1 } = {}) {
   };
   const require = (name) => {
     if (name.endsWith(".css")) return {};
-    if (name === "./services/startupSettings") {
+    const compiled = { "./services/startupSettings": "services/startupSettings.ts", "./presentation/interfaceShell": "presentation/interfaceShell.ts" }[name];
+    if (compiled) {
       const exports = {};
-      vm.runInNewContext(compile("services/startupSettings.ts"), { ...globals, exports, require });
+      vm.runInNewContext(compile(compiled), { ...globals, exports, require });
       return exports;
     }
     assert.ok(name in modules, `Unexpected bootstrap import: ${name}`);
@@ -50,7 +53,7 @@ function start({ phone = true, failures = 1 } = {}) {
   };
   vm.runInNewContext(compile("main.tsx"), { ...globals, exports: {}, require });
   return {
-    paints, saved, errors, timers,
+    paints, saved, errors, timers, barStyles,
     calls: () => calls,
     ready: () => { remainingFailures = 0; },
     current: () => paints.at(-1),
@@ -97,4 +100,27 @@ test("desktop startup retains its immediate failure and manual retry behavior", 
   await settle();
   assert.equal(h.current().type, "App");
   assert.equal(h.current().props.initialSettings, h.saved);
+});
+
+test("a saved Sakuga style opens the Sakuga shell, without the main shell or its intro", async () => {
+  for (const style of ["sakuga", "sakuga-dark"]) {
+    const h = start({ phone: false, failures: 0, style });
+    await settle();
+    assert.equal(h.current().type, "Sakuga");
+    assert.equal(h.current().props.settings, h.saved);
+    assert.equal(h.paints.some((paint) => paint.type === "App" || paint.props?.onIntroComplete), false);
+  }
+});
+
+test("a phone with Sakuga saved opens the Sakuga phone layout; Brutalist opens the phone app", async () => {
+  for (const style of ["sakuga", "sakuga-dark"]) {
+    const h = start({ phone: true, failures: 0, style });
+    await settle();
+    assert.equal(h.current().type, "Sakuga", style);
+    assert.equal(h.current().props.phone, true, `${style}: the phone layout, not the desktop one`);
+    assert.deepEqual(h.barStyles, [style], `${style}: the status bar icons follow the interface`);
+  }
+  const brutal = start({ phone: true, failures: 0, style: "brutalist" });
+  await settle();
+  assert.equal(brutal.current().type, "App");
 });

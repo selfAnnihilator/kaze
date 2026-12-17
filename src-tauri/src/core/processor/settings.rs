@@ -3,6 +3,9 @@
 use super::routing::misrouted;
 use super::*;
 
+/// Every saved Interface Style. Sakuga and Sakuga Dark open the separate Sakuga shell.
+const INTERFACE_STYLES: [&str; 4] = ["spatial", "brutalist", "sakuga", "sakuga-dark"];
+
 impl CoreProcessor {
     pub(super) async fn settings_command(&self, cmd: Command) -> AppResult<CommandResponse> {
         match cmd {
@@ -11,7 +14,7 @@ impl CoreProcessor {
                 Ok(CommandResponse::Ok)
             }
             Command::SetInterfaceStyle { style } => {
-                if !matches!(style.as_str(), "spatial" | "brutalist") {
+                if !INTERFACE_STYLES.contains(&style.as_str()) {
                     return Err(AppError::Validation("Unknown interface style".to_string()));
                 }
                 self.settings_repo
@@ -32,10 +35,11 @@ impl CoreProcessor {
                 let mut val =
                     serde_json::to_value(&cfg).map_err(|e| AppError::Internal(e.to_string()))?;
                 let style = self.settings_repo.get_setting("interface_style").await?;
-                val["interface_style"] = serde_json::json!(match style.as_deref() {
-                    Some("brutalist") => "brutalist",
-                    _ => "spatial",
-                });
+                // Unknown or missing values open the default interface.
+                val["interface_style"] = serde_json::json!(style
+                    .as_deref()
+                    .filter(|saved| INTERFACE_STYLES.contains(saved))
+                    .unwrap_or("spatial"));
                 for (key, default) in [
                     ("enable_jiosaavn", true),
                     ("auto_fill_metadata", true),

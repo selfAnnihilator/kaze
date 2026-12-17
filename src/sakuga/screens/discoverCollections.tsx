@@ -6,6 +6,7 @@ import type { Playlist } from "../../types";
 import { executeQuery } from "../../services/api";
 import { CardGrid } from "../CardGrid";
 import { Cover } from "../parts";
+import { Skeleton } from "../loaders";
 import { react } from "../fx";
 
 type Chart = { id: string; title: string; image?: string };
@@ -80,7 +81,7 @@ export function ChartsGrid({ c, charts }: { c: AppViewsContext; charts: Chart[] 
     open: () => c.handleOpenCollection(chartCollection(chart)), play: () => void c.handlePlayDiscoveredCollection(chartCollection(chart)),
   }));
   return <CardGrid items={cards} label="Charts" card={(card) => <CollectionCard key={card.key} card={card} />}
-    empty={<p className="sk-empty">{charts === null ? "Loading charts…" : "No charts right now. Try Refresh."}</p>} />;
+    empty={charts === null ? <Skeleton rows={8} variant="cards" label="Loading charts" /> : <p className="sk-empty">No charts right now. Try Refresh.</p>} />;
 }
 
 /** The Smart mixes strip on For you (Figma "Discover — Charts & Mixes"). At most a dozen, so not windowed. */

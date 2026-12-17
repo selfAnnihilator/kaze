@@ -2,6 +2,7 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 import type { CollectionData, CollectionTrackItem } from "../../views/CollectionDetailView";
 import type { NavigationDestination } from "../../../navigationHistory";
 import type { InterfaceStyle } from "../../../presentation/InterfaceContext";
+import type { SavedInterfaceStyle } from "../../../presentation/interfaceShell";
 import type { PlaybackArtworkTrack, QueueEntry } from "../../../presentation/queuePresentation";
 import type { ViewType } from "../../../viewTypes";
 import type {
@@ -109,7 +110,7 @@ export interface AppViewsContext {
   isGlobalSearching: boolean;
   handleGlobalOnlineSearch: (queryOverride?: string | undefined) => Promise<void>;
   handleGlobalClearSearch: () => void;
-  interfacePreference: { style: InterfaceStyle; saving: boolean; error: string | null; select: (next: InterfaceStyle) => Promise<void>; };
+  interfacePreference: { style: InterfaceStyle; saving: boolean; error: string | null; select: (next: SavedInterfaceStyle) => Promise<void>; };
   queueEntries: QueueEntry[];
   handlePlayQueueIndex: (index: number) => void;
   handleDequeueTrack: (track_id: string) => void;

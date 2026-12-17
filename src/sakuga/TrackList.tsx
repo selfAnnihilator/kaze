@@ -4,6 +4,7 @@ import { WindowedList } from "../presentation/WindowedList";
 import { formatTime, pad2 } from "./parts";
 import { react } from "./fx";
 import { SongMenuButton } from "./menu/SongMenu";
+import { Skeleton } from "./loaders";
 import type { SongTarget } from "./menu/songMenuStore";
 
 export type SongRow = {
@@ -16,11 +17,13 @@ export type SongRow = {
 };
 
 /** The track list with ink rules; the playing row is raised in lavender. Always windowed. */
-export const TrackList = memo(function TrackList({ rows, currentId, playing, loadingId, onPlay, onToggleLike, onEndReached, menu, label = "Tracks" }: {
+export const TrackList = memo(function TrackList({ rows, currentId, playing, loadingId, loading = false, onPlay, onToggleLike, onEndReached, menu, label = "Tracks" }: {
   rows: SongRow[];
   currentId?: string;
   playing: boolean;
   loadingId?: string | null;
+  /** The list itself is still loading: show the ink-sketch skeleton instead of "No songs". */
+  loading?: boolean;
   onPlay: (row: SongRow, index: number) => void;
   onToggleLike?: (row: SongRow) => void;
   onEndReached?: () => void;
@@ -63,13 +66,16 @@ export const TrackList = memo(function TrackList({ rows, currentId, playing, loa
       <div className="sk-tracklist-head" role="row">
         <span>#</span><span>TITLE</span>{showLike && <span>LIKE</span>}{menu && <span aria-hidden="true" />}<span>TIME</span>
       </div>
-      {rows.length === 0 ? (
-        <p className="sk-empty">No songs here yet.</p>
-      ) : (
+      {rows.length > 0 ? (
         <div className="sk-tracklist-body">
           <WindowedList items={rows} renderItem={row} rowHeight={60} label={label} fill onEndReached={onEndReached} />
         </div>
-      )}
+      ) : <EmptyList loading={loading} label={label} />}
     </div>
   );
 });
+
+/** No rows yet: the ink-sketch skeleton while the list loads, otherwise a plain note. */
+function EmptyList({ loading, label }: { loading: boolean; label: string }) {
+  return loading ? <Skeleton label={`Loading ${label}`} /> : <p className="sk-empty">No songs here yet.</p>;
+}

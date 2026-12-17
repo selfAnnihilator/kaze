@@ -47,10 +47,10 @@ test("the phone draws only Figma screens, never the PC views or dialogs", () => 
   assert.doesNotMatch(read("src/presentation/mobile/DeckParts.tsx"), /NotInterestedButton/);
 });
 
-test("the phone opens on the A1 startup screen, the PC keeps its intro", () => {
+test("the phone opens on the A1 startup screen (blank paper after Sakuga), the PC keeps its intro", () => {
   const main = read("src/main.tsx");
-  assert.match(main, /phone \? <MobileStartup \/> : <StartupScreen \/>/);
-  assert.match(main, /if \(!phone\) await playIntro/);
+  assert.match(main, /phone \? \(isSakugaStyle\(phoneShellHint\(\)\) \? null : <MobileStartup \/>\) : <StartupScreen \/>/);
+  assert.match(main, /phone \? undefined : playIntro\(shellStyle\(settings\.interface_style\)\)/);
 });
 
 test("new lists stay windowed and nothing animates layout", () => {

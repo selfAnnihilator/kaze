@@ -210,6 +210,9 @@ impl CoreProcessor {
             Query::GetTrackCoverArt { track_id } => Ok(QueryResponse::CoverArt(
                 self.load_track_artwork(&track_id).await?,
             )),
+            Query::GetTrackTempo { track_id } => Ok(QueryResponse::TrackTempo(
+                crate::audio_features::load_tempo(&self.db_pool, &track_id).await?,
+            )),
             Query::GetTrackLyrics {
                 track_id,
                 artist,

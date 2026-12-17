@@ -1,6 +1,6 @@
 #[cfg(target_os = "android")]
 use crate::models::ListenerArgs;
-use crate::models::{AudioAccess, InstallArgs, MediaCommandEvent, PickedFolder, PlaybackSnapshot, SecretArgs, SecretValue, ShareArgs};
+use crate::models::{AudioAccess, InstallArgs, MediaCommandEvent, PickedFolder, PlaybackSnapshot, SecretArgs, SecretValue, ShareArgs, SystemBarArgs};
 use serde::{de::DeserializeOwned, Serialize};
 use tauri::plugin::PluginApi;
 use tauri::{AppHandle, Runtime};
@@ -65,6 +65,11 @@ impl<R: Runtime> KazeMedia<R> {
     /// Opens the Android share sheet with `text`.
     pub fn share(&self, title: Option<&str>, text: &str) -> Result<(), String> {
         self.call::<()>("share", ShareArgs { title, text })
+    }
+
+    /// Dark status and navigation bar icons when the page is light.
+    pub fn set_system_bars(&self, light_background: bool) -> Result<(), String> {
+        self.call::<()>("setSystemBars", SystemBarArgs { light_background })
     }
 
     /// Offers optional restart access once; waits for the answer or return from Settings.

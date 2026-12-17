@@ -6,7 +6,7 @@
 .sk-dialog {
   width: min(calc(420 * var(--space-unit)), calc(100vw - var(--space-32)));
   padding: 0;
-  border: var(--sk-bw) solid var(--sk-ink);
+  border: var(--sk-bw) solid var(--sk-line);
   border-radius: var(--sk-r);
   background: var(--sk-card);
   box-shadow: var(--sk-sh);
@@ -14,7 +14,7 @@
   animation: sk-dialog-in var(--duration-base) var(--ease-emphasized);
 }
 .sk-dialog::backdrop {
-  background: color-mix(in srgb, var(--sk-ink) 28%, transparent);
+  background: color-mix(in srgb, var(--sk-line) 28%, transparent);
 }
 @keyframes sk-dialog-in {
   from {
@@ -59,17 +59,17 @@
 :root[data-ui="sakuga"] .modal-content,
 :root[data-ui="sakuga"] .modal-card-anim,
 :root[data-ui="sakuga"] .taste-dialog {
-  border: var(--sk-bw) solid var(--sk-ink) !important;
+  border: var(--sk-bw) solid var(--sk-line) !important;
   border-radius: var(--sk-r) !important;
   background: var(--sk-card) !important;
   box-shadow: var(--sk-sh) !important;
   color: var(--sk-ink);
 }
 :root[data-ui="sakuga"] .taste-dialog::backdrop {
-  background: color-mix(in srgb, var(--sk-ink) 28%, transparent);
+  background: color-mix(in srgb, var(--sk-line) 28%, transparent);
 }
 :root[data-ui="sakuga"] .btn {
-  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border: var(--sk-bw-thin) solid var(--sk-line);
   border-radius: var(--radius-12);
   box-shadow: var(--sk-sh-sm);
   font-weight: var(--weight-bold);
@@ -92,7 +92,7 @@
 }
 :root[data-ui="sakuga"] .input-field,
 :root[data-ui="sakuga"] .taste-dialog input {
-  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border: var(--sk-bw-thin) solid var(--sk-line);
   border-radius: var(--radius-12);
   background: var(--sk-paper);
 }

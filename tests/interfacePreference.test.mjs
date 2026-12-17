@@ -19,6 +19,11 @@ registerHooks({
       if (specifier === "react") return { url: hooks, shortCircuit: true };
       if (specifier === "../services/api")
         return { url: api, shortCircuit: true };
+      if (specifier === "./interfaceShell")
+        return {
+          url: new URL("../src/presentation/interfaceShell.ts", import.meta.url).href,
+          shortCircuit: true,
+        };
       if (specifier === "./mobile/platform")
         return {
           url: new URL("../src/presentation/mobile/platform.ts", import.meta.url).href,
@@ -121,4 +126,24 @@ test("failed persistence restores the previous style and exposes a retryable err
   assert.equal(state.style, "brutalist");
   assert.match(state.error, /previous style has been restored/);
   assert.equal(state.saving, false);
+});
+
+test("choosing Sakuga saves the style, keeps this shell's look and reopens the window", async () => {
+  const calls = [];
+  let reopened = 0;
+  globalThis.window = { ...globalThis.window, location: { reload: () => reopened++ } };
+  const h = setup(async (c) => { calls.push(c); });
+  await h.render().select("sakuga-dark");
+  assert.deepEqual(calls, [{ command: "SetInterfaceStyle", payload: { style: "sakuga-dark" } }]);
+  assert.equal(reopened, 1, "the Sakuga shell opens from a fresh start");
+  assert.equal(h.render().style, "spatial", "the main shell never takes a Sakuga look");
+});
+test("a failed Sakuga save stays here and says so", async () => {
+  let reopened = 0;
+  globalThis.window = { ...globalThis.window, location: { reload: () => reopened++ } };
+  const h = setup(async () => { throw Error("disk full"); }, "brutalist");
+  await h.render().select("sakuga");
+  assert.equal(reopened, 0);
+  assert.equal(h.render().style, "brutalist");
+  assert.match(h.render().error, /Couldn’t save Interface Style/);
 });

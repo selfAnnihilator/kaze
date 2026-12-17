@@ -159,7 +159,7 @@ export interface OnboardingStatus {
 }
 
 export interface AppSettings {
-  interface_style?: "spatial" | "brutalist";
+  interface_style?: "spatial" | "brutalist" | "sakuga" | "sakuga-dark";
   database_path: string;
   cache_dir: string;
   audio: {

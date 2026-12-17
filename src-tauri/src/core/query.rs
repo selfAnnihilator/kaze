@@ -139,6 +139,10 @@ pub enum Query {
         track_id: String,
     },
     GetTrackPlaylistMemberships,
+    /// Measured tempo of a local track (Sakuga's beat pulse). Optional result.
+    GetTrackTempo {
+        track_id: String,
+    },
     GetTrackLyrics {
         #[serde(default)]
         track_id: Option<String>,
@@ -216,6 +220,7 @@ pub enum QueryResponse {
     CoverArt(Option<String>),
     TrackPlaylistMemberships(serde_json::Value),
     Lyrics(Option<serde_json::Value>),
+    TrackTempo(Option<f64>),
     StatsOverview(serde_json::Value),
     CurrentUser(Option<serde_json::Value>),
     CloudSyncStatus(serde_json::Value),

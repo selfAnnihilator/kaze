@@ -2,7 +2,9 @@ import { memo, useEffect, useState } from "react";
 import { MicVocal, Minimize2 } from "lucide-react";
 import type { NowPlayingBarProps } from "../../components/NowPlayingBar";
 import type { PlaybackArtworkTrack } from "../../presentation/queuePresentation";
-import { Cover, HeroTexture, Sfx, SkButton } from "../parts";
+import { Cover, HeroTexture, SkButton } from "../parts";
+import { BeatSfx } from "./BeatSfx";
+import { isOnlineTrack } from "../../trackKind";
 import { SeekBar } from "./SeekBar";
 import { LikeButton, Transport } from "./Transport";
 import { LyricsPanel } from "./LyricsPanel";
@@ -26,9 +28,9 @@ export const FullscreenPlayer = memo(function FullscreenPlayer({ p, next, onExit
         <SkButton size="sm" onClick={onExit} fx="press"><Minimize2 size={16} /> Exit full screen</SkButton>
         <SkButton size="sm" className={lyrics ? "is-on" : ""} aria-pressed={lyrics} onClick={() => setLyrics(!lyrics)} fx="toggle"><MicVocal size={16} /> Lyrics</SkButton>
       </div>
-      <div className="sk-fullscreen-cover">
+      <div className={`sk-fullscreen-cover sk-beat-host${state.is_playing ? " is-playing" : ""}`}>
         <Cover className="sk-cover--hero" src={p.coverArtUrl || track?.cover_art_url} trackId={track?.id} alt={track?.title} />
-        <Sfx word="ドン!" className="sk-sfx--hero" />
+        <BeatSfx trackId={track?.id} online={isOnlineTrack(track)} playing={state.is_playing} />
       </div>
       {lyrics ? (
         <LyricsPanel track={track} cover={p.coverArtUrl} onSeek={p.onSeek} onClose={() => setLyrics(false)} />

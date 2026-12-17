@@ -138,6 +138,12 @@ mod tests {
 }
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct SystemBarArgs {
+    pub light_background: bool,
+}
+
+#[derive(Serialize)]
 pub(crate) struct InstallArgs<'a> {
     pub path: &'a str,
 }

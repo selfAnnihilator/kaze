@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState } from "react";
-import type { MutableRefObject } from "react";
+import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 import { executeQuery } from "../../services/api";
 import { playbackProgress } from "../../services/playbackProgress";
 import type { PlaybackState, Track } from "../../types";
 import { upcomingFromPlayback, withKnownMetadata, type QueueEntry } from "../../presentation/queuePresentation";
+import { playbackAnswerFate } from "./playbackAnswer";
 
 const INITIAL_PLAYBACK: PlaybackState = {
   is_playing: false,
@@ -27,6 +28,20 @@ function mergePlaybackResponse(prev: PlaybackState, data: any, tracks: Track[]):
     if (found) updated.current_track = found;
   }
   return updated;
+}
+
+/** Applies a current GetPlaybackState answer: position, now playing and the queue. */
+function applyPlaybackAnswer(data: any, to: {
+  tracksRef: MutableRefObject<Track[]>;
+  setPlaybackState: Dispatch<SetStateAction<PlaybackState>>;
+  setQueuedTrackIds: Dispatch<SetStateAction<Set<string>>>;
+  setQueueEntries: Dispatch<SetStateAction<QueueEntry[]>>;
+}) {
+  playbackProgress.update(data.position_secs ?? 0, data.duration_secs ?? 0);
+  to.setPlaybackState((prev) => mergePlaybackResponse(prev, data, to.tracksRef.current));
+  if (!Array.isArray(data.queue_track_ids)) return;
+  to.setQueuedTrackIds(new Set(data.user_queue_track_ids ?? []));
+  to.setQueueEntries((prev) => withKnownMetadata(upcomingFromPlayback(data), prev));
 }
 
 /** Resolves a pending placeholder for the same song, keeping everything else. */
@@ -81,6 +96,7 @@ export function usePlaybackState({ libraryAccountRef, tracksRef }: {
   }, []);
 
   const previousTrackRef = usePreviousTrack(playbackState);
+  const fetchPlaybackStateRef = useRef<() => Promise<void>>(async () => undefined);
 
   const fetchPlaybackState = useCallback(async () => {
     const account = libraryAccountRef.current;
@@ -90,7 +106,9 @@ export function usePlaybackState({ libraryAccountRef, tracksRef }: {
       const res = await executeQuery({ query: "GetPlaybackState" });
       // Source/catalog work can delay this response beyond a newer transport
       // event. Never reinstate the old song or its buffering/paused state.
-      if (account !== libraryAccountRef.current || queryId !== playbackStateQueryId.current) return;
+      const fate = playbackAnswerFate(account, libraryAccountRef.current, queryId, playbackStateQueryId.current);
+      if (fate === "newer") return;
+      if (fate === "ask-again") return void fetchPlaybackStateRef.current();
       if (revision !== playbackStateRevision.current) {
         // A newer transport event won: keep its play/pause/buffering state, but
         // still resolve a placeholder for the same song, or it stays pending
@@ -99,18 +117,12 @@ export function usePlaybackState({ libraryAccountRef, tracksRef }: {
         if (resolved) setPlaybackState((prev) => resolvePending(prev, resolved));
         return;
       }
-      if (res.data) {
-        playbackProgress.update(res.data.position_secs ?? 0, res.data.duration_secs ?? 0);
-        setPlaybackState((prev) => mergePlaybackResponse(prev, res.data, tracksRef.current));
-        if (Array.isArray(res.data.queue_track_ids)) {
-          setQueuedTrackIds(new Set(res.data.user_queue_track_ids ?? []));
-          setQueueEntries((prev) => withKnownMetadata(upcomingFromPlayback(res.data), prev));
-        }
-      }
+      if (res.data) applyPlaybackAnswer(res.data, { tracksRef, setPlaybackState, setQueuedTrackIds, setQueueEntries });
     } catch (err) {
       console.error("Failed to fetch playback state:", err);
     }
   }, []);
+  fetchPlaybackStateRef.current = fetchPlaybackState;
 
   return {
     playbackState, setPlaybackState, loadingTrackId, setLoadingTrackId,

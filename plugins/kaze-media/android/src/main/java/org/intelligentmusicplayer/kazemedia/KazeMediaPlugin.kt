@@ -11,6 +11,7 @@ import android.util.Log
 import androidx.activity.result.ActivityResult
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import app.tauri.annotation.ActivityCallback
 import app.tauri.annotation.Command
 import app.tauri.PermissionState
@@ -41,6 +42,11 @@ class SecretArgs {
 @InvokeArg
 class InstallArgs {
     var path: String = ""
+}
+
+@InvokeArg
+class SystemBarArgs {
+    var lightBackground: Boolean = false
 }
 
 @InvokeArg
@@ -131,6 +137,21 @@ class KazeMediaPlugin(private val activity: Activity) : Plugin(activity) {
     @PermissionCallback
     fun audioAccessResult(invoke: Invoke) {
         invoke.resolve(JSObject().put("granted", getPermissionState(AUDIO_ALIAS) == PermissionState.GRANTED))
+    }
+
+    /**
+     * Status and navigation bar icons: dark over a light page (Sakuga), light
+     * over a dark one. Edge-to-edge otherwise follows the system theme.
+     */
+    @Command
+    fun setSystemBars(invoke: Invoke) {
+        val light = invoke.parseArgs(SystemBarArgs::class.java).lightBackground
+        activity.runOnUiThread {
+            val bars = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+            bars.isAppearanceLightStatusBars = light
+            bars.isAppearanceLightNavigationBars = light
+        }
+        invoke.resolve()
     }
 
     /** Opens the Android share sheet with plain text. */

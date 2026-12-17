@@ -1,4 +1,4 @@
-import { Fragment, memo, useCallback, useMemo, useRef, type ReactNode } from "react";
+import { Fragment, memo, useCallback, useRef, type ReactNode } from "react";
 import type { AppSettings } from "../types";
 import type { ViewType } from "../viewTypes";
 import type { AppViewsContext } from "../components/layout/appViews/context";
@@ -6,9 +6,8 @@ import { useKazeApp, type KazeApp } from "../hooks/app/useKazeApp";
 import { useRouteScroll } from "../presentation/useRouteScroll";
 import { shallowEqual } from "../shallowEqual";
 import { TopBar, tabForView } from "./TopBar";
-import { SideColumn, type FlowProps } from "./SideColumn";
-import type { QueueActions } from "./player/UpNext";
-import type { NotificationsApi } from "./chrome/NotificationsPopover";
+import { SideColumn } from "./SideColumn";
+import { useFlowProps, useNotificationsApi, useQueueActions } from "./shellHooks";
 import { HomeStage } from "./screens/HomeStage";
 import { HomeFeed } from "./home/HomeFeed";
 import { LibraryScreen } from "./screens/LibraryScreen";
@@ -44,13 +43,19 @@ export function SakugaApp({ initialSettings }: { initialSettings: AppSettings })
   const queue = useQueueActions(c);
   const notifications = useNotificationsApi(c, k.unreadNotificationsCount);
   const toTop = useCallback(() => scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" }), []);
+  const { currentView, navigateBack, handleSelectView } = k;
+  /** The gear toggles: open Settings, or close it back to the screen before it (Home if there is none). */
+  const toggleSettings = useCallback(() => {
+    if (currentView !== "settings") return handleSelectView("settings");
+    if (!navigateBack()) handleSelectView("home");
+  }, [currentView, navigateBack, handleSelectView]);
   const side = (
     <SideColumn p={k.playerProps} mini={!home} entries={k.queueEntries} tracks={k.tracks}
       queue={queue} flow={flow} onOpenNowPlaying={k.handleOpenNowPlaying} />
   );
   return (
-    <div className="sk-app" data-route={home ? "home" : k.currentView}>
-      <TopBar active={tabForView(k.currentView, c.activeCollection?.type)} at={k.currentView} onNavigate={k.handleSelectView}
+    <div className={`sk-app${k.isFullscreen ? " is-fullscreen" : ""}`} data-route={home ? "home" : k.currentView}>
+      <TopBar active={tabForView(k.currentView, c.activeCollection?.type)} at={k.currentView} onNavigate={k.handleSelectView} onSettings={toggleSettings}
         search={k.toolbarSearch} user={k.currentUser} notifications={notifications} />
       {k.connectionError && (
         <div className="sk-alert" role="alert">Player connection lost. <button type="button" onClick={() => k.retryConnection.current()}>Retry</button></div>
@@ -81,27 +86,6 @@ export function SakugaApp({ initialSettings }: { initialSettings: AppSettings })
       {k.overlays}
     </div>
   );
-}
-
-function useFlowProps(k: KazeApp): FlowProps {
-  const c = k.viewContext as AppViewsContext;
-  const active = !!k.homeOverview?.flow_session?.is_active;
-  const onToggleFlow = k.handleDeckFlow;
-  return useMemo(() => ({
-    value: c.flowSteering, onChange: c.handleFlowSteeringChange, active, pending: c.flowPendingAction !== null, onToggleFlow,
-  }), [c.flowSteering, c.handleFlowSteeringChange, active, c.flowPendingAction, onToggleFlow]);
-}
-
-function useQueueActions(c: AppViewsContext): QueueActions {
-  return useMemo(() => ({ onPlayIndex: c.handlePlayQueueIndex, onRemove: c.handleDequeueTrack, onClear: c.handleClearQueue }),
-    [c.handlePlayQueueIndex, c.handleDequeueTrack, c.handleClearQueue]);
-}
-
-function useNotificationsApi(c: AppViewsContext, unread: number): NotificationsApi {
-  return useMemo(() => ({
-    items: c.notifications, unread, markRead: c.markNotificationAsRead, markAll: c.markAllNotificationsAsRead,
-    clearAll: c.clearAllNotifications, remove: c.deleteNotification,
-  }), [c.notifications, unread, c.markNotificationAsRead, c.markAllNotificationsAsRead, c.clearAllNotifications, c.deleteNotification]);
 }
 
 type RouteProps = { c: AppViewsContext; onNavigate: KazeApp["handleSelectView"]; onLiked?: () => void };

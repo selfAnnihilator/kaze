@@ -45,7 +45,7 @@
   position: absolute;
   display: grid;
   place-items: center;
-  border: var(--sk-bw) solid var(--sk-ink);
+  border: var(--sk-bw) solid var(--sk-line);
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-emphasized);
 }
@@ -80,8 +80,8 @@
   transform: scale(1.06);
 }
 .sk-playlist-card.is-menu .sk-card-more {
-  background: var(--sk-ink);
-  color: var(--sk-paper);
+  background: var(--sk-solid);
+  color: var(--sk-on-solid);
 }
 .sk-card-menu {
   position: absolute;
@@ -102,7 +102,7 @@
   align-content: center;
   gap: var(--space-10);
   aspect-ratio: 1;
-  border: var(--sk-bw) dashed var(--sk-ink);
+  border: var(--sk-bw) dashed var(--sk-line);
   border-radius: var(--radius-12);
   background: var(--sk-wash);
   font-weight: var(--weight-black);
@@ -112,7 +112,7 @@
   place-items: center;
   width: calc(56 * var(--space-unit));
   height: calc(56 * var(--space-unit));
-  border: var(--sk-bw) solid var(--sk-ink);
+  border: var(--sk-bw) solid var(--sk-line);
   border-radius: 50%;
   background: var(--sk-pri);
   color: var(--sk-on-pri);
@@ -206,6 +206,21 @@
   background: var(--sk-wash);
   color: var(--sk-ink);
 }
+/* Full screen covers the window, so the app underneath stops painting and animating: the overlay
+   and its click effects get the whole frame budget. The overlay is its own paint island and its
+   full-window texture (masked gradients) is painted once on its own layer. */
+.sk-app.is-fullscreen > :is(.sk-topbar, .sk-home-scroll, .sk-body) {
+  visibility: hidden;
+  content-visibility: hidden;
+}
+.sk-fullscreen {
+  isolation: isolate;
+  contain: layout paint;
+}
+.sk-fullscreen > .sk-hero-texture {
+  contain: strict;
+  will-change: transform;
+}
 .sk-fullscreen > :not(.sk-hero-texture) {
   position: relative;
 }
@@ -279,7 +294,7 @@
   place-items: center;
   width: calc(32 * var(--space-unit));
   height: calc(32 * var(--space-unit));
-  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border: var(--sk-bw-thin) solid var(--sk-line);
   border-radius: 50%;
   background: var(--sk-acc);
   color: var(--sk-paper);
@@ -320,7 +335,7 @@
 .sk-bar {
   flex: 1;
   height: 100%;
-  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border: var(--sk-bw-thin) solid var(--sk-line);
   border-radius: var(--radius-4);
   background: var(--sk-pri);
   transform-origin: bottom;
@@ -379,7 +394,7 @@ button.sk-top-row:hover {
 .sk-pick {
   height: calc(32 * var(--space-unit));
   padding: 0 var(--space-14);
-  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border: var(--sk-bw-thin) solid var(--sk-line);
   border-radius: var(--radius-pill);
   background: var(--sk-paper);
   font-size: var(--fs-13);

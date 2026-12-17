@@ -5,6 +5,7 @@ import { readStartupSettings } from "./services/startupSettings";
 import { StartupScreen } from "./components/StartupScreen";
 import { MobileStartup } from "./presentation/mobile/MobileStartup";
 import { isMobileDevice } from "./presentation/mobile/platform";
+import { isSakugaStyle, phoneShellHint, rememberPhoneShell, shellStyle } from "./presentation/interfaceShell";
 import "./styles/tokens.css";
 import "./index.css";
 import "./kaze-theme.css";
@@ -19,7 +20,8 @@ if (rootElement) {
   // The phone opens on Figma A1 and keeps it until the library loads; the PC plays its intro.
   const phone = isMobileDevice();
   if (phone) document.documentElement.dataset.interface = "mobile";
-  const opening = phone ? <MobileStartup /> : <StartupScreen />;
+  // A phone that last opened Sakuga starts on blank paper, not the Brutalist A1 screen.
+  const opening = phone ? (isSakugaStyle(phoneShellHint()) ? null : <MobileStartup />) : <StartupScreen />;
   const render = (content: React.ReactNode) =>
     root.render(<React.StrictMode>{content}</React.StrictMode>);
 
@@ -31,26 +33,27 @@ if (rootElement) {
 
   const openApp = async () => {
     render(opening);
-    let cancelled = false;
-    const loadSettingsAndIntro = async () => {
-      const settings = await readStartupSettings(executeQuery, phone);
-      // A rejected App chunk can finish before this read. Do not revive its
-      // cancelled startup screen after showing the error/retry surface.
-      if (cancelled) throw new Error("Startup interrupted");
-      const interfaceStyle = settings.interface_style === "brutalist" ? "brutalist" : "spatial";
-      if (!phone) await playIntro(interfaceStyle);
-      return settings;
-    };
+    // The phone's usual shell can load while settings arrive.
+    const phoneApp = phone && !isSakugaStyle(phoneShellHint()) ? import("./App") : undefined;
+    phoneApp?.catch(() => undefined);
     try {
-      // Load code and the existing persisted preference concurrently. Never
-      // mount the functional shell in a guessed theme, even for one frame.
-      const [{ App }, settings] = await Promise.all([
-        import("./App"),
-        loadSettingsAndIntro(),
+      // Never mount a shell in a guessed interface, even for one frame.
+      const settings = await readStartupSettings(executeQuery, phone);
+      if (phone) {
+        rememberPhoneShell(settings.interface_style);
+        void import("./presentation/mobile/systemBars").then(({ matchSystemBars }) => matchSystemBars(settings.interface_style));
+      }
+      if (isSakugaStyle(settings.interface_style)) {
+        const { openSakuga } = await import("./sakuga/openSakuga");
+        await openSakuga(render, settings, phone);
+        return;
+      }
+      const [{ App }] = await Promise.all([
+        phoneApp ?? import("./App"),
+        phone ? undefined : playIntro(shellStyle(settings.interface_style)),
       ]);
       render(<App initialSettings={settings} />);
     } catch (error) {
-      cancelled = true;
       console.error("Failed to open Kaze:", error);
       render(
         <div className="app-startup" role="alert">

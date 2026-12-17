@@ -4,6 +4,14 @@ import { useSyncExternalStore } from "react";
 const KEY = "kaze.sakuga.effects";
 const listeners = new Set<() => void>();
 let enabled = readStored();
+markRoot();
+
+/** Mirrors the switch on <html data-fx="off"> so CSS-only loops (the playing pulse) obey it too. */
+function markRoot() {
+  if (typeof document === "undefined") return;
+  if (enabled) delete document.documentElement.dataset.fx;
+  else document.documentElement.dataset.fx = "off";
+}
 
 function readStored(): boolean {
   try {
@@ -17,6 +25,7 @@ export const effectsEnabled = () => enabled;
 
 export function setEffectsEnabled(next: boolean) {
   enabled = next;
+  markRoot();
   try {
     localStorage.setItem(KEY, next ? "on" : "off");
   } catch {

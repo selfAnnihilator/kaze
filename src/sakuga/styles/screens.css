@@ -2,7 +2,7 @@
 .sk-num {
   flex: none;
   width: calc(30 * var(--space-unit));
-  color: var(--sk-soft);
+  color: var(--sk-num);
   font-size: var(--fs-18);
   font-weight: var(--weight-black);
 }
@@ -84,7 +84,7 @@
   min-width: 0;
 }
 .sk-queue-item.is-next .sk-queue-row {
-  border-color: var(--sk-ink);
+  border-color: var(--sk-line);
   background: var(--sk-wash);
 }
 .sk-queue-item.is-next .sk-num {
@@ -142,15 +142,15 @@
 .sk-subtab {
   height: calc(36 * var(--space-unit));
   padding: 0 var(--space-14);
-  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border: var(--sk-bw-thin) solid var(--sk-line);
   border-radius: var(--radius-pill);
   background: var(--sk-paper);
   font-size: var(--fs-13);
   font-weight: var(--weight-bold);
 }
 .sk-subtab[aria-selected="true"] {
-  background: var(--sk-ink);
-  color: var(--sk-paper);
+  background: var(--sk-solid);
+  color: var(--sk-on-solid);
 }
 .sk-library-body {
   display: flex;
@@ -271,7 +271,7 @@
   width: calc(40 * var(--space-unit));
 }
 .sk-track.is-current {
-  border: var(--sk-bw) solid var(--sk-ink);
+  border: var(--sk-bw) solid var(--sk-line);
   border-radius: var(--radius-12);
   background: var(--sk-pri);
   box-shadow: var(--sk-sh-sm);
@@ -310,7 +310,7 @@
 .sk-cover--detail {
   width: 100%;
   border-radius: var(--radius-20);
-  box-shadow: var(--space-10) var(--space-12) 0 var(--sk-ink);
+  box-shadow: var(--space-10) var(--space-12) 0 var(--sk-line);
 }
 .sk-back {
   align-self: flex-start;
@@ -318,7 +318,7 @@
   align-items: center;
   gap: var(--space-6);
   padding: var(--space-4) var(--space-12);
-  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border: var(--sk-bw-thin) solid var(--sk-line);
   border-radius: var(--radius-pill);
   background: var(--sk-paper);
   font-size: var(--fs-12);

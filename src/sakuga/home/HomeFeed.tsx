@@ -3,6 +3,7 @@ import { ArrowUp, Check, Disc3, ListPlus, Play } from "lucide-react";
 import type { AppViewsContext } from "../../components/layout/appViews/context";
 import type { HomeOverview } from "../../types";
 import { Cover, formatTime, pad2, SkButton } from "../parts";
+import { Skeleton } from "../loaders";
 import { react } from "../fx";
 
 /** Shelves are short (the backend sends a handful), so they are never windowed; this caps them anyway. */
@@ -23,7 +24,7 @@ const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" 
 
 /** Home below the fold (Figma "Home — scrolled"): a sheet that slides up over the pinned stage. */
 export const HomeFeed = memo(function HomeFeed({ overview, queued, onPlay, onQueue, onOpenAlbum, onTop }: FeedProps) {
-  if (!overview) return <section className="sk-feed" aria-label="More for you"><p className="sk-empty">Loading your Home…</p></section>;
+  if (!overview) return <section className="sk-feed" aria-label="More for you"><Skeleton rows={4} variant="cards" label="Loading your Home" /></section>;
   const rotation: Song[] = overview.recent_rotation.slice(0, SHELF).map((t) => ({ id: t.track_id, title: t.title, meta: t.artist, cover: t.cover_art_url }));
   const rediscover: Song[] = overview.rediscover.slice(0, LIST).map((t) => ({
     id: t.track_id, title: t.title, meta: join(t.artist, `played ${t.play_count}×`), cover: t.cover_art_url, duration: t.duration_secs,

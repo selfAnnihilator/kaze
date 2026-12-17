@@ -152,7 +152,7 @@ export type Command =
     }
   | {
       command: "SetInterfaceStyle";
-      payload: { style: "spatial" | "brutalist" };
+      payload: { style: "spatial" | "brutalist" | "sakuga" | "sakuga-dark" };
     };
 
 export type Query =
@@ -194,6 +194,7 @@ export type Query =
   | { query: "SearchOnlineMusic"; payload: { query: string; limit?: number; provider?: "jiosaavn" } }
   | { query: "GetTrackCoverArt"; payload: { track_id: string } }
   | { query: "GetTrackPlaylistMemberships" }
+  | { query: "GetTrackTempo"; payload: { track_id: string } }
   | { query: "GetTrackLyrics"; payload: { track_id?: string; artist: string; title: string; duration_secs?: number;
       };
     }

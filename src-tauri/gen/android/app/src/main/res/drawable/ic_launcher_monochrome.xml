@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed (monochrome) launcher icon: the B1 note whose flag breaks into wind
+     streaks. Android tints it; only the shape matters. Drawn from the 512px art. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <group
+      android:scaleX="0.14535"
+      android:scaleY="0.14535"
+      android:translateX="10.6860"
+      android:translateY="15.7733">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M272,104 C340,96 404,116 458,164 C398,146 336,146 276,168 Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M276,176 C332,168 384,180 428,214 C380,204 330,206 278,226 Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M278,234 C322,230 360,240 392,262 C356,258 318,262 280,278 Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M260,98 L268,98 Q282,98 282,112 L282,356 Q282,370 268,370 L260,370 Q246,370 246,356 L246,112 Q246,98 260,98 Z" />
+    <group android:rotation="-22" android:pivotX="204" android:pivotY="368">
+      <path android:fillColor="#FFFFFFFF"
+          android:pathData="M128,368 A76,58 0 1,0 280,368 A76,58 0 1,0 128,368 Z" />
+    </group>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="16" android:strokeLineCap="round"
+        android:pathData="M318,318 L440,318 M346,352 L462,352" />
+  </group>
+</vector>

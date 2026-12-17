@@ -86,6 +86,7 @@ impl CoreProcessor {
             Query::GetPlaybackState
             | Query::GetTrackCoverArt { .. }
             | Query::GetTrackLyrics { .. }
+            | Query::GetTrackTempo { .. }
             | Query::GetRemoteAudioCacheStats => self.playback_query(query).await,
             Query::GetTracks { .. }
             | Query::GetTrackById { .. }

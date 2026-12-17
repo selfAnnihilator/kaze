@@ -4,6 +4,7 @@ import type { NowPlayingBarProps } from "../../components/NowPlayingBar";
 import { SkButton } from "../parts";
 import { react } from "../fx";
 import { useNowPlayingLike } from "./useNowPlayingLike";
+import { PlayTicks } from "../loaders";
 
 const REPEAT_LABEL = { off: "Repeat off", all: "Repeat all", one: "Repeat one" } as const;
 
@@ -19,6 +20,7 @@ export const Transport = memo(function Transport({ p, size = "lg" }: { p: NowPla
         {state.repeat_mode === "one" ? <Repeat1 size={iconSize - 2} /> : <Repeat size={iconSize - 2} />}
       </SkButton>
       <SkButton icon size={size} aria-label="Previous" onClick={p.onPrevious} fx="skip"><SkipBack size={iconSize} /></SkButton>
+      <span className="sk-play-wrap">
       <SkButton
         icon tone="primary" size={size === "lg" ? "xl" : "lg"}
         className={`sk-play${p.isLoading ? " is-loading" : ""}`}
@@ -28,6 +30,8 @@ export const Transport = memo(function Transport({ p, size = "lg" }: { p: NowPla
       >
         {playing ? <Pause size={iconSize + 10} /> : <Play size={iconSize + 10} />}
       </SkButton>
+      {p.isLoading && <PlayTicks />}
+      </span>
       <SkButton icon size={size} aria-label="Next" onClick={p.onNext} fx="skip"><SkipForward size={iconSize} /></SkButton>
       {p.onOpenAddToPlaylist && (
         <SkButton icon size={size === "lg" ? "md" : "sm"} aria-label="Add to playlist" disabled={!p.currentTrack} fx="press"

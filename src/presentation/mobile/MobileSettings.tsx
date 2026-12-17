@@ -3,6 +3,7 @@ import { ChevronRight, Download, Folder, HardDrive, LogIn, LogOut, X } from "luc
 import { FoldersPage, StoragePage, TastePage } from "./settings/SettingsPages";
 import { LogOutDialog } from "./settings/LogOutDialog";
 import { SettingsHead } from "./settings/SettingsHead";
+import { InterfaceStyleRows } from "./settings/InterfaceStyleRows";
 import { useHiddenEntities, useMetadataSettings, type MetadataKey } from "./settings/useSettingsData";
 import type { EntityFeedbackRow } from "../../types";
 import type { MobileScreenProps } from "./types";
@@ -97,8 +98,8 @@ function Account({ c }: { c: Ctx }) {
 
 /**
  * Settings (Figma F5/F6 on the phone): Online Music & Details, Hidden from
- * Recommendations, Library & Storage and Account. The PC-only sections
- * (interface style, background, startup) are hidden, as agreed.
+ * Recommendations, Library & Storage, Account, and Interface Style (Brutalist,
+ * Sakuga or Sakuga Dark). The PC-only sections (background, startup) are hidden.
  */
 export const MobileSettings = memo(function MobileSettings({ c }: MobileScreenProps) {
   const [section, setSection] = useState<Section>("main");
@@ -122,6 +123,7 @@ export const MobileSettings = memo(function MobileSettings({ c }: MobileScreenPr
         <LinkRow icon={<HardDrive size={20} strokeWidth={2} />} title="System & storage" meta="TEMPORARY AUDIO" onOpen={() => setSection("system")} />
       </div>
       <Account c={c} />
+      <InterfaceStyleRows />
     </div>
   );
 });

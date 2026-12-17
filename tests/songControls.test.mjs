@@ -136,3 +136,14 @@ test("removing asks first: No changes nothing, Yes sends RemoveDownload", async 
     assert.equal(await second, true);
   } finally { console.log = log; }
 });
+test("a playback answer from before the account was known is asked again, never dropped", async () => {
+  const { playbackAnswerFate } = await import("../src/hooks/app/playbackAnswer.ts");
+  assert.equal(playbackAnswerFate("default", "default", 3, 3), "apply");
+  assert.equal(playbackAnswerFate("default", "user-1", 3, 3), "ask-again", "startup: the placeholder became the signed-in account");
+  assert.equal(playbackAnswerFate("user-1", "user-1", 3, 4), "newer", "a newer query will answer");
+  assert.equal(playbackAnswerFate("default", "user-1", 3, 4), "newer", "never two refetches for one change");
+  const { readFile } = await import("node:fs/promises");
+  const app = await readFile(join(process.cwd(), "src/hooks/app/usePlaybackState.ts"), "utf8");
+  assert.match(app, /if \(fate === "ask-again"\) return void fetchPlaybackStateRef\.current\(\);/);
+  assert.match(app, /fetchPlaybackStateRef\.current = fetchPlaybackState;/);
+});
