@@ -1,0 +1,116 @@
+/* Settings: sections, rows, choices, folders. */
+.sk-settings-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(360 * var(--space-unit)), 1fr));
+  align-items: start;
+  gap: var(--space-24);
+}
+.sk-settings-column {
+  display: grid;
+  gap: var(--space-24);
+}
+.sk-settings-section {
+  display: grid;
+  gap: var(--space-14);
+  padding: var(--space-22);
+}
+.sk-settings-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+.sk-settings-heading h2 {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+.sk-settings-heading span {
+  color: var(--sk-acc);
+  font-family: var(--font-sakuga-jp);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+}
+.sk-setting-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-6) 0;
+  border-bottom: var(--sk-bw-thin) solid var(--sk-track);
+}
+.sk-setting-row:last-child {
+  border-bottom: 0;
+}
+.sk-setting-text {
+  display: grid;
+  flex: 1;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: left;
+}
+.sk-setting-text strong {
+  overflow: hidden;
+  font-size: var(--fs-15);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-setting-text span {
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+}
+.sk-choices {
+  display: grid;
+  gap: var(--space-12);
+}
+.sk-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  height: calc(60 * var(--space-unit));
+  padding: 0 var(--space-16);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  background: var(--sk-paper);
+}
+.sk-choice.is-on {
+  border-width: var(--sk-bw);
+  background: var(--sk-wash);
+  box-shadow: var(--sk-sh-sm);
+}
+.sk-selected {
+  padding: var(--space-4) var(--space-10);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: var(--sk-acc);
+  color: var(--sk-on-pri);
+  font-size: var(--fs-11);
+  font-weight: var(--weight-black);
+}
+.sk-folders {
+  display: grid;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-folder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: calc(52 * var(--space-unit));
+  padding: 0 var(--space-14);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  color: var(--sk-pri);
+}
+.sk-folder .sk-setting-text,
+.sk-folder .sk-icon-plain {
+  color: var(--sk-ink);
+}
+
+@media (max-width: 1180px) {
+  .sk-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sk-cover--detail {
+    width: min(100%, calc(260 * var(--space-unit)));
+  }
+}

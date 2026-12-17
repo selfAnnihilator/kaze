@@ -1,0 +1,193 @@
+/* Home: the stage (player + right column) is pinned and fills the window;
+   scrolling slides the feed sheet up over it. Pure CSS sticky: no scroll listeners. */
+.sk-home-scroll {
+  min-height: 0;
+  overflow: auto;
+  /* Room for the hard shadows on the right edge. */
+  margin-right: calc(-1 * var(--space-8));
+  padding-right: var(--space-8);
+  scrollbar-width: thin;
+  scrollbar-color: var(--sk-soft) transparent;
+}
+.sk-home-pin {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  min-height: calc(520 * var(--space-unit));
+}
+.sk-home-pin .sk-main {
+  overflow: hidden;
+}
+
+.sk-feed {
+  position: relative;
+  z-index: var(--z-raised);
+  display: grid;
+  gap: var(--space-28);
+  margin: var(--space-24) calc(-1 * var(--space-8)) 0 0;
+  padding: var(--space-14) var(--space-28) var(--space-40);
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-bottom: 0;
+  border-radius: calc(28 * var(--radius-unit)) calc(28 * var(--radius-unit)) 0 0;
+  background: var(--sk-paper);
+  box-shadow: 0 calc(-8 * var(--space-unit)) 0 var(--sk-soft);
+}
+.sk-feed-grabber {
+  justify-self: center;
+  width: calc(64 * var(--space-unit));
+  height: calc(6 * var(--space-unit));
+  border-radius: var(--radius-pill);
+  background: var(--sk-track);
+}
+.sk-feed-head,
+.sk-feed-section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+.sk-feed-head {
+  justify-content: space-between;
+}
+.sk-feed-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+  font-size: var(--fs-28);
+  font-weight: var(--weight-black);
+}
+.sk-feed-section-head {
+  padding-bottom: var(--space-10);
+}
+.sk-feed-section-head h3 {
+  font-size: var(--fs-20);
+  font-weight: var(--weight-black);
+}
+
+.sk-week {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(calc(200 * var(--space-unit)), auto);
+  overflow: hidden;
+}
+.sk-week-cell,
+.sk-week-label {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  padding: var(--space-18) var(--space-20);
+}
+.sk-week-cell strong {
+  font-size: var(--fs-32);
+  font-weight: var(--weight-black);
+}
+.sk-week-cell:first-child strong {
+  color: var(--sk-acc);
+}
+.sk-week-cell span {
+  color: var(--sk-dim);
+  font-size: var(--fs-13);
+}
+.sk-week-label {
+  background: var(--sk-wash);
+}
+.sk-week-label h3 {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+
+.sk-moment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-22);
+  padding: var(--space-20);
+  background: var(--sk-wash);
+}
+.sk-cover--moment {
+  flex: none;
+  width: calc(140 * var(--space-unit));
+  aspect-ratio: 1;
+}
+.sk-moment-text {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.sk-moment-text h3 {
+  font-size: var(--fs-28);
+  font-weight: var(--weight-black);
+  overflow-wrap: anywhere;
+}
+.sk-moment-text p {
+  color: var(--sk-dim);
+  font-size: var(--fs-14);
+}
+
+.sk-shelf {
+  display: flex;
+  gap: var(--space-22);
+  overflow-x: auto;
+  padding: 0 var(--space-8) var(--space-12) 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sk-soft) transparent;
+}
+.sk-shelf-card {
+  flex: none;
+  display: grid;
+  gap: var(--space-6);
+  width: calc(160 * var(--space-unit));
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.sk-shelf-card .sk-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+.sk-shelf-card:hover .sk-cover {
+  transform: translate(-2px, -3px);
+}
+.sk-shelf-card strong,
+.sk-shelf-card span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-shelf-card strong {
+  font-size: var(--fs-14);
+}
+.sk-shelf-card span {
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+}
+
+.sk-feed-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(320 * var(--space-unit)), 1fr));
+  gap: var(--space-22);
+  align-items: start;
+}
+.sk-feed-list {
+  padding: var(--space-16);
+}
+.sk-feed-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.sk-feed-row-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  height: calc(56 * var(--space-unit));
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--radius-12);
+  background: none;
+  text-align: left;
+}
+.sk-feed-row-main:hover {
+  background: var(--sk-wash);
+}

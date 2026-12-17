@@ -1,0 +1,136 @@
+/* Sakuga base: paper page, ink text, startup card. Tokens live in src/styles/tokens.css. */
+:root[data-ui="sakuga"] body {
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+  font-family: var(--font-sans);
+}
+
+.sk-startup {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-16);
+  height: 100dvh;
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+  font: var(--weight-black) var(--fs-40) / 1 var(--font-sans);
+}
+.sk-startup [lang="ja"] {
+  display: grid;
+  place-items: center;
+  width: calc(72 * var(--space-unit));
+  height: calc(72 * var(--space-unit));
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--sk-r);
+  background: var(--sk-acc);
+  box-shadow: var(--sk-sh);
+  color: var(--sk-paper);
+  font-family: var(--font-sakuga-jp);
+}
+.sk-startup p {
+  font: var(--weight-semibold) var(--fs-16) / 1.4 var(--font-sans);
+}
+
+.sk-app,
+.sk-app button,
+.sk-app input {
+  font-family: var(--font-sans);
+  color: var(--sk-ink);
+}
+.sk-app button {
+  cursor: pointer;
+}
+.sk-app button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.sk-app :focus-visible {
+  outline: calc(2.5 * var(--space-unit)) solid var(--sk-acc);
+  outline-offset: var(--space-2);
+}
+.sk-app ::selection {
+  background: var(--sk-soft);
+  color: var(--sk-ink);
+}
+.sk-app h1,
+.sk-app h2,
+.sk-app h3,
+.sk-app p {
+  margin: 0;
+}
+
+/* Decorative katakana. Drawn as ink with a pink face, offset like a print. */
+.sk-sfx {
+  font-family: var(--font-sakuga-jp);
+  font-weight: var(--weight-black);
+  color: var(--sk-acc);
+  text-shadow: var(--space-4) var(--space-4) 0 var(--sk-ink);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.sk-sfx--inline {
+  display: inline-block;
+  margin-left: var(--space-16);
+  color: var(--sk-pri);
+  font-size: 0.75em;
+  transform: rotate(-8deg);
+}
+
+.sk-kicker {
+  color: var(--sk-acc);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+}
+.sk-empty {
+  padding: var(--space-24);
+  color: var(--sk-dim);
+  font-size: var(--fs-14);
+}
+.sk-error {
+  color: var(--sk-acc);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-semibold);
+}
+.sk-note {
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+}
+.sk-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-alert);
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  background: var(--sk-acc);
+  color: var(--sk-paper);
+  font-weight: var(--weight-bold);
+}
+.sk-alert button {
+  border: var(--sk-bw-thin) solid var(--sk-paper);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--sk-paper);
+  padding: var(--space-2) var(--space-12);
+}
+
+/* The shared overlays (toasts, dialogs) on paper. */
+:root[data-ui="sakuga"] .toast,
+:root[data-ui="sakuga"] [role="dialog"] {
+  border: var(--sk-bw) solid var(--sk-ink);
+  box-shadow: var(--sk-sh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-app *,
+  .sk-app *::before,
+  .sk-app *::after {
+    transition: none !important;
+  }
+}

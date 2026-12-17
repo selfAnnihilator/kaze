@@ -1,0 +1,150 @@
+/* Dialogs and toasts in ink (Figma "Dialogs & toasts"), plus the small-window layout.
+   The shared dialogs (sign in, add to playlist, import, confirm, onboarding, music taste)
+   set some inline styles, so the frame rules here need !important to win. */
+
+/* Sakuga's own dialogs: a native <dialog>. */
+.sk-dialog {
+  width: min(calc(420 * var(--space-unit)), calc(100vw - var(--space-32)));
+  padding: 0;
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--sk-r);
+  background: var(--sk-card);
+  box-shadow: var(--sk-sh);
+  color: var(--sk-ink);
+  animation: sk-dialog-in var(--duration-base) var(--ease-emphasized);
+}
+.sk-dialog::backdrop {
+  background: color-mix(in srgb, var(--sk-ink) 28%, transparent);
+}
+@keyframes sk-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-14 * var(--space-unit))) scale(0.98);
+  }
+}
+.sk-dialog *,
+.sk-dialog *::before,
+.sk-dialog *::after {
+  box-sizing: border-box;
+}
+.sk-dialog-body,
+.sk-dialog-form {
+  display: grid;
+  gap: var(--space-14);
+}
+.sk-dialog-body {
+  padding: var(--space-22);
+}
+.sk-dialog-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+}
+.sk-dialog-head h2 {
+  font-size: var(--fs-20);
+  font-weight: var(--weight-black);
+}
+.sk-dialog-actions {
+  display: flex;
+  gap: var(--space-10);
+}
+.sk-field {
+  display: grid;
+  gap: var(--space-6);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+}
+
+/* The shared dialogs, redrawn on paper. */
+:root[data-ui="sakuga"] .modal-content,
+:root[data-ui="sakuga"] .modal-card-anim,
+:root[data-ui="sakuga"] .taste-dialog {
+  border: var(--sk-bw) solid var(--sk-ink) !important;
+  border-radius: var(--sk-r) !important;
+  background: var(--sk-card) !important;
+  box-shadow: var(--sk-sh) !important;
+  color: var(--sk-ink);
+}
+:root[data-ui="sakuga"] .taste-dialog::backdrop {
+  background: color-mix(in srgb, var(--sk-ink) 28%, transparent);
+}
+:root[data-ui="sakuga"] .btn {
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  box-shadow: var(--sk-sh-sm);
+  font-weight: var(--weight-bold);
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+:root[data-ui="sakuga"] .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+:root[data-ui="sakuga"] .btn:active:not(:disabled) {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+:root[data-ui="sakuga"] .btn-primary {
+  background: var(--sk-pri);
+  color: var(--sk-on-pri);
+}
+:root[data-ui="sakuga"] .btn-secondary {
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+}
+:root[data-ui="sakuga"] .input-field,
+:root[data-ui="sakuga"] .taste-dialog input {
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  background: var(--sk-paper);
+}
+:root[data-ui="sakuga"] .taste-choices button[aria-pressed="true"] {
+  border-color: var(--sk-acc);
+  background: var(--sk-acc);
+  color: var(--sk-paper);
+}
+
+/* Small windows (800×600, Figma "Small window"): the right column folds into a bar
+   under the content: the mini player and the first rows of Up Next. */
+@media (max-width: 900px) {
+  .sk-app {
+    padding: var(--space-10) var(--space-16) var(--space-12);
+    gap: var(--space-12);
+  }
+  .sk-brand-word,
+  .sk-search {
+    display: none;
+  }
+  .sk-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--space-12);
+  }
+  .sk-side {
+    flex-direction: row;
+    max-height: calc(150 * var(--space-unit));
+    padding: 0 var(--space-8) var(--space-8) 0;
+  }
+  .sk-side > * {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  .sk-side .sk-panel[aria-label="Flow"] {
+    display: none;
+  }
+  .sk-home {
+    grid-template-columns: minmax(calc(240 * var(--space-unit)), 0.8fr) minmax(0, 1fr);
+    min-height: 0;
+    gap: var(--space-16);
+  }
+  .sk-sfx--rumble {
+    display: none;
+  }
+  .sk-fullscreen {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-72) var(--space-28) var(--space-28);
+    gap: var(--space-24);
+  }
+  .sk-fullscreen-cover {
+    width: min(60%, 40vh);
+  }
+}

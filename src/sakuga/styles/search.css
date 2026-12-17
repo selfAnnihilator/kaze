@@ -1,0 +1,247 @@
+/* Search results: title + filters, top result, songs, library matches, artists. */
+.sk-search-title {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.sk-search-title h1 {
+  overflow: hidden;
+  font-size: var(--fs-34);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-search-title p {
+  color: var(--sk-dim);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+}
+.sk-search-title b {
+  color: var(--sk-acc);
+}
+.sk-kana {
+  margin-left: var(--space-8);
+  color: var(--sk-acc);
+  font-family: var(--font-sakuga-jp);
+  font-size: var(--fs-12);
+  font-weight: var(--weight-black);
+}
+.sk-kicker .sk-kana {
+  color: var(--sk-dim);
+}
+.sk-count,
+.sk-hint {
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+  font-weight: var(--weight-semibold);
+}
+.sk-owned {
+  flex: none;
+  margin-left: var(--space-8);
+  padding: var(--space-2) var(--space-8);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: var(--sk-soft);
+  color: var(--sk-ink);
+  font-size: var(--fs-10);
+  font-style: normal;
+  font-weight: var(--weight-black);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.sk-owned--plain {
+  background: var(--sk-paper);
+}
+
+.sk-search-all {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-20);
+  min-height: 0;
+}
+.sk-search-top {
+  display: grid;
+  grid-template-columns: minmax(calc(280 * var(--space-unit)), calc(340 * var(--space-unit))) minmax(0, 1fr);
+  gap: var(--space-20);
+  flex: 1;
+  min-height: calc(320 * var(--space-unit));
+}
+.sk-search-top .sk-rec-panel {
+  min-height: 0;
+}
+.sk-search-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-20);
+}
+
+.sk-top-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-18);
+  background: var(--sk-wash);
+}
+.sk-top-art {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-16);
+}
+.sk-cover--top {
+  flex: none;
+  width: calc(148 * var(--space-unit));
+  aspect-ratio: 1;
+  box-shadow: var(--sk-sh);
+}
+.sk-top-sfx {
+  font-size: var(--fs-34);
+  transform: rotate(12deg);
+}
+.sk-top-text {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.sk-top-text h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--fs-28);
+  font-weight: var(--weight-black);
+  line-height: 1.1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sk-top-text p {
+  overflow: hidden;
+  color: var(--sk-dim);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-top-tags {
+  display: flex;
+  gap: var(--space-6);
+}
+.sk-top-tags .sk-owned {
+  margin-left: 0;
+}
+.sk-top-result .sk-row-actions {
+  margin-top: auto;
+}
+
+.sk-lib-panel,
+.sk-artists-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+.sk-lib-panel .sk-panel-head,
+.sk-artists-panel .sk-panel-head {
+  margin: 0;
+  padding: 0;
+}
+.sk-lib-panel.is-full {
+  flex: 1;
+  min-height: 0;
+}
+.sk-lib-panel.is-full .sk-rec-body {
+  padding: 0;
+}
+.sk-lib-hits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(200 * var(--space-unit)), 1fr));
+  gap: var(--space-10);
+}
+.sk-lib-hit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  height: calc(60 * var(--space-unit));
+  padding-right: var(--space-4);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  background: var(--sk-wash);
+}
+.sk-lib-panel.is-full .sk-lib-hit {
+  margin-bottom: var(--space-4);
+}
+.sk-lib-hit-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-10);
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-8);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.sk-lib-go {
+  flex: none;
+  padding: var(--space-2) var(--space-8);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-8);
+  background: var(--sk-paper);
+  font-size: var(--fs-11);
+  font-weight: var(--weight-black);
+}
+.sk-lib-hit-main:hover .sk-lib-go {
+  background: var(--sk-pri);
+  color: var(--sk-on-pri);
+}
+
+/* One row of whole artists, no scrolling: the ones that do not fit drop out. The Artists filter wraps them all. */
+.sk-artist-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(76 * var(--space-unit)), 1fr));
+  grid-auto-rows: 0;
+  grid-template-rows: auto;
+  column-gap: var(--space-14);
+  overflow: hidden;
+}
+.sk-artists-panel.is-full .sk-artist-row {
+  grid-auto-rows: auto;
+  row-gap: var(--space-18);
+}
+.sk-artist {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  padding-top: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-12);
+  font-weight: var(--weight-bold);
+}
+.sk-artist > span:last-child {
+  overflow: hidden;
+  width: 100%;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-artist .sk-avatar {
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+.sk-artist:hover .sk-avatar {
+  transform: translateY(calc(-2 * var(--space-unit)));
+}
+.sk-artist:nth-child(4n + 1) .sk-avatar { background: var(--sk-acc); color: var(--sk-paper); }
+.sk-artist:nth-child(4n + 2) .sk-avatar { background: var(--sk-soft); }
+.sk-artist:nth-child(4n + 3) .sk-avatar { background: var(--sk-pri); color: var(--sk-on-pri); }
+.sk-artist:nth-child(4n + 4) .sk-avatar { background: var(--sk-wash); }
+
+@media (max-width: 1100px) {
+  .sk-search-top,
+  .sk-search-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

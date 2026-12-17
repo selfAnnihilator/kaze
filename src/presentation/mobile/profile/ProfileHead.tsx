@@ -1,43 +1,12 @@
-import { useRef, useState, type ChangeEvent } from "react";
 import { User } from "lucide-react";
-import { dispatchCommand } from "../../../services/api";
 import type { ProfileStats } from "./useProfileStats";
 import type { MobileScreenProps } from "../types";
-import { shrinkPhoto } from "../../../services/photoUpload";
+import { useProfilePhoto as usePhoto } from "../../../hooks/useProfilePhoto";
 
 type Ctx = MobileScreenProps["c"];
 
 const memberSince = (secs?: number) =>
   secs ? new Date(secs * 1000).toLocaleDateString("en-US", { month: "short", year: "numeric" }).toUpperCase() : null;
-
-/** Change Photo / Remove: Android's own image picker, shrunk and sent as base64. */
-function usePhoto(c: Ctx) {
-  const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const run = async (send: () => Promise<{ data?: unknown } | undefined>) => {
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await send();
-      if (res?.data) c.setCurrentUser(res.data as Ctx["currentUser"]);
-    } catch (e) {
-      setError(typeof e === "string" ? e : "Couldn’t change your photo. Try another image.");
-    } finally {
-      setBusy(false);
-    }
-  };
-  const picked = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (file) void run(async () => dispatchCommand({ command: "UploadAvatar", payload: { image_base64: await shrinkPhoto(file) } }));
-  };
-  return {
-    input, busy, error, picked,
-    choose: () => input.current?.click(),
-    remove: () => void run(() => dispatchCommand({ command: "RemoveAvatar" })),
-  };
-}
 
 /** Profile head (Figma F1): photo, name, member since, lifetime hours, Change Photo / Remove. */
 export function ProfileHead({ c, p }: { c: Ctx; p: ProfileStats }) {

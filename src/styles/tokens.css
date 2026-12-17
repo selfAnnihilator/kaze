@@ -466,3 +466,50 @@
   --text-main-a45: color-mix(in srgb, var(--text-main) 45%, transparent);
   --text-main-a50: color-mix(in srgb, var(--text-main) 50%, transparent);
 }
+
+/* Sakuga (experimental UI, src/sakuga/): light paper, ink lines, lavender, hot pink.
+   Colours are Sakuga VFX's own defaults (public/sakuga-vfx/, MIT). Last in the file so
+   it wins over the interface blocks that the shared state hook still sets. */
+:root[data-ui="sakuga"] {
+  --sk-paper: #ffffff;
+  --sk-card: #ffffff;
+  --sk-ink: #1d1a4a;
+  --sk-pri: #8f8df7;
+  --sk-soft: #b8b3ff;
+  --sk-dim: #7e79a8;
+  --sk-track: #c9cbe0;
+  --sk-acc: #ff5fa8;
+  --sk-wash: #f4f3ff;
+  --sk-on-pri: #ffffff;
+  --sk-bw: calc(3.2 * var(--space-unit));
+  --sk-bw-thin: calc(2 * var(--space-unit));
+  --sk-r: calc(15 * var(--radius-unit));
+  --sk-sh: calc(6 * var(--space-unit)) calc(7 * var(--space-unit)) 0 var(--sk-soft);
+  --sk-sh-sm: calc(3 * var(--space-unit)) calc(4 * var(--space-unit)) 0 var(--sk-soft);
+  --sk-deck-width: calc(380 * var(--space-unit));
+  --font-sakuga-jp: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
+  /* Shared overlays (toasts, dialogs) read the semantic tokens. */
+  --bg-main: var(--sk-paper);
+  --bg-sidebar: var(--sk-paper);
+  --bg-card: var(--sk-wash);
+  --bg-card-hover: var(--sk-wash);
+  --bg-player: var(--sk-paper);
+  --text-main: var(--sk-ink);
+  --text-muted: var(--sk-dim);
+  --text-dim: var(--sk-dim);
+  --accent: var(--sk-acc);
+  --accent-light: var(--sk-acc);
+  --accent-hover: var(--sk-acc);
+  --accent-secondary: var(--sk-pri);
+  --border: var(--sk-track);
+  --border-light: var(--sk-soft);
+  --ui-radius: var(--sk-r);
+  /* Toasts and shared dialogs are drawn for dark themes; on paper they turn light,
+     the overlay is an ink tint and the soft drop shadows give way to the hard ones. */
+  --palette-slate-900-a95: var(--sk-card);
+  --shade-75: color-mix(in srgb, var(--sk-ink) 28%, transparent);
+  --shade-65: transparent;
+  --shade-60: transparent;
+  --shade-50: transparent;
+  color-scheme: light;
+}

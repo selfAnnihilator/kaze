@@ -1,0 +1,236 @@
+/* Top-bar bell and avatar, popovers (notifications, song menu, card menu), small shared bits. */
+.sk-spacer {
+  flex: 1;
+}
+.sk-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--sk-acc);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+}
+.sk-link:hover {
+  text-decoration: underline;
+}
+.sk-pill {
+  display: inline-flex;
+  align-items: center;
+  height: calc(22 * var(--space-unit));
+  padding: 0 var(--space-8);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-11);
+  font-weight: var(--weight-black);
+}
+.sk-pill--acc {
+  background: var(--sk-acc);
+  color: var(--sk-paper);
+}
+.sk-screen-title {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Avatar as a button, with a photo when there is one. */
+button.sk-avatar {
+  padding: 0;
+  color: var(--sk-ink);
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+button.sk-avatar:hover {
+  transform: translateY(-1px);
+}
+.sk-avatar.is-on {
+  box-shadow: var(--sk-sh-sm);
+}
+.sk-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.sk-avatar--lg {
+  width: calc(64 * var(--space-unit));
+  height: calc(64 * var(--space-unit));
+  font-size: var(--fs-24);
+}
+.sk-avatar--xl {
+  width: calc(88 * var(--space-unit));
+  height: calc(88 * var(--space-unit));
+  font-size: var(--fs-36);
+}
+
+/* Bell and unread badge. */
+.sk-bell-wrap {
+  position: relative;
+}
+.sk-bell {
+  position: relative;
+}
+.sk-badge {
+  position: absolute;
+  top: calc(-7 * var(--space-unit));
+  right: calc(-7 * var(--space-unit));
+  display: grid;
+  place-items: center;
+  min-width: calc(22 * var(--space-unit));
+  height: calc(22 * var(--space-unit));
+  padding: 0 var(--space-4);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: var(--sk-acc);
+  color: var(--sk-paper);
+  font-size: var(--fs-11);
+  font-weight: var(--weight-black);
+}
+
+/* Popovers drop in with a short smear (transform + opacity only). */
+.sk-popover {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-8);
+  z-index: var(--z-menu);
+  animation: sk-drop var(--duration-fast) var(--ease-emphasized);
+}
+.sk-popover,
+.sk-popover * {
+  box-sizing: border-box;
+}
+@keyframes sk-drop {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-8 * var(--space-unit))) scaleY(0.96);
+  }
+}
+.sk-popover-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-4) var(--space-8);
+  border-bottom: var(--sk-bw-thin) solid var(--sk-track);
+}
+.sk-popover-head h2 {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+
+.sk-notifications {
+  position: absolute;
+  top: calc(100% + var(--space-12));
+  right: calc(-60 * var(--space-unit));
+  width: calc(420 * var(--space-unit));
+  max-height: min(calc(520 * var(--space-unit)), 70vh);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.sk-notification-list {
+  display: grid;
+  gap: var(--space-4);
+  overflow: auto;
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.sk-notification {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border-radius: var(--radius-12);
+}
+.sk-notification.is-unread {
+  background: var(--sk-wash);
+}
+.sk-notification-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-10);
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.sk-notification-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(34 * var(--space-unit));
+  height: calc(34 * var(--space-unit));
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-10);
+  background: var(--sk-pri);
+}
+.sk-notification--error .sk-notification-icon {
+  background: var(--sk-acc);
+}
+.sk-notification--info .sk-notification-icon {
+  background: var(--sk-soft);
+}
+.sk-notification--warning .sk-notification-icon {
+  background: var(--sk-wash);
+}
+.sk-notification-meta {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-4);
+}
+
+/* Song menu: one, at the ⋯ it came from. */
+.sk-song-menu {
+  position: fixed;
+  width: calc(270 * var(--space-unit));
+  color: var(--sk-ink);
+  font-family: inherit;
+}
+.sk-song-menu-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-6) var(--space-6) var(--space-10);
+  border-bottom: var(--sk-bw-thin) solid var(--sk-track);
+  margin-bottom: var(--space-4);
+}
+.sk-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  height: calc(40 * var(--space-unit));
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius-10);
+  background: none;
+  color: var(--sk-ink);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+}
+.sk-menu-item:hover,
+.sk-menu-item:focus-visible {
+  background: var(--sk-wash);
+}
+.sk-menu-item.is-danger {
+  color: var(--sk-acc);
+}
+.sk-menu-item:disabled {
+  opacity: 0.45;
+}
+.sk-more {
+  flex: none;
+}
+.sk-track-more,
+.sk-tracklist-head span[aria-hidden="true"] {
+  flex: none;
+  width: calc(34 * var(--space-unit));
+}
+
+/* Upcoming in the Up Next head: title and count stack, Clear on the right. */
+.sk-upnext-title {
+  display: grid;
+  gap: var(--space-2);
+}
+.sk-panel-head .sk-button--sm {
+  align-self: center;
+}

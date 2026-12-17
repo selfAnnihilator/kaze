@@ -1,0 +1,376 @@
+/* Sakuga controls: plain at rest, ink line + hard lavender shadow; press squashes. */
+.sk-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: calc(48 * var(--space-unit));
+  padding: 0 var(--space-20);
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--sk-r);
+  background: var(--sk-paper);
+  box-shadow: var(--sk-sh-sm);
+  color: var(--sk-ink);
+  font-size: var(--fs-15);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+.sk-button:not(:disabled):hover {
+  transform: translate(-1px, -1px);
+}
+.sk-button:not(:disabled):active {
+  transform: scale(1.08, 0.86);
+  transition-duration: var(--duration-instant);
+}
+.sk-button--sm {
+  height: calc(40 * var(--space-unit));
+  padding: 0 var(--space-14);
+  font-size: var(--fs-14);
+}
+.sk-button--lg {
+  height: calc(56 * var(--space-unit));
+  font-size: var(--fs-16);
+}
+.sk-button--xl {
+  height: calc(84 * var(--space-unit));
+}
+.sk-button--icon {
+  aspect-ratio: 1;
+  padding: 0;
+}
+.sk-button--primary {
+  background: var(--sk-pri);
+  box-shadow: var(--sk-sh);
+  color: var(--sk-on-pri);
+}
+.sk-button--accent,
+.sk-button.is-on {
+  background: var(--sk-acc);
+  color: var(--sk-on-pri);
+}
+.sk-button--ghost {
+  box-shadow: none;
+}
+.sk-button.sk-danger {
+  border-color: var(--sk-acc);
+  color: var(--sk-acc);
+}
+.sk-play.is-loading {
+  animation: sk-pulse var(--duration-loop) var(--ease-standard) infinite;
+}
+@keyframes sk-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+.sk-icon-plain {
+  display: inline-grid;
+  place-items: center;
+  width: calc(36 * var(--space-unit));
+  height: calc(36 * var(--space-unit));
+  border: 0;
+  border-radius: var(--radius-10);
+  background: transparent;
+  color: var(--sk-ink);
+}
+.sk-icon-plain:not(:disabled):hover {
+  background: var(--sk-wash);
+}
+
+.sk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: calc(34 * var(--space-unit));
+  padding: 0 var(--space-14);
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: var(--sk-paper);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+}
+.sk-dot {
+  width: calc(10 * var(--space-unit));
+  height: calc(10 * var(--space-unit));
+  border-radius: 50%;
+  background: var(--sk-acc);
+}
+
+/* Covers in an inked frame with a solid ink shadow. */
+.sk-cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  background: var(--sk-pri);
+}
+.sk-cover img,
+.sk-cover > div {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sk-cover--hero {
+  width: 100%;
+  border-radius: var(--radius-24);
+  box-shadow: var(--space-10) var(--space-12) 0 var(--sk-ink);
+}
+.sk-cover--thumb {
+  flex: none;
+  width: calc(40 * var(--space-unit));
+  border-width: var(--sk-bw-thin);
+  border-radius: var(--radius-6);
+}
+.sk-cover--mini {
+  width: calc(56 * var(--space-unit));
+  border-width: var(--sk-bw-thin);
+}
+
+/* Ranges: ink-lined track, pink fill, round thumb. */
+.sk-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: calc(26 * var(--space-unit));
+  background: transparent;
+  cursor: pointer;
+}
+.sk-range::-webkit-slider-runnable-track {
+  height: calc(10 * var(--space-unit));
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--sk-acc) var(--sk-fill, 0%), var(--sk-track) var(--sk-fill, 0%));
+}
+.sk-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: calc(24 * var(--space-unit));
+  height: calc(24 * var(--space-unit));
+  margin-top: calc(-9 * var(--space-unit));
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: 50% 50% 50% 18%;
+  background: var(--sk-paper);
+  box-shadow: var(--sk-sh-sm);
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+.sk-range:active::-webkit-slider-thumb {
+  /* The teardrop stretches while held. */
+  transform: rotate(-45deg) scale(1.25, 0.8);
+}
+.sk-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.sk-seek {
+  display: grid;
+  gap: var(--space-4);
+  max-width: calc(520 * var(--space-unit));
+}
+.sk-seek[data-buffering] .sk-range {
+  animation: sk-pulse var(--duration-loop) var(--ease-standard) infinite;
+}
+.sk-seek-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+}
+.sk-seek-times span:last-child {
+  color: var(--sk-dim);
+}
+.sk-transport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+.sk-transport--md {
+  gap: var(--space-10);
+  justify-content: space-between;
+}
+.sk-volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: calc(190 * var(--space-unit));
+}
+
+.sk-like {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: calc(44 * var(--space-unit));
+  padding: 0 var(--space-16);
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--sk-r);
+  background: var(--sk-paper);
+  box-shadow: var(--sk-sh-sm);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-bold);
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+.sk-like.is-on {
+  background: var(--sk-acc);
+  color: var(--sk-on-pri);
+}
+.sk-like:active {
+  transform: scale(1.12, 0.86);
+}
+.sk-like--icon {
+  width: calc(40 * var(--space-unit));
+  height: calc(40 * var(--space-unit));
+  padding: 0;
+  justify-content: center;
+}
+.sk-heart {
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--sk-track);
+}
+.sk-heart.is-on {
+  color: var(--sk-acc);
+}
+
+/* Toggle and radio. */
+.sk-toggle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: calc(58 * var(--space-unit));
+  height: calc(32 * var(--space-unit));
+  padding: var(--space-2);
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: var(--sk-track);
+}
+.sk-toggle-knob {
+  width: calc(22 * var(--space-unit));
+  height: calc(22 * var(--space-unit));
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: 50%;
+  background: var(--sk-paper);
+  transition: transform var(--duration-quick) var(--ease-emphasized);
+}
+.sk-toggle.is-on {
+  background: var(--sk-acc);
+}
+.sk-toggle.is-on .sk-toggle-knob {
+  transform: translateX(calc(26 * var(--space-unit)));
+}
+.sk-radio {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--space-unit));
+  height: calc(26 * var(--space-unit));
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: 50%;
+  background: var(--sk-paper);
+}
+.is-on > .sk-radio::after {
+  content: "";
+  width: calc(12 * var(--space-unit));
+  height: calc(12 * var(--space-unit));
+  border-radius: 50%;
+  background: var(--sk-acc);
+}
+.sk-input {
+  flex: 1;
+  min-width: 0;
+  height: calc(40 * var(--space-unit));
+  padding: 0 var(--space-12);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  background: var(--sk-paper);
+  font-size: var(--fs-14);
+}
+
+/* Flow dial (sakuga-dial look); the needle turns by transform only. */
+.sk-flow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-18);
+  padding: var(--space-18);
+}
+.sk-dial {
+  position: relative;
+  flex: none;
+  width: calc(120 * var(--space-unit));
+  height: calc(120 * var(--space-unit));
+}
+.sk-dial svg {
+  width: 100%;
+  height: 100%;
+}
+.sk-dial-face {
+  fill: var(--sk-paper);
+  stroke: var(--sk-ink);
+  stroke-width: 3.2;
+}
+.sk-dial-track,
+.sk-dial-value {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.sk-dial-track {
+  stroke: var(--sk-track);
+}
+.sk-dial-value {
+  stroke: var(--sk-acc);
+}
+.sk-dial-needle {
+  position: absolute;
+  left: calc(50% - var(--space-2));
+  top: 18%;
+  width: calc(5 * var(--space-unit));
+  height: 34%;
+  border-radius: var(--radius-pill);
+  background: var(--sk-ink);
+  transform-origin: 50% 94%;
+  transform: rotate(var(--sk-dial-turn));
+  transition: transform var(--duration-quick) var(--ease-emphasized);
+}
+.sk-dial-hub {
+  position: absolute;
+  left: calc(50% - var(--space-10));
+  top: calc(50% - var(--space-10));
+  width: calc(20 * var(--space-unit));
+  height: calc(20 * var(--space-unit));
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: 50%;
+  background: var(--sk-pri);
+}
+.sk-dial-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+}
+.sk-dial:has(.sk-dial-input:focus-visible) {
+  outline: calc(2.5 * var(--space-unit)) solid var(--sk-acc);
+  outline-offset: var(--space-4);
+  border-radius: 50%;
+}
+.sk-flow-text {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+}
+.sk-flow-text h3 {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+.sk-flow-text p {
+  color: var(--sk-dim);
+  font-size: var(--fs-13);
+}
+.sk-flow-text strong {
+  color: var(--sk-acc);
+  font-size: var(--fs-13);
+}

@@ -449,6 +449,10 @@
     "src/components/views/settings/StorageSettings.tsx": {
       "lines": 119,
       "smells": 1
+    },
+    "src/hooks/app/useKazeApp.tsx": {
+      "lines": 348,
+      "smells": 1
     }
   }
 }

@@ -8,6 +8,20 @@ const LIBRARY_VIEWS: ViewType[] = ["library", "downloads", "albums", "playlists"
 
 export const isLibraryView = (view: ViewType) => LIBRARY_VIEWS.includes(view);
 
+/** The collection a saved playlist or smart mix opens as. */
+export function playlistCollection(playlist: Playlist): CollectionData {
+  const smart = playlist.is_smart_mix === 1;
+  return {
+    id: playlist.id,
+    type: smart ? "mix" : "playlist",
+    title: playlist.name,
+    subtitle: playlist.description || (smart ? "Custom algorithmic smart mix" : "User Playlist"),
+    tag: smart ? "SMART MIX" : "PUBLIC PLAYLIST",
+    playlistId: playlist.id,
+    cover_art_url: playlist.cover_art_url,
+  };
+}
+
 /** The account's own Liked Songs playlist, if any. */
 export const findLikedSongs = (playlists: Playlist[]) =>
   playlists.find((playlist) => playlist.name === "Liked Songs" && !playlist.is_smart_mix);
@@ -45,16 +59,7 @@ export function useAppNavigation({ navigate, updateDestination, handleOpenCollec
     navigate(viewDestination(view));
   }, [navigate]);
   const handleSelectSidebarPlaylist = useCallback((playlist: Playlist) => {
-    const smart = playlist.is_smart_mix === 1;
-    handleOpenCollection({
-      id: playlist.id,
-      type: smart ? "mix" : "playlist",
-      title: playlist.name,
-      subtitle: playlist.description || (smart ? "Custom algorithmic smart mix" : "User Playlist"),
-      tag: smart ? "SMART MIX" : "PUBLIC PLAYLIST",
-      playlistId: playlist.id,
-      cover_art_url: playlist.cover_art_url,
-    });
+    handleOpenCollection(playlistCollection(playlist));
   }, [handleOpenCollection]);
   const handleOpenQueue = useCallback(() => {
     handleToggleFullscreen(false);

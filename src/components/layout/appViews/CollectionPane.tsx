@@ -1,6 +1,7 @@
 import type { CollectionData } from "../../views/CollectionDetailView";
 import { CollectionDetailView } from "../../views/CollectionDetailView";
 import type { AppViewsContext } from "./context";
+import { collectionRec } from "../../views/collection/collectionRec";
 
 /** The open album, playlist or mix. */
 export function CollectionPane({ c, collection }: { c: AppViewsContext; collection: CollectionData }) {
@@ -51,29 +52,7 @@ export function CollectionPane({ c, collection }: { c: AppViewsContext; collecti
       likedTrackIds={c.likedTrackIds}
       onToggleLike={c.handleToggleCollectionLike}
       queuedTrackIds={c.queuedTrackIds}
-      onEnqueueTrack={(track) =>
-        c.handleEnqueueRecommendation(
-          track.rawRecommendation || {
-            external_track_id: track.id,
-            provider: track.matched_local_track_id
-              ? "library"
-              : "online",
-            provider_id: track.id,
-            title: track.title,
-            artist: track.artist,
-            album: track.album,
-            duration_secs: track.duration_secs,
-            cover_art_url: track.cover_art_url,
-            preview_url: track.preview_url,
-            matched_local_track_id: track.matched_local_track_id,
-            match_status: track.matched_local_track_id
-              ? "EXACT_MATCH"
-              : "NOT_FOUND",
-            recommendation_reason: "From collection",
-            in_wishlist: false,
-          },
-        )
-      }
+      onEnqueueTrack={(track) => c.handleEnqueueRecommendation(collectionRec(track))}
     />
   );
 }

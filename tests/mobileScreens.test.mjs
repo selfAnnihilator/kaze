@@ -32,7 +32,7 @@ test("track sheets open and close without App state", () => {
   openTrackSheet("actions", { id: "t1", title: "Song" });
   openTrackSheet("not_interested", { id: "t1", title: "Song" });
   closeTrackSheet();
-  assert.doesNotMatch(read("src/App.tsx"), /useTrackSheet/);
+  assert.doesNotMatch(read("src/App.tsx") + read("src/hooks/app/useKazeApp.tsx"), /useTrackSheet/);
 });
 
 test("the phone draws only Figma screens, never the PC views or dialogs", () => {
@@ -100,7 +100,7 @@ test("the phone shows G10 notices, not the PC toasts and banners", () => {
 });
 
 test("Why this track is gone from the phone and the PC", () => {
-  for (const f of ["src/App.tsx", "src/components/NowPlayingBar.tsx", "src/components/layout/AppOverlays.tsx", "src/hooks/app/useFlow.ts",
+  for (const f of ["src/App.tsx", "src/hooks/app/useKazeApp.tsx", "src/components/NowPlayingBar.tsx", "src/components/layout/AppOverlays.tsx", "src/hooks/app/useFlow.ts",
     "src/presentation/mobile/HomeSections.tsx", "src/presentation/mobile/DeckParts.tsx", "src/presentation/mobile/sheets/TrackSheets.tsx",
     "src/presentation/mobile/MobileOverlays.tsx"]) {
     assert.doesNotMatch(read(f), /WhyTrack|whyTrack|InspectWhy|Why this track/, f);
@@ -158,7 +158,9 @@ test("profile shows This year and This month above Today and This week", () => {
 test("Change Photo uses the phone's image picker and sends the image itself", () => {
   const head = read("src/presentation/mobile/profile/ProfileHead.tsx");
   assert.match(head, /type="file" accept="image\/\*"/);
-  assert.match(head, /command: "UploadAvatar", payload: \{ image_base64: await shrinkPhoto\(file\) \}/);
+  // The upload itself is shared with the Sakuga desktop UI.
+  assert.match(head, /useProfilePhoto/);
+  assert.match(read("src/hooks/useProfilePhoto.ts"), /command: "UploadAvatar", payload: \{ image_base64: await shrinkPhoto\(file\) \}/);
   assert.match(read("src/services/photoUpload.ts"), /PHOTO_EDGE = 512/);
   assert.match(read("src/ipcTypes.ts"), /UploadAvatar"; payload\?: \{ file_path\?: string; image_base64\?: string \}/);
 });
@@ -237,7 +239,7 @@ test("Previous, now and Next share one artwork lookup on the PC and the phone", 
   assert.ok(order.every((v, k) => v > 0 && (k === 0 || v > order[k - 1])), "lookup order");
   const neighbours = read("src/hooks/app/useNeighbourTracks.ts");
   assert.match(neighbours, /shownArtwork\.get\(track\.id\) \|\| lookupArtwork\(track, sources\)/);
-  assert.match(read("src/App.tsx"), /useNeighbourTracks\(\{/);
+  assert.match(read("src/hooks/app/useKazeApp.tsx"), /useNeighbourTracks\(\{/);
   for (const f of ["src/components/layout/appViews/otherViews.tsx", "src/components/layout/appViews/libraryViews.tsx", "src/presentation/mobile/MobileHome.tsx", "src/presentation/mobile/MobileDeck.tsx"]) {
     assert.doesNotMatch(read(f), /previousTrackRef\.current/, f);
   }

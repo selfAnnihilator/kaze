@@ -92,7 +92,7 @@ test("Local and Downloads lists request their own section from the backend", () 
 });
 
 test("downloaded songs can be removed from the deck, the bar and the Downloads list", () => {
-  const app = read("src/App.tsx");
+  const app = read("src/App.tsx") + read("src/hooks/app/useKazeApp.tsx");
   assert.match(read("src/components/layout/AppOverlays.tsx"), /<ConfirmModal \/>/, "one store-driven popup, no App state");
   assert.match(read("src/presentation/mobile/MobileOverlays.tsx"), /<MobileConfirm \/>/, "the phone's popup reads the same store");
   assert.doesNotMatch(app, /useConfirmRequest/, "App never subscribes to the popup");

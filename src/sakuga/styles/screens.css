@@ -1,0 +1,413 @@
+/* Sakuga screens: right column lists, library, album/playlist, discover. Settings: settings.css. */
+.sk-num {
+  flex: none;
+  width: calc(30 * var(--space-unit));
+  color: var(--sk-soft);
+  font-size: var(--fs-18);
+  font-weight: var(--weight-black);
+}
+.sk-time {
+  flex: none;
+  width: calc(44 * var(--space-unit));
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+  font-weight: var(--weight-semibold);
+  text-align: right;
+}
+.sk-track-text,
+.sk-queue-text,
+.sk-mini-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-2);
+  text-align: left;
+}
+.sk-track-text strong,
+.sk-queue-text strong,
+.sk-mini-text strong,
+.sk-track-text span,
+.sk-queue-text span,
+.sk-mini-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-track-text strong,
+.sk-queue-text strong,
+.sk-mini-text strong {
+  font-size: var(--fs-14);
+  font-weight: var(--weight-bold);
+}
+.sk-track-text span,
+.sk-queue-text span,
+.sk-mini-text span {
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+}
+
+/* Up Next and the mini player. */
+.sk-upnext {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: calc(200 * var(--space-unit));
+}
+.sk-upnext-list {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-10) var(--space-10);
+}
+.sk-queue-row,
+.sk-playlist-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  height: calc(58 * var(--space-unit));
+  padding: 0 var(--space-10);
+  border: var(--sk-bw-thin) solid transparent;
+  border-radius: var(--radius-12);
+  background: none;
+}
+.sk-queue-row:hover,
+.sk-playlist-row:hover {
+  background: var(--sk-wash);
+}
+.sk-queue-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sk-queue-item .sk-queue-row {
+  flex: 1;
+  min-width: 0;
+}
+.sk-queue-item.is-next .sk-queue-row {
+  border-color: var(--sk-ink);
+  background: var(--sk-wash);
+}
+.sk-queue-item.is-next .sk-num {
+  color: var(--sk-acc);
+}
+/* Remove shows on hover or keyboard focus; it stays reachable by Tab. */
+.sk-queue-remove {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.sk-queue-item:hover .sk-queue-remove,
+.sk-queue-remove:focus-visible {
+  opacity: 1;
+}
+.sk-mini {
+  display: grid;
+  gap: var(--space-14);
+  padding: var(--space-16);
+}
+.sk-mini-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+.sk-mini-cover {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Screen headers and sub-tabs. */
+.sk-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-18);
+  height: 100%;
+  min-height: calc(480 * var(--space-unit));
+}
+.sk-screen-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+.sk-screen-head h1 {
+  font-size: var(--fs-40);
+  font-weight: var(--weight-black);
+}
+.sk-subtabs {
+  display: flex;
+  gap: var(--space-6);
+}
+.sk-subtab {
+  height: calc(36 * var(--space-unit));
+  padding: 0 var(--space-14);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: var(--sk-paper);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-bold);
+}
+.sk-subtab[aria-selected="true"] {
+  background: var(--sk-ink);
+  color: var(--sk-paper);
+}
+.sk-library-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--space-12);
+}
+.sk-list-actions,
+.sk-inline-form,
+.sk-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+}
+.sk-list-actions {
+  padding: var(--space-4) var(--space-6) var(--space-14);
+}
+.sk-list-actions .sk-kicker {
+  margin-right: auto;
+}
+
+/* Album cards. */
+.sk-album-grid {
+  flex: 1;
+  min-height: 0;
+}
+.sk-album-row {
+  display: grid;
+  gap: var(--space-18);
+  padding: var(--space-8) var(--space-8) var(--space-14);
+}
+.sk-album-card {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.sk-album-card .sk-cover {
+  margin-bottom: var(--space-8);
+  box-shadow: var(--sk-sh-sm);
+  transition: transform var(--duration-fast) var(--ease-emphasized);
+}
+.sk-album-card:hover .sk-cover {
+  transform: translate(-2px, -2px) rotate(-1.5deg);
+}
+.sk-album-card strong,
+.sk-album-card span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-album-card strong {
+  font-size: var(--fs-14);
+}
+.sk-album-card span {
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+}
+
+/* Track list. */
+.sk-tracklist {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.sk-tracklist-head,
+.sk-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: 0 var(--space-16);
+}
+.sk-tracklist-head {
+  height: calc(40 * var(--space-unit));
+  color: var(--sk-dim);
+  font-size: var(--fs-12);
+  font-weight: var(--weight-black);
+}
+.sk-tracklist-head span:nth-child(1) {
+  width: calc(30 * var(--space-unit));
+}
+.sk-tracklist-head span:nth-child(2) {
+  flex: 1;
+}
+.sk-tracklist-head span:last-child {
+  width: calc(44 * var(--space-unit));
+  text-align: right;
+}
+.sk-tracklist-body {
+  flex: 1;
+  min-height: 0;
+}
+.sk-track {
+  height: calc(56 * var(--space-unit));
+  margin: 0 var(--space-4);
+  border-bottom: var(--sk-bw-thin) solid var(--sk-track);
+}
+.sk-track-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-16);
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.sk-track-like {
+  display: grid;
+  place-items: center;
+  width: calc(40 * var(--space-unit));
+}
+.sk-track.is-current {
+  border: var(--sk-bw) solid var(--sk-ink);
+  border-radius: var(--radius-12);
+  background: var(--sk-pri);
+  box-shadow: var(--sk-sh-sm);
+}
+.sk-track.is-current,
+.sk-track.is-current .sk-num,
+.sk-track.is-current .sk-time,
+.sk-track.is-current .sk-track-text span,
+.sk-track.is-current .sk-heart {
+  color: var(--sk-on-pri);
+}
+.sk-track.is-loading {
+  animation: sk-pulse var(--duration-loop) var(--ease-standard) infinite;
+}
+
+/* Album / playlist page. */
+.sk-detail {
+  display: grid;
+  grid-template-columns: minmax(calc(300 * var(--space-unit)), 0.42fr) minmax(0, 1fr);
+  gap: var(--space-32);
+  height: 100%;
+  min-height: calc(520 * var(--space-unit));
+}
+.sk-detail-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  overflow: hidden;
+  padding: var(--space-40) var(--space-36) var(--space-32);
+  background: var(--sk-wash);
+}
+.sk-detail-hero > :not(.sk-hero-texture) {
+  position: relative;
+  z-index: 1;
+}
+.sk-cover--detail {
+  width: 100%;
+  border-radius: var(--radius-20);
+  box-shadow: var(--space-10) var(--space-12) 0 var(--sk-ink);
+}
+.sk-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-12);
+  border: var(--sk-bw-thin) solid var(--sk-ink);
+  border-radius: var(--radius-pill);
+  background: var(--sk-paper);
+  font-size: var(--fs-12);
+  font-weight: var(--weight-bold);
+}
+.sk-sfx--kira {
+  position: absolute;
+  top: var(--space-14);
+  right: var(--space-24);
+  z-index: 2;
+  font-size: var(--fs-44);
+  transform: rotate(-8deg);
+}
+.sk-detail-info {
+  display: grid;
+  gap: var(--space-8);
+}
+.sk-detail-info h1 {
+  font-size: clamp(var(--fs-28), 3vw, var(--fs-44));
+  font-weight: var(--weight-black);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.sk-byline {
+  font-size: var(--fs-18);
+  font-weight: var(--weight-semibold);
+}
+.sk-meta {
+  color: var(--sk-dim);
+  font-size: var(--fs-14);
+}
+.sk-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-14);
+  margin-top: auto;
+}
+.sk-detail-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: var(--space-12);
+}
+
+/* Discover. */
+.sk-discover-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(320 * var(--space-unit)), 1fr));
+  gap: var(--space-24);
+  flex: 1;
+  min-height: 0;
+}
+.sk-rec-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(360 * var(--space-unit));
+}
+.sk-discover > .sk-rec-panel {
+  flex: 1;
+}
+.sk-rec-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-8) var(--space-10);
+}
+.sk-rec {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: calc(60 * var(--space-unit));
+  border-radius: var(--radius-12);
+}
+.sk-rec.is-current {
+  background: var(--sk-wash);
+}
+.sk-rec-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--radius-12);
+  background: none;
+}
+.sk-rec-main:hover {
+  background: var(--sk-wash);
+}
+
