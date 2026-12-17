@@ -70,12 +70,12 @@ The initial scanner run reported 263 findings, including 88 formatting diagnosti
 
 
 - mpris::service::tests::mpris_private_bus_lifecycle_and_signals ... ignored, requires a private dbus-run-session; run scripts/test-mpris-session.sh
-- catalog_playlist_and_exact_download_gate ... ignored, requires live JioSaavn catalog and audio download
-- full_track_decoder_and_native_seek_gate ... ignored, requires live JioSaavn network and native audio output
-- reported_bruno_mars_song_has_full_provider_audio ... ignored, requires live JioSaavn search and full audio
-- saved_catalog_entries_play_the_exact_version_shown ... ignored, requires live JioSaavn and native audio output
+- catalog_playlist_and_exact_download_gate ... ignored, requires live online catalog and audio download
+- full_track_decoder_and_native_seek_gate ... ignored, requires live online network and native audio output
+- reported_bruno_mars_song_has_full_provider_audio ... ignored, requires live online search and full audio
+- saved_catalog_entries_play_the_exact_version_shown ... ignored, requires live online and native audio output
 - sia_artist_edition_keeps_artwork_and_download_on_the_verified_release ... ignored, requires live artist-edition metadata, cover and full audio
-- unified_player_stream_cache_and_identity_gate ... ignored, requires live JioSaavn network and native audio output
+- unified_player_stream_cache_and_identity_gate ... ignored, requires live online network and native audio output
 - native_paused_stream_seeks_before_completion ... ignored, requires native audio output; run with a disposable ALSA null device
 - read_only_live_stats_overview ... ignored, read-only local production audit; requires this workstation's database
 - run_migration_on_live_database ... ignored, manual production migration with stale fixture totals; never run against live user data in the test suite

@@ -59,7 +59,7 @@ export function ImportPlaylistSheet({ c, onClose }: { c: Ctx; onClose: () => voi
     <section className="m-sheet m-import" role="dialog" aria-modal="true" aria-label="Import playlist">
       <button type="button" className="m-backbar m-backbar__back" onClick={onClose}><X size={20} strokeWidth={2} /><span className="m-kicker m-kicker--ink">CLOSE</span></button>
       <div className="m-import__head">
-        <span className="m-kicker">JIOSAAVN OR SPOTIFY LINK</span>
+        <span className="m-kicker">ONLINE OR SPOTIFY PLAYLIST LINK</span>
         <h1 className="m-display m-import__title">IMPORT PLAYLIST.</h1>
         <form className="m-import__form" onSubmit={(e) => { e.preventDefault(); if (s.link.trim()) void s.preview(); }}>
           <label className="m-field m-field--accent">

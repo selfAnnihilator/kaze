@@ -166,8 +166,8 @@ export const ImportPlaylistModal: React.FC<ImportPlaylistModalProps> = ({
             lineHeight: 1.5,
           }}
         >
-          Paste a public JioSaavn or Spotify playlist link. Spotify songs
-          are matched to playable JioSaavn recordings; Kaze then lets you
+          Paste a public online or Spotify playlist link. Spotify songs
+          are matched to playable online recordings; Kaze then lets you
           save the selected tracks.
         </p>
 
@@ -178,7 +178,7 @@ export const ImportPlaylistModal: React.FC<ImportPlaylistModalProps> = ({
         >
           <input
             type="text"
-            placeholder="JioSaavn or Spotify playlist link"
+            placeholder="Online or Spotify playlist link"
             value={jiosaavnInput}
             onChange={(e) => setJioSaavnInput(e.target.value)}
             className="input-field"
@@ -297,7 +297,7 @@ export const ImportPlaylistModal: React.FC<ImportPlaylistModalProps> = ({
                     <summary style={{ cursor: "pointer" }}>
                       {jiosaavnResult.unmatched.length} song
                       {jiosaavnResult.unmatched.length === 1 ? "" : "s"} not
-                      found on JioSaavn
+                      found online
                     </summary>
                     <ul
                       style={{
@@ -335,7 +335,7 @@ export const ImportPlaylistModal: React.FC<ImportPlaylistModalProps> = ({
               </div>
             </div>
 
-            {/* Track Search Bar in JioSaavn Inspection Modal */}
+            {/* Track Search Bar in the playlist inspection modal */}
             <div style={{ position: "relative", marginBottom: "var(--space-12)" }}>
               <Search
                 size={14}

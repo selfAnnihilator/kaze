@@ -196,7 +196,7 @@ async fn spotify_playlist_import_matches_onto_jiosaavn_and_reports_unmatched() {
         .execute_query(Query::ImportJioSaavnPlaylist { url_or_id: "https://example.com/x".into() })
         .await
         .unwrap_err();
-    assert!(error.to_string().contains("JioSaavn or Spotify"));
+    assert!(error.to_string().contains("online or Spotify"));
     core.shutdown().await.unwrap();
     server.abort();
 }

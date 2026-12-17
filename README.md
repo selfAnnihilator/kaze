@@ -21,7 +21,7 @@ Kaze is mainly for playing music you already have locally, with online streaming
 **Library**
 - Scans MP3, FLAC, OGG, Opus, M4A, AAC, WAV
 - Fast full-text search across titles, artists, and albums
-- Album art loaded from embedded tags, local folders, or matched JioSaavn metadata
+- Album art loaded from embedded tags, local folders, or matched online metadata
 - Watches your folders and updates automatically when files change
 
 **Playback**
@@ -39,12 +39,12 @@ Kaze is mainly for playing music you already have locally, with online streaming
 
 **Playlists**
 - Create and manage playlists
-- Import available songs from a JioSaavn playlist, preserving their exact source IDs
+- Import available songs from an online playlist, preserving their exact source IDs
 
 **Wishlist & Downloads** *(optional)*
 - Mark tracks you want to find
-- Search JioSaavn and choose the exact recording to download
-- Online playback, charts, metadata and downloads use the same JioSaavn catalog
+- Search online and choose the exact recording to download
+- Online playback, charts, metadata and downloads use the same online catalog
 
 ---
 
@@ -140,7 +140,7 @@ For standalone installations (Windows and AppImage), Kaze automatically checks f
 ## Optional setup
 
 **Online music and metadata**
-Settings → Online music & library details controls JioSaavn availability and reversible metadata filling. Original local audio tags stay intact. Kaze uses JioSaavn for search, charts, playlist imports and selected-song downloads; no retired provider credentials or external download daemon are required.
+Settings → Online music & library details controls online music and reversible metadata filling. Original local audio tags stay intact. Kaze uses one online catalog for search, charts, playlist imports and selected-song downloads; no retired provider credentials or external download daemon are required.
 
 ---
 

@@ -107,7 +107,7 @@ impl DownloadProvider for JioSaavnDownloadProvider {
             .id
             .strip_prefix("jiosaavn:")
             .filter(|id| !id.is_empty())
-            .ok_or_else(|| AppError::Validation("Choose a JioSaavn song".into()))?;
+            .ok_or_else(|| AppError::Validation("Choose an online song".into()))?;
         if result.provider != "jiosaavn"
             || Path::new(&result.filename)
                 .file_name()

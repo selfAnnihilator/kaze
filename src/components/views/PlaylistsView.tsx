@@ -288,7 +288,7 @@ export const PlaylistsView: React.FC<PlaylistsViewProps> = ({
       {/* MODAL 2: PLAYLIST DETAILS / TRACK LIST */}
       <PlaylistDetailsModal c={c} />
 
-      {/* MODAL 3: JIOSAAVN PLAYLIST IMPORT */}
+      {/* MODAL 3: ONLINE PLAYLIST IMPORT */}
       <JioSaavnImportModal c={c} />
 
       {/* MODAL 4: THEMED RENAME PLAYLIST MODAL */}

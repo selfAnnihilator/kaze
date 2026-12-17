@@ -314,7 +314,7 @@ impl PlaybackService {
                     let unavailable: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM tracks WHERE id=? AND file_path LIKE 'online://%')").bind(id).fetch_one(pool).await?;
                     if unavailable {
                         return Err(AppError::Playback(
-                            "This song is not available from JioSaavn".into(),
+                            "This song is not available online".into(),
                         ));
                     }
                 }

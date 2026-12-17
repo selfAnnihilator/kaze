@@ -1,4 +1,4 @@
-//! Unofficial web API adapter. See docs/archive/jiosaavn-experiment.md for provenance.
+//! Unofficial web API adapter. See docs/adr/0015-online-playback-and-reversible-enrichment.md for provenance.
 use crate::core::sync::MutexExt;
 use super::types::ExternalTrackMetadata;
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -19,13 +19,13 @@ use std::{
 };
 #[derive(Debug, thiserror::Error)]
 pub enum JioSaavnError {
-    #[error("JioSaavn network request failed: {0}")]
+    #[error("Online music request failed: {0}")]
     Network(String),
-    #[error("JioSaavn rate limited this request; try again later")]
+    #[error("Online music is busy; try again later")]
     RateLimited,
-    #[error("JioSaavn content unavailable: {0}")]
+    #[error("Online content unavailable: {0}")]
     Unavailable(String),
-    #[error("JioSaavn response changed or is malformed: {0}")]
+    #[error("Online music response changed or is malformed: {0}")]
     Malformed(String),
 }
 
@@ -388,13 +388,13 @@ impl JioSaavnProvider {
             .await?
         } else {
             let url = reqwest::Url::parse(reference).map_err(|_| {
-                JioSaavnError::Malformed("use a JioSaavn playlist URL or numeric ID".into())
+                JioSaavnError::Malformed("use an online playlist link or numeric ID".into())
             })?;
             if url.scheme() != "https"
                 || !matches!(url.host_str(), Some("www.jiosaavn.com" | "jiosaavn.com"))
             {
                 return Err(JioSaavnError::Malformed(
-                    "use a JioSaavn playlist URL".into(),
+                    "use an online playlist link".into(),
                 ));
             }
             let token = url
@@ -420,7 +420,7 @@ impl JioSaavnProvider {
             .ok_or_else(|| JioSaavnError::Malformed("missing playlist ID".into()))?;
         let title = text(&data, "title")
             .or_else(|| text(&data, "listname"))
-            .unwrap_or_else(|| "JioSaavn playlist".into());
+            .unwrap_or_else(|| "Imported playlist".into());
         let tracks = self.playlist(&id, 50, false).await?;
         Ok((id, title, text(&data, "image"), tracks))
     }

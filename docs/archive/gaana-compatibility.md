@@ -1,10 +1,10 @@
 # Gaana provider compatibility gate
 
-Gaana was evaluated as an additional source on `codex/jiosaavn-playback-experiment`. It is **not enabled in Kaze**: the supplied reference does not currently pass its metadata/media acceptance gate. JioSaavn remains the default.
+Gaana was evaluated as an additional source on the online playback experiment branch. It is **not enabled in Kaze**: the supplied reference does not currently pass its metadata/media acceptance gate. The existing online catalog remains the default.
 
 **Scope:** this is a compatibility finding about the linked wrapper, not a finding that Gaana's service is universally unavailable. The original metadata probe did not execute the wrapper's Flask route. The independent recheck below closes that gap and states the remaining limits.
 
-The user clarified that the audio-quality concern came from an older source's cached song. No JioSaavn audio-processing or cache changes were made on that basis.
+The user clarified that the audio-quality concern came from an older source's cached song. No online audio-processing or cache changes were made on that basis.
 
 ## Reference and live findings
 

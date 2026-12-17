@@ -345,7 +345,7 @@ async fn legacy_identity_cannot_reuse_old_disk_or_memory_audio() {
         .resolve_source_only("itunes:old", "Song", "Artist")
         .await
         .unwrap_err();
-    assert!(error.to_string().contains("not available from JioSaavn"));
+    assert!(error.to_string().contains("not available online"));
     assert!(manager
         .resolve_and_prepare_playback("itunes:old", "Song", "Artist")
         .await

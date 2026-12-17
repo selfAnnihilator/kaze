@@ -40,7 +40,7 @@ impl CoreProcessor {
             } => {
                 if !self.gap_enrichment.enabled("enable_jiosaavn", true).await {
                     return Err(AppError::Validation(
-                        "JioSaavn is disabled in Settings".into(),
+                        "Online music is turned off in Settings".into(),
                     ));
                 }
                 // Persist source identity for every downloadable search row.
@@ -90,7 +90,7 @@ impl CoreProcessor {
             } => {
                 if !self.gap_enrichment.enabled("enable_jiosaavn", true).await {
                     return Err(AppError::Validation(
-                        "JioSaavn is disabled in Settings".into(),
+                        "Online music is turned off in Settings".into(),
                     ));
                 }
                 let task = self

@@ -100,7 +100,7 @@ impl CoreProcessor {
                         == Some("false")
                     {
                         return Err(AppError::Validation(
-                            "Enable JioSaavn in Settings to search online music".into(),
+                            "Enable online music in Settings to search online".into(),
                         ));
                     }
                     let results = self
@@ -120,7 +120,7 @@ impl CoreProcessor {
                     ));
                 }
                 _ => Err(AppError::Validation(
-                    "JioSaavn is the only online music source in this trial".into(),
+                    "This online music source is not supported".into(),
                 )),
             },
             other => Err(misrouted(&other)),
@@ -130,7 +130,7 @@ impl CoreProcessor {
     pub(super) async fn import_jiosaavn_playlist(&self, reference: &str) -> AppResult<serde_json::Value> {
         if !self.provider_coordinator.enabled().await {
             return Err(AppError::Validation(
-                "Enable online music in Settings to import a JioSaavn playlist".into(),
+                "Enable online music in Settings to import an online playlist".into(),
             ));
         }
         if let Some(id) = crate::providers::spotify_embed::playlist_id(reference) {
@@ -143,7 +143,7 @@ impl CoreProcessor {
             });
         if !is_jiosaavn {
             return Err(AppError::Validation(
-                "Paste a JioSaavn or Spotify playlist link".into(),
+                "Paste an online or Spotify playlist link".into(),
             ));
         }
         let (id, title, image, tracks) = self

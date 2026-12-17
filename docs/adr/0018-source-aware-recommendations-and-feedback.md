@@ -1,6 +1,6 @@
 # ADR 0018: Source-aware scores and persistent recommendation feedback
 
-Implemented on the JioSaavn testing branch, 2026-10-27, after source-cleanup commit `6f105cb` (ADR 0017).
+Implemented on the online catalog testing branch, 2026-10-27, after source-cleanup commit `6f105cb` (ADR 0017).
 
 `recommendations/signals.rs` provides account-scoped recording identities, accumulated listening and feedback across saved aliases and provider releases. Source IDs preserve the fetched version for playback; normalized title/artist credits connect saved aliases and alternate releases for recommendation preferences. Primary artist credits allow collaborations to inherit listening affinity without requiring identical database artist IDs. Source metadata supplies language and release year; missing values remain unknown, and language is not invented as a genre. Shared recording play/completion/skip/like signals feed local recommendations and Flow. Discovery drops old chart/preview availability bonuses and uses listening, artist, language, genre where known, recording performance and feedback. Home For You now includes source-ready online songs.
 

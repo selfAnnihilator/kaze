@@ -1,6 +1,6 @@
 # Downloads
 
-Kaze can save an online (JioSaavn) song for offline playback. Downloads are **Kaze-owned files** in their own folder, kept apart from the user's local library. Decisions: [ADR 0032](adr/0032-kaze-owned-downloads-and-remove-to-online.md). The old Soulseek design is archived in [archive/DOWNLOADS-soulseek.md](archive/DOWNLOADS-soulseek.md).
+Kaze can save an online song for offline playback. Downloads are **Kaze-owned files** in their own folder, kept apart from the user's local library. Decisions: [ADR 0032](adr/0032-kaze-owned-downloads-and-remove-to-online.md). The old Soulseek design is archived in [archive/DOWNLOADS-soulseek.md](archive/DOWNLOADS-soulseek.md).
 
 ## Behaviour
 
@@ -19,7 +19,7 @@ Kaze can save an online (JioSaavn) song for offline playback. Downloads are **Ka
 
 | Concern | Location |
 |---|---|
-| Provider (search, stream to file, tagging) | `src-tauri/src/downloads/jiosaavn.rs`, `tags.rs`, `traits.rs` |
+| Provider (search, stream to file, tagging) | the provider module in `src-tauri/src/downloads/`, `tags.rs`, `traits.rs` |
 | Task lifecycle | `src-tauri/src/downloads/service.rs` |
 | Folder: watch, relocate, adopt, reconcile | `src-tauri/src/downloads/service/folder.rs` |
 | Removal | `src-tauri/src/downloads/service/removal.rs` |

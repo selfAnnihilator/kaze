@@ -44,7 +44,7 @@ impl DiscoveryCoordinator {
     ) -> AppResult<Vec<DiscoveryRecommendation>> {
         let id = chart_id
             .strip_prefix("jiosaavn:playlist:")
-            .ok_or_else(|| crate::core::AppError::Validation("Unknown JioSaavn chart".into()))?;
+            .ok_or_else(|| crate::core::AppError::Validation("Unknown chart".into()))?;
         let mut rows = Vec::new();
         for track in providers
             .jiosaavn

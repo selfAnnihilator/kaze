@@ -41,7 +41,7 @@ The playlist-membership fixture rejects AddTrackToPlaylist and RemoveTrackFromPl
 
 - Browser fixture honors pagination and totals. `scripts/test-qa-remediation.mjs` covers track 1,036, album 201, bounded rows, failed subsequent pages, retry, delayed navigation, creation rejection/cancellation/success and both failed add/remove membership operations. Rust paging checks cover empty data, duplicate titles, exact page boundaries, complete pages and account-specific feedback.
 - Checked-in playback assertions use authoritative TogglePlayPause while preserving actual playback checks. Album parity scrolling accounts for page growth rather than assuming every record was initially loaded.
-- Native restore fixture uses filename-derived metadata for untagged WAVs and a bound synthetic JioSaavn identity with `full:v3:jiosaavn:<id>` cache data. Real offline Rust audio resumes at the saved position through MPRIS.
+- Native restore fixture uses filename-derived metadata for untagged WAVs and a bound synthetic online identity with `full:v3:<provider>:<id>` cache data. Real offline Rust audio resumes at the saved position through MPRIS.
 - Tray harness uses the current Music Folders label and completes lifecycle, crash/relaunch and journal checks.
 - Both HTTP fixtures now bound header size, handle partial reads and EOF, and enforce a timeout. Intentional test assertions remain.
 - Local rust-toolchain.toml, release jobs, Qlty plugin **and runtime** use verified Rust 1.98.1. Pinning only Qlty’s Clippy plugin still used its old Cargo; the runtime pin is necessary. `scripts/check-quality.sh` requires independent all-target Clippy and detects Qlty’s misclassified failed Clippy execution. Three command-double tests verify that failures cannot be hidden.

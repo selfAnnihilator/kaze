@@ -73,7 +73,7 @@ function OnlineMusic() {
   );
   return (
     <SettingsSection title="Online music" tag="配信">
-      {row("enable_jiosaavn", "Enable online music", "Stream and download from JioSaavn")}
+      {row("enable_jiosaavn", "Enable online music", "Stream and download online music")}
       {row("auto_fill_metadata", "Fill missing artwork & details", "Automatically, while you listen")}
       {row("enable_lastfm_similarity", "Find similar artists with Last.fm", "Improves Flow and For You")}
       {m.note && <p className={m.note.error ? "sk-error" : "sk-note"} role={m.note.error ? "alert" : "status"}>{m.note.text}</p>}

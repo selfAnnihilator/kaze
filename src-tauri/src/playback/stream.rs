@@ -251,7 +251,7 @@ impl StreamPlaybackManager {
             if let Some(source) = catalog.source_id(track_id).await? { return Ok(source); }
         }
         if let Some(id) = track_id.strip_prefix("jiosaavn:") { return Ok(id.into()); }
-        Err(AppError::Playback("This song is not available from JioSaavn".into()))
+        Err(AppError::Playback("This song is not available online".into()))
     }
 
     async fn jiosaavn_enabled(&self) -> AppResult<bool> {
@@ -263,7 +263,7 @@ impl StreamPlaybackManager {
 
     async fn audio_candidates(&self, jio_id: &str, refresh: bool) -> AppResult<Vec<(String, f64, Option<crate::downloads::DownloadSearchResult>)>> {
         if !self.jiosaavn_enabled().await? {
-            return Err(AppError::Playback("JioSaavn is disabled in Settings; this song is not cached".into()));
+            return Err(AppError::Playback("Online music is turned off in Settings; this song is not cached".into()));
         }
         let (url, duration) = self.jiosaavn.resolve(jio_id, refresh).await?;
         info!(provider = "jiosaavn", song_id = jio_id, refresh, "Resolved JioSaavn audio source");
@@ -297,7 +297,7 @@ impl StreamPlaybackManager {
         }
 
         if !self.jiosaavn_enabled().await? {
-            return Err(AppError::Playback("JioSaavn is disabled in Settings; this song is not cached".into()));
+            return Err(AppError::Playback("Online music is turned off in Settings; this song is not cached".into()));
         }
 
         // One preparation owns resolution and download, including retries.
@@ -407,7 +407,7 @@ impl StreamPlaybackManager {
         }
 
         if !self.jiosaavn_enabled().await? {
-            return Err(AppError::Playback("JioSaavn is disabled in Settings; this song is not cached".into()));
+            return Err(AppError::Playback("Online music is turned off in Settings; this song is not cached".into()));
         }
 
         // 4. In-memory resolution cache hit

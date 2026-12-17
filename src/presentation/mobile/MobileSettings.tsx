@@ -29,7 +29,7 @@ function OnlineMusic() {
   return (
     <>
       <SettingsHead num="01" title="ONLINE MUSIC & DETAILS" />
-      {row("enable_jiosaavn", "Enable online music", "Stream and download from JioSaavn")}
+      {row("enable_jiosaavn", "Enable online music", "Stream and download online music")}
       {row("auto_fill_metadata", "Fill missing artwork & details", "Automatically, while you listen")}
       {row("enable_lastfm_similarity", "Find similar artists with Last.fm", "Improves Flow and For You")}
       <div className="m-set-actions">

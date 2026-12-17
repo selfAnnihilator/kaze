@@ -46,7 +46,7 @@ One **compatibility violation** sits outside the download work but on this branc
 | # | File | Rule | Metric | Fix |
 |---|---|---|---|---|
 | 1 | `src-tauri/migrations/20261112*.sql` (4) | Compatibility | Older versions fail to start | Add an ADR with the decision (e.g. ship a patch release with `set_ignore_missing(true)`, or declare no downgrade support). |
-| 2 | `docs/DOWNLOADS.md`, `docs/adr/` | Docs | Outdated / missing | Rewrite DOWNLOADS.md for JioSaavn and Kaze-owned downloads; add an ADR "Kaze-owned download folder and remove-to-online". |
+| 2 | `docs/DOWNLOADS.md`, `docs/adr/` | Docs | Outdated / missing | Rewrite DOWNLOADS.md for online and Kaze-owned downloads; add an ADR "Kaze-owned download folder and remove-to-online". |
 | 3 | `src/App.tsx` | Hub wiring only | 2420 lines, 8 smells, complexity 857 | Legacy split (see the backlog): events → `useBackendEvents`, likes → `useLikes`, views → `AppViews`, modals → `AppModals`. |
 | 4 | `src-tauri/src/core/processor.rs` | Hub wiring only, ≤500 lines | 3704 lines, 12 smells | Legacy split into `core/processor/<domain>.rs` with routing by domain. |
 | 5 | `downloads/service.rs` (575), `playback/queue.rs` (633), `components/NowPlayingBar.tsx` (525), `types.ts` (628) | ≤500 lines | slightly over | Split when next touched (ratchet). |
@@ -73,7 +73,7 @@ Each file may only shrink. Split them in this order, one commit per file:
 | `src/components/views/CollectionDetailView.tsx` | 1042 | 5 |
 | `src-tauri/src/playback/stream.rs` | 960 | 10 |
 | `src-tauri/src/cloud/sync_manager.rs` | 866 | 2 |
-| `src-tauri/src/providers/jiosaavn.rs` | 704 | 1 |
+| `src-tauri/src/providers/<provider>.rs` | 704 | 1 |
 | `src/hooks/app/useCollections.ts` | 680 | 4 |
 | `src/components/views/SettingsView.tsx` | 675 | 4 |
 | `src-tauri/src/playback/queue.rs` | 633 | 0 |
@@ -101,4 +101,4 @@ qlty function complexity, base `5bb8619` → `3ddb111`:
 | `execute_query` | 180 | 178 |
 | `dispatch_command` | 173 | 175 |
 | `useLibraryPage` | 44, 5 params | 47, options object |
-| `jiosaavn::start_download` | 20 | 18 |
+| `<provider>::start_download` | 20 | 18 |

@@ -91,7 +91,7 @@ languages, then uses known similarities and collaborations to suggest new artist
 Returning account sign-in skips automatic Music Taste onboarding.
 
 Discover's Top Charts has separate language feeds. Search uses song language
-metadata for queries such as “Malayalam top hits” and shows relevant JioSaavn
+metadata for queries such as “Malayalam top hits” and shows relevant online
 playlists under All and Playlists when the catalog returns them. Opening a
 playlist loads its songs by the provider's playlist ID.
 

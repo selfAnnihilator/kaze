@@ -15,7 +15,5 @@ Current sources of truth:
 | [ROADMAP.md](ROADMAP.md) | Early roadmap |
 | [TODO.md](TODO.md) | Early task list |
 | [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | Phase-by-phase development log |
-| [jiosaavn-plan.md](jiosaavn-plan.md) | Original JioSaavn integration plan |
-| [jiosaavn-experiment.md](jiosaavn-experiment.md) | JioSaavn experiment guide and checkpoints |
 | [gaana-compatibility.md](gaana-compatibility.md) | Gaana compatibility investigation |
 | [kaze-test-design.md](kaze-test-design.md) | Earlier test design notes |

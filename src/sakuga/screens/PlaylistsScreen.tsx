@@ -33,7 +33,7 @@ export const PlaylistsScreen = memo(function PlaylistsScreen({ c }: { c: AppView
       <header className="sk-screen-head">
         <div className="sk-screen-title"><h1>Playlists</h1><span className="sk-note">{own.length} {own.length === 1 ? "playlist" : "playlists"}</span></div>
         <div className="sk-row-actions">
-          <SkButton size="sm" onClick={() => setDialog({ kind: "import" })} fx="press"><Link2 size={16} /> Import from JioSaavn</SkButton>
+          <SkButton size="sm" onClick={() => setDialog({ kind: "import" })} fx="press"><Link2 size={16} /> Import a playlist</SkButton>
           <SkButton tone="primary" size="sm" onClick={() => setDialog({ kind: "create" })} fx="select"><Plus size={16} /> New playlist</SkButton>
         </div>
       </header>
