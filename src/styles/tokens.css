@@ -500,6 +500,11 @@
   --sk-preview-brutal-ink: #c6c0b4;
   --sk-preview-brutal-accent: #fb615a;
   --sk-preview-night: #17152b;
+  /* Fixed in both themes, so each tile shows its own look. */
+  --sk-preview-paper: #ffffff;
+  --sk-preview-ink: #1d1a4a;
+  --sk-preview-lavender: #8f8df7;
+  --sk-preview-pink: #ff5fa8;
   --font-sakuga-jp: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
   /* Shared overlays (toasts, dialogs) read the semantic tokens. */
   --bg-main: var(--sk-paper);

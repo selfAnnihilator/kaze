@@ -134,3 +134,10 @@ test("card rows size from the column width on PC and phone, so wide cards never 
   assert.match(grid, /typeof rowHeight === "number" \? rowHeight : Math\.round\(rowHeight\(/);
   assert.match(read("src/sakuga/phone/PhoneCards.tsx"), /PHONE_CARD_ROW = \(column: number\) => column \+ 52/);
 });
+
+test("Settings previews keep their own look in either theme, and the Lyrics header fits its chip", () => {
+  const screens = read("src/sakuga/phone/styles/phone-screens.css");
+  assert.match(screens, /\.skp-style--sakuga \.skp-style-preview \{ background: var\(--sk-preview-paper\); \}/);
+  assert.match(read("src/styles/tokens.css"), /--sk-preview-paper: #ffffff;/);
+  assert.match(read("src/sakuga/phone/styles/phone-overlays.css"), /\.skp-lyrics > \.skp-topbar--page \{ grid-template-columns: auto minmax\(0, 1fr\) auto; \}/);
+});

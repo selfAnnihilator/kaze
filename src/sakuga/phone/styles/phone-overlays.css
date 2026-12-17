@@ -172,6 +172,9 @@
   gap: var(--space-10);
   min-width: 0;
 }
+/* The SYNCED chip is wider than the page bar's side column: size both ends to fit,
+   so the song title and artist get the rest and end in an ellipsis. */
+.skp-lyrics > .skp-topbar--page { grid-template-columns: auto minmax(0, 1fr) auto; }
 .skp-lyrics-song .sk-track-text { min-width: 0; }
 .skp-lyrics-song .sk-track-text > * {
   overflow: hidden;

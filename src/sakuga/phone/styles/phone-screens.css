@@ -348,7 +348,13 @@
 .skp-style--brutalist .skp-style-preview { background: var(--sk-preview-brutal); }
 .skp-style--brutalist .skp-style-preview span:first-child { border-radius: 0; background: var(--sk-preview-brutal-ink); }
 .skp-style--brutalist .skp-style-preview span:last-child { border-radius: 0; background: var(--sk-preview-brutal-accent); }
+.skp-style--sakuga .skp-style-preview { background: var(--sk-preview-paper); }
+.skp-style--sakuga .skp-style-preview span:first-child { border-color: var(--sk-preview-ink); }
 .skp-style--sakuga-dark .skp-style-preview { background: var(--sk-preview-night); }
+.skp-style--sakuga .skp-style-preview span:first-child,
+.skp-style--sakuga-dark .skp-style-preview span:first-child { background: var(--sk-preview-lavender); }
+.skp-style--sakuga .skp-style-preview span:last-child,
+.skp-style--sakuga-dark .skp-style-preview span:last-child { background: var(--sk-preview-pink); }
 .skp-style[aria-checked="true"] { color: var(--sk-acc); font-weight: var(--weight-black); }
 .skp-style[aria-checked="true"] .skp-style-preview {
   border-width: var(--sk-bw);
