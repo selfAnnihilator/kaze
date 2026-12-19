@@ -1,0 +1,29 @@
+/* Press bounce on Android (usePressBounce): controls squash like on the PC, rows and cards dip.
+   It uses `scale`, so a button's own `transform` is kept. */
+@media (prefers-reduced-motion: no-preference) {
+  .sk-phone :is(.sk-button, .sk-icon-plain, .sk-pick, .sk-like, .sk-avatar, .skp-tab):not(:disabled):active {
+    scale: 1.08 0.86;
+    transform: none;
+  }
+}
+.sk-phone button[data-bounce] {
+  animation: skp-bounce-soft var(--duration-moderate) var(--ease-out);
+}
+.sk-phone :is(.sk-button, .sk-icon-plain, .sk-pick, .sk-like, .sk-avatar, .skp-tab)[data-bounce] {
+  animation: skp-bounce var(--duration-slow) var(--ease-out);
+  transition: none;
+}
+@keyframes skp-bounce {
+  0%, 20% { scale: 1.08 0.86; }
+  55% { scale: 0.95 1.07; }
+  80% { scale: 1.02 0.98; }
+  100% { scale: 1; }
+}
+@keyframes skp-bounce-soft {
+  0%, 25% { scale: 0.96; }
+  65% { scale: 1.01; }
+  100% { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-phone button[data-bounce] { animation: none !important; }
+}

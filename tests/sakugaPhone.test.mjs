@@ -141,3 +141,11 @@ test("Settings previews keep their own look in either theme, and the Lyrics head
   assert.match(read("src/styles/tokens.css"), /--sk-preview-paper: #ffffff;/);
   assert.match(read("src/sakuga/phone/styles/phone-overlays.css"), /\.skp-lyrics > \.skp-topbar--page \{ grid-template-columns: auto minmax\(0, 1fr\) auto; \}/);
 });
+
+test("every tapped button bounces on the phone, from the click, so a quick tap shows it too", () => {
+  assert.match(read("src/sakuga/phone/PhoneApp.tsx"), /^  usePressBounce\(\);$/m);
+  assert.match(read("src/sakuga/phone/PhoneApp.tsx"), /styles\/phone-press\.css/);
+  const css = read("src/sakuga/phone/styles/phone-press.css");
+  assert.match(css, /\[data-bounce\] \{\s*animation: skp-bounce /);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});

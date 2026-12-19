@@ -19,6 +19,7 @@ import { PhonePlayer, UpNextSheet } from "./PhonePlayer";
 import { PhoneLyrics } from "./PhoneLyrics";
 import { BellPopup, SongSheetHost } from "./PhoneMenus";
 import { tabOf, usePhoneNav, type PhoneNav } from "./usePhoneNav";
+import { usePressBounce } from "./usePressBounce";
 import { useThemeSystemBars } from "./useThemeSystemBars";
 import "../styles/layout.css";
 import "../styles/controls.css";
@@ -37,6 +38,7 @@ import "../../presentation/mobile/mobile-motion.css";
 import "./styles/phone.css";
 import "./styles/phone-screens.css";
 import "./styles/phone-overlays.css";
+import "./styles/phone-press.css";
 
 /**
  * Sakuga on Android (Figma "Sakuga / Android"): one routed screen, the mini deck and the
@@ -46,6 +48,7 @@ import "./styles/phone-overlays.css";
 export function PhoneApp({ initialSettings }: { initialSettings: AppSettings }) {
   const k = useKazeApp(initialSettings);
   useThemeSystemBars();
+  usePressBounce();
   const c = k.viewContext as AppViewsContext;
   const nav = usePhoneNav({ ...c, navigateBack: k.navigateBack, handleSelectView: k.handleSelectView });
   const flow = useFlowProps(k);
