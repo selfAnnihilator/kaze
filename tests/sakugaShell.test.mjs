@@ -257,3 +257,10 @@ test("Sakuga startup loader plays at least one full charge-up cycle", () => {
   assert.match(read("src/sakuga/styles/loaders.css"), /--sk-charge-cycle: var\(--duration-long\)/);
   assert.match(read("src/styles/tokens.css"), /--duration-long: calc\(1000 \* var\(--duration-unit\)\)/, "cycle matches the minimum");
 });
+
+test("mouse-clicked Sakuga buttons lose the focus ring and leave Space and Enter alone", () => {
+  assert.match(read("src/sakuga/SakugaApp.tsx"), /^  usePointerFocus\(\);$/m);
+  assert.match(read("src/presentation/usePointerFocus.ts"), /closest\("\.kaze-interface, \.sk-app"\)/);
+  assert.match(read("src/sakuga/styles/base.css"), /\.sk-app \[data-pointer-focus\]:focus-visible \{\s*outline: none;/);
+  assert.match(read("src/hooks/app/useWindowShortcuts.ts"), /:not\(\.fullscreen-player, \.sk-fullscreen\)/, "the full-screen player keeps Space and F");
+});

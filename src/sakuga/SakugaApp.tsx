@@ -3,6 +3,7 @@ import type { AppSettings } from "../types";
 import type { ViewType } from "../viewTypes";
 import type { AppViewsContext } from "../components/layout/appViews/context";
 import { useKazeApp, type KazeApp } from "../hooks/app/useKazeApp";
+import { usePointerFocus } from "../presentation/usePointerFocus";
 import { useRouteScroll } from "../presentation/useRouteScroll";
 import { shallowEqual } from "../shallowEqual";
 import { TopBar, tabForView } from "./TopBar";
@@ -37,6 +38,7 @@ export function SakugaApp({ initialSettings }: { initialSettings: AppSettings })
   const k = useKazeApp(initialSettings);
   const scrollRef = useRef<HTMLDivElement>(null);
   useRouteScroll(scrollRef, k.destination);
+  usePointerFocus();
   const c = k.viewContext as AppViewsContext;
   const home = !c.activeCollection && !k.isLyricsActive && HOME_VIEWS.has(k.currentView);
   const flow = useFlowProps(k);

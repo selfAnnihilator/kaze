@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+/** Any open dialog except the full-screen players, which keep the playback shortcuts. */
+const OPEN_DIALOG = ".modal-overlay, :is([role='dialog'], [aria-modal='true']):not(.fullscreen-player, .sk-fullscreen)";
+
+/** Enter must not press a mouse-clicked button again; menus and dialogs keep their own Enter. */
+function ignorePointerEnter(event: KeyboardEvent, target: Element) {
+  if (target.closest("[role='menu'], [role='listbox']") || document.querySelector(OPEN_DIALOG)) return;
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 /**
  * Window-level state and shortcuts: connectivity, fullscreen (Tauri window +
  * HTML5 document), F/F11/Escape fullscreen keys and the Space play/pause key.
@@ -77,9 +87,7 @@ export function useWindowShortcuts() {
             "input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox'], [role='searchbox'], [role='combobox'], [role='menu'], [role='listbox']",
           )),
         );
-        const dialog = document.querySelector(
-          ".modal-overlay, [role='dialog']:not(.fullscreen-player), [aria-modal='true']:not(.fullscreen-player)",
-        );
+        const dialog = document.querySelector(OPEN_DIALOG);
         if (!editing && !dialog) {
           e.preventDefault();
           handleToggleFullscreen();
@@ -95,9 +103,7 @@ export function useWindowShortcuts() {
         const editing = target?.closest(
           "input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox'], [role='searchbox'], [role='combobox'], [role='slider'], [role='menu'], [role='listbox']",
         );
-        const dialog = document.querySelector(
-          ".modal-overlay, [role='dialog']:not(.fullscreen-player), [aria-modal='true']:not(.fullscreen-player)",
-        );
+        const dialog = document.querySelector(OPEN_DIALOG);
         const action = target?.closest("button, a[href], [role='button'], [role='tab'], [role='menuitem']");
         if (editing || dialog || (action && !action.hasAttribute("data-pointer-focus"))) return;
 
@@ -108,9 +114,10 @@ export function useWindowShortcuts() {
       }
     };
 
-    const handlePointerSpace = (event: KeyboardEvent) => {
-      if (event.code !== "Space" || !(event.target instanceof Element) ||
-          !event.target.closest("[data-pointer-focus]")) return;
+    const handlePointerKey = (event: KeyboardEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest("[data-pointer-focus]")) return;
+      if (event.key === "Enter") return ignorePointerEnter(event, event.target);
+      if (event.code !== "Space") return;
       handleKeyDown(event);
       // Run before control-level handlers and native button activation.
       if (event.defaultPrevented) event.stopPropagation();
@@ -122,11 +129,11 @@ export function useWindowShortcuts() {
       }
     };
 
-    window.addEventListener("keydown", handlePointerSpace, true);
+    window.addEventListener("keydown", handlePointerKey, true);
     window.addEventListener("keydown", handleKeyDown);
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     return () => {
-      window.removeEventListener("keydown", handlePointerSpace, true);
+      window.removeEventListener("keydown", handlePointerKey, true);
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
     };

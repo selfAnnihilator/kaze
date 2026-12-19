@@ -357,6 +357,7 @@ export function installDualInterfaceFixture() {
                       ...t,
                       track_id: t.id,
                       explanation: evidence,
+                      reasons: [],
                     })),
               library_moment: {
                 album_id: "a0",

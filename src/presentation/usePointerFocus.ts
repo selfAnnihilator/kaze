@@ -14,7 +14,7 @@ export function usePointerFocus() {
       const control = event.target instanceof Element
         ? event.target.closest("button, a[href], [role='button'], [role='tab'], [role='menuitem']")
         : null;
-      if (control?.closest(".kaze-interface")) {
+      if (control?.closest(".kaze-interface, .sk-app")) {
         pointerControl = control;
         control.setAttribute("data-pointer-focus", "");
       }

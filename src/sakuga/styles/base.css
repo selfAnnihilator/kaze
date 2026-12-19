@@ -26,6 +26,10 @@
   outline: calc(2.5 * var(--space-unit)) solid var(--sk-acc);
   outline-offset: var(--space-2);
 }
+/* A mouse-clicked control stays focused without gaining a ring on the next keypress (usePointerFocus). */
+.sk-app [data-pointer-focus]:focus-visible {
+  outline: none;
+}
 .sk-app ::selection {
   background: var(--sk-soft);
   color: var(--sk-ink);
